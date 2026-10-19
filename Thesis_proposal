@@ -1,0 +1,73 @@
+Fine-Tuning Open-Source Large Language Models for Embedded C Code Quality and Security Analysis 
+
+Supervisor: Dr. Ivan Yamshchikov 
+
+ 
+
+Research Motivation 
+
+The rapid adoption of AI-assisted development tools, such as GitHub Copilot, has introduced new challenges in safety-critical software engineering. Although these tools can accelerate code generation, they do not inherently enforce domain-specific coding standards such as MISRA C, nor do they reliably detect embedded-system-specific vulnerability patterns such as buffer overflows, uninitialized pointer dereferences, or unsafe memory operations. In industrial embedded software development, where code controls physical devices and must comply with strict safety standards, unreviewed AI-generated code can create significant quality and security risks. 
+
+Existing static analysis tools, such as Axivion Bauhaus, are effective at detecting rule violations, but they are often limited to reporting issues by rule reference and line number. They typically do not provide natural language explanations of why a violation is problematic or suggest concrete corrective actions. As a result, developers must spend additional time interpreting flagged violations and identifying suitable fixes. 
+
+Proposed Approach 
+
+Large language models (LLMs), because of their ability to reason about code and generate natural language explanations, offer a promising approach to addressing this gap. However, general-purpose code models are not specifically trained on embedded C conventions, MISRA compliance requirements, or domain-specific bug patterns. Therefore, they may perform poorly in this domain without additional adaptation. Fine-tuning a model on domain-relevant data provides a practical path to improving performance while keeping the model small enough to run locally, which is essential in industrial environments where source code cannot be sent to external services. 
+
+This thesis proposes fine-tuning small open-source code models, specifically Phi-4 Mini from Microsoft and Qwen2.5-Coder-7B, using publicly available embedded C datasets and coding standards. The goal is to develop a locally deployable code review assistant for embedded C developers. The research will evaluate whether domain-specific fine-tuning improves a model’s ability to detect MISRA violations, known bug patterns, and security vulnerabilities compared with the base model. It will also investigate whether the fine-tuned model can complement existing static analysis tools by providing actionable, developer-friendly explanations and fix suggestions. 
+
+The work builds on parameter-efficient fine-tuning methods, particularly LoRA (Hu et al., 2021), and model quantization techniques such as QLoRA (Dettmers et al., 2023). These approaches enable training and inference on constrained hardware without requiring access to large GPU clusters. 
+
+Master Thesis Outline 
+
+Dataset Construction 
+
+Collect MISRA C:2012 rule violation examples from open-source embedded C projects, such as FreeRTOS, Zephyr RTOS, and STM32 HAL, using automated static analysis tools such as cppcheck. 
+
+Extract bug pattern examples from the NIST Juliet Test Suite for C/C++, including labelled vulnerable and fixed code pairs. 
+
+Derive coding guideline examples from the publicly available CERT C Coding Standard. 
+
+Format all examples as instruction-tuning pairs: code snippet and violation context as input, with a plain-language explanation and suggested fix as output. 
+
+ 
+
+ 
+
+Model Quantization 
+
+Apply INT4 quantization in GGUF format using llama.cpp to Phi-4 Mini and Qwen2.5-Coder-7B. 
+
+Measure quality retention at INT8 and INT4 quantization levels using a held-out code benchmark. 
+
+Establish the minimum hardware requirements for local deployment. 
+
+Fine-Tuning with QLoRA 
+
+Apply QLoRA fine-tuning using the Hugging Face PEFT and TRL libraries. 
+
+Train on a combined dataset covering three review dimensions: MISRA compliance, bug patterns, and coding guidelines. 
+
+Evaluate both models separately to compare the effect of fine-tuning across different model sizes and architectures. 
+
+Evaluation 
+
+Compare three configurations: the base model, the fine-tuned model, and static analysis tool output, using the Axivion Bauhaus rule set as a reference. 
+
+Use evaluation metrics such as precision and recall for violation detection, quality of generated explanations through human evaluation, and actionability of suggested fixes through developer feedback. 
+
+Conduct a human evaluation with embedded C developers to assess explanation clarity and fix usefulness. 
+
+Technical Requirements 
+
+Open-source code LLMs: Phi-4 Mini and Qwen2.5-Coder-7B 
+
+Quantization toolchain: llama.cpp, GGUF format 
+
+Fine-tuning libraries: Hugging Face Transformers, PEFT, TRL, Datasets 
+
+Local model serving: Ollama 
+
+Static analysis reference tools: cppcheck and MISRA C:2012 rule set 
+
+Evaluation dataset: NIST Juliet Test Suite, open-source embedded C repositories 
