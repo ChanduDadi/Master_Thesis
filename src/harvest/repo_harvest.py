@@ -32,8 +32,14 @@ def clone_repo(repo_name: str, repos_root: str) -> Path:
     config = REPO_CONFIGS[repo_name]
     dest = Path(repos_root) / repo_name
     if not dest.exists():
+        # --recurse-submodules is a no-op for repos without submodules (all the
+        # others here), but STM32CubeF4 ships Drivers/STM32F4xx_HAL_Driver and
+        # Drivers/CMSIS as git submodules -- without this flag those directories
+        # clone as empty placeholders and every static analyzer silently finds 0
+        # files to scan there.
         subprocess.run(
-            ["git", "clone", "--depth", "1", config["clone_url"], str(dest)],
+            ["git", "clone", "--depth", "1", "--recurse-submodules", "--shallow-submodules",
+             config["clone_url"], str(dest)],
             check=True,
         )
     return dest

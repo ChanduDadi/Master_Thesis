@@ -179,14 +179,18 @@ def _compute_dtype():
     return torch.bfloat16 if _use_bf16() else torch.float16
 
 
-def _load_base_model_and_tokenizer(model_id: str):
+def _load_base_model_and_tokenizer(model_id: str, load_in_4bit: bool = True):
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=_compute_dtype(),
-        bnb_4bit_use_double_quant=True,
+    bnb_config = (
+        BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=_compute_dtype(),
+            bnb_4bit_use_double_quant=True,
+        )
+        if load_in_4bit
+        else None  # plain bf16/fp16 LoRA: base weights stay unquantized
     )
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     if tokenizer.pad_token is None:
@@ -222,6 +226,9 @@ def run_qlora_training(
     target_mode: str = "full",
     real_fraction: float | None = None,
     rule_cap: int = 60,
+    seed: int | None = None,
+    load_in_4bit: bool = True,
+    gradient_checkpointing: bool = False,
 ) -> str:
     """Run one QLoRA SFT pass over `train_path`, eval on `val_path` each epoch, and
     save the resulting LoRA adapter (not a merged model -- merging is a later,
@@ -242,8 +249,19 @@ def run_qlora_training(
     from peft import LoraConfig, prepare_model_for_kbit_training
     from trl import SFTConfig, SFTTrainer
 
-    model, tokenizer = _load_base_model_and_tokenizer(model_id)
-    model = prepare_model_for_kbit_training(model)
+    if seed is not None:
+        # The HF Trainer seeds batching/dropout itself (default 42), but SFTTrainer builds the
+        # LoRA adapter BEFORE the Trainer sets that seed, so the adapter's random init was
+        # unseeded. Setting it here, before the model and adapter exist, fixes that too.
+        from transformers import set_seed
+
+        set_seed(seed)
+    seed_kwargs = {"seed": seed, "data_seed": seed} if seed is not None else {}
+
+    model, tokenizer = _load_base_model_and_tokenizer(model_id, load_in_4bit=load_in_4bit)
+    if load_in_4bit:
+        model = prepare_model_for_kbit_training(model)
+    print(f"[qlora_train] base weights: {'4-bit NF4 (QLoRA)' if load_in_4bit else 'unquantized (LoRA)'}")
 
     train_records = _load_jsonl(train_path)
     val_records = _load_jsonl(val_path)
@@ -303,8 +321,11 @@ def run_qlora_training(
         bf16=use_bf16,
         fp16=not use_bf16,
         report_to="none",
+        gradient_checkpointing=gradient_checkpointing,
+        gradient_checkpointing_kwargs={"use_reentrant": False} if gradient_checkpointing else None,
         completion_only_loss=True,
         packing=False,
+        **seed_kwargs,
         **{length_kwarg: max_seq_length},
     )
 
@@ -356,6 +377,17 @@ def main() -> None:
     parser.add_argument("--max-train-samples", type=int, default=None)
     parser.add_argument("--max-val-samples", type=int, default=None)
     parser.add_argument("--max-steps", type=int, default=-1)
+    parser.add_argument("--no-4bit", action="store_true", help="plain bf16 LoRA instead of QLoRA")
+    parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--grad-accum", type=int, default=8)
+    parser.add_argument("--save-steps", type=int, default=100)
+    parser.add_argument("--max-seq-length", type=int, default=DEFAULT_MAX_SEQ_LENGTH)
+    parser.add_argument("--target-mode", default="full", choices=["full", "verdict"])
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--real-fraction", type=float, default=None,
+                        help="share of real-code windows in the --max-train-samples subset")
+    parser.add_argument("--rule-cap", type=int, default=60)
     args = parser.parse_args()
 
     run_qlora_training(
@@ -369,6 +401,16 @@ def main() -> None:
         max_train_samples=args.max_train_samples,
         max_val_samples=args.max_val_samples,
         max_steps=args.max_steps,
+        load_in_4bit=not args.no_4bit,
+        gradient_checkpointing=args.gradient_checkpointing,
+        per_device_train_batch_size=args.batch_size,
+        gradient_accumulation_steps=args.grad_accum,
+        save_steps=args.save_steps,
+        max_seq_length=args.max_seq_length,
+        target_mode=args.target_mode,
+        seed=args.seed,
+        real_fraction=args.real_fraction,
+        rule_cap=args.rule_cap,
     )
 
 

@@ -376,4 +376,381 @@ This is raw material for the Methodology/Implementation chapters later — don't
   offline on CPU — too slow for interactive use, workable for a batch/offline tool.
 - **Phase 3 is now fully done, no open gaps**, ~4 weeks ahead of its 15 Nov deadline.
 
+## 2026-10-22 (Day 16)
+- Phi-4-mini still loses to the token-bag baseline on at least one split for every
+  adapter (v2_cl/v3_verdict/v4_mix), while Qwen's adapter beats it on both. Rather than
+  keep tuning training hyperparameters blind, decided to widen real-code harvesting
+  first (more rule/repo diversity directly attacks the train/dev rule-coverage mismatch
+  already diagnosed in 19e/19i) and then visualize the resulting data before any further
+  training changes.
+- Added 5 repos to `src/harvest/repo_configs.py`: `stm32_hal` (STM32CubeF4 HAL driver),
+  `contiki_ng`, `riot`, `lwip`, `tinyusb` — alongside the original freertos/zephyr/mbedtls,
+  matching PLAN.md's original 8-repo target list. Section 13's harvest cell now wraps
+  each repo in try/except so one bad config can't block the rest.
+- Three real bugs hit getting this to actually work, each a useful lesson:
+  1. **`stm32_hal` returned 0 findings from all 4 tools.** Root cause: STM32CubeF4 ships
+     `Drivers/STM32F4xx_HAL_Driver` and `Drivers/CMSIS/...` as git submodules; a plain
+     `git clone --depth 1` leaves them as empty placeholder directories, so every
+     analyzer silently found nothing to scan. Fixed by adding
+     `--recurse-submodules --shallow-submodules` to `clone_repo()` in
+     `repo_harvest.py` (a no-op for the other 7 repos, which have no submodules).
+  2. **Flawfinder CSV parsing crashed** (`AttributeError: 'NoneType' object has no
+     attribute 'isdigit'`) once stm32_hal's real HAL driver files were actually being
+     scanned. `row.get("Line", "")` is not a safe default: `csv.DictReader` fills a row
+     with fewer columns than the header (seen on a HAL driver warning message with an
+     embedded newline) using `None`, not `""`, so the `.get` default never kicks in.
+     Fixed to `(row.get("Line") or "").isdigit()` in `flawfinder_runner.py`.
+  3. **R3's fallback reload was silently hardcoded to the original 3 repos**
+     (`for repo_name in ("freertos", "zephyr", "mbedtls")`), so even after fixing 1-2,
+     the 5 new repos' findings never reached `splits_v2/train.jsonl` unless Section 13
+     had just run in the exact same kernel session. Fixed to glob every
+     `*_findings.json` actually present in `RAW_DIR` instead of a fixed list.
+  Each fix needed 2-3 retries past Google Drive's `src.zip` sync lag and VS Code
+  reverting a cell's content back to Colab's last-saved version on file reopen (both
+  previously-known issues, see Day 11-13) before it actually reached Colab. For the
+  flawfinder fix specifically, ended up monkey-patching the corrected function directly
+  into the already-imported `repo_harvest` module from inside the Colab cell, bypassing
+  `src.zip`/Drive entirely, rather than waiting on sync again.
+- Also learned the hard way what actually needs re-doing after a Colab runtime restart:
+  not just the repo clones (`/content/repos`, confirmed already understood), but also
+  the Juliet Test Suite download (`/content/juliet`) — both live on `/content`, which is
+  wiped on every restart, while the harvested findings JSON and built datasets persist
+  fine on Drive. A cheap repo-clone-only helper (loops `clone_repo` with no analysis)
+  avoids re-running the full, slow cppcheck/clang-tidy/flawfinder sweep just to restore
+  the local checkouts R3 needs for code-snippet extraction.
+- **Final result:** all 8 repos genuinely flow into the dataset now. Train set grew to
+  19,799 (from 19,477 before this expansion, from 16,282 before the repo-count
+  expansion started) with `stm32_hal` now a real contributor (`stm32_hal/p0,p1,p2`
+  balance groups, 78 `stm32_hal-clean-window` samples in the final train breakdown).
+  Dev set (`dev_set_v2`) and the CWE holdout are unaffected by this — they were never
+  wired to Section 13's harvest, only Juliet + the one original FreeRTOS findings file.
+- Next: visualize the resulting dataset (class balance per source, rule-ID distribution
+  train vs. dev, code-length distribution) before any further training changes — this
+  was the whole point of doing the harvest expansion first.
 
+## 2026-10-23 (Day 17)
+- **Root cause of most "stale src.zip" episodes since Oct 12 found:** every `src.zip` I rebuilt
+  from PowerShell lacked the `src/` prefix on its entries (`dataset/x.py`, not
+  `src/dataset/x.py`). `extractall('/content')` therefore wrote `/content/dataset/...`, while
+  `import src.*` kept using the old `/content/src/`. This looked like Drive sync lag (and
+  partly was) but waiting never fixed it. Zip is now built with the `src/` prefix; the R2 cell
+  re-extracts and fails loudly (`ImportError` on a new symbol) if Colab sees an old zip.
+  Not proven that every earlier episode was this, but the symptom (new code never arriving
+  despite waiting) matches.
+- Label noise measured: 31.5% of dev and 16.7% of train real-code "violations" had non-MISRA
+  ids, among them `missingInclude(System)`, `syntaxError`, `preprocessorErrorDirective`,
+  `unknownMacro`, `clang-diagnostic-*` (parser/config failures, not defects) and `unusedFunction`
+  (unreliable on a one-directory scan). Added `NON_DEFECT_RULE_IDS` filter in
+  `instruction_pairs.attach_code_snippets`: 5,849 of 113,609 findings (5.1%) dropped, but riot
+  lost 59% of its findings. `unusedFunction` was dropped too; it is one constant to put back.
+- Bug in my own multi-repo dev code: "clean" windows only stayed clear of the 20 findings picked
+  per repo, not the hundreds of others in those files. Now clear of every finding in the file and
+  matched to the violations on preprocessor share. Test on synthetic data passes.
+- `datasketch` missing in a fresh session silently skips MinHash near-dup removal (train grew to
+  22.4k with Juliet duplicates leaking into val/test). R1 now installs it, R3 imports it.
+- Clean rebuild: dev_set_v2 = 419 (236 violation / 183 clean, 0 non-defect ids, 0 leak tokens);
+  splits_v2 train/val/test = 19,359 / 2,413 / 2,434, MinHash dropped 17,523, Juliet 5,025 per
+  class, real-code 4,634 violation vs 4,635 clean. Code-length medians 337 vs 337.
+- Rule mix (R5): train real-code is skewed (misra-2.5 = 24%, 17.8 = 8%, 10.4 = 6.5%); dev is
+  flat across 70+ rules because it samples distinct rule ids first. 5 of dev's top-8 rules
+  (5.5, 12.3, 11.5, 21.6, 21.1) are not in train's top 15. Partly by design (dev tests breadth),
+  and it is what rule-capping in the v4 mix recipe targets.
+- Open: dev clean windows are scarce for riot (4 vs 20 violations) and contiki_ng (7 vs 20), so
+  read per-repo dev numbers only pooled. Every earlier score (AUROC table, baselines, GGUF F1)
+  was computed on the old 183-sample dev set and has to be re-scored on this one before any
+  comparison.
+- Later the same day, after reading 15 random samples (3 each from train/val/test/dev/holdout,
+  seed 7; scripts in the scratchpad, not in the repo):
+  1. **Juliet C++**: 16.4% of train Juliet samples had C++ constructs (`new`, `delete`, references);
+     the loader read `.cpp` files. Now `.c` only (`include_cpp=False`). 0.0% C++ afterwards.
+  2. **Project-wide MISRA rules 2.5 / 8.4 / 8.6** dropped from train and dev (a window of
+     `#define` lines cannot show whether a macro is used elsewhere). I first said this was
+     "about 12%" of real-code violations; that was wrong: it was 33% of the old train
+     violations (1,530 of 4,634) and 75% of all raw findings (85,579 of 113,609; Zephyr 95%,
+     TinyUSB 83%). The final real-code train set shrank 16% (4,634 -> 3,881 violations) because
+     balancing is limited by clean windows.
+  3. **Message-string tell in Juliet**: `"data value is too large to perform arithmetic safely."`
+     sat in 1,134 clean vs 55 violation train samples (27% vs 1.3%); dev 6/36 clean vs 0; holdout
+     `"pointer is NULL"` 3 clean vs 0. The `bad|good` leak check cannot see this. Fix: message text
+     of `printLine`/`printWLine` calls was first blanked to `"msg"`. **That was not enough** (found
+     when "msg" showed up among the top clean tokens of the token-bag baseline, which I had
+     wrongly called ready): the call itself still marked the safe branch, `printLine("msg")` sat
+     in 31.8% of clean vs 9.1% of violation train Juliet samples, 58.3% vs 11.1% of dev Juliet
+     and 73.7% vs 23.7% of the CWE holdout. My tell check ignored literals under 6 chars, so it
+     was blind to it. Real fix: the whole message statement and the empty `else { }` it leaves
+     are removed (`strip_print_messages`); the guard stays, since that is real evidence the model
+     should judge. Format strings and AAAA buffers kept. `find_literal_tells` now counts
+     literals of 3+ chars and runs in R2/R3.
+  4. Measured and left in: inline asm (`__asm volatile (...)`) in FreeRTOS port files appears in
+     5.1% of real-code clean vs 1.7% of violation train windows (7.8% vs 1.4% test). Likely
+     because cppcheck does not flag asm. Dev is balanced (2.0% clean vs 2.5% violation), so it
+     gives no free points in evaluation; train carries a weak "asm -> clean" prior. For Limitations.
+  Remaining non-MISRA labels: 12.1% of real-code train violations (flawfinder `buffer` 114,
+  clang-tidy `bugprone-*` lints), 19.0% of dev (cppcheck style checks). Judgment call, kept.
+- Final data for the retrain (after the statement-removal rebuild): dev_set_v2 = 420 (236/184),
+  cwe_holdout_v2 = 116 (59/57), splits_v2 train/val/test = 16,247 / 2,025 / 2,048 (Juliet 4,224
+  per class, cert-c 20/20, real code ~3,880 per class), MinHash dropped 5,014. Verified on the
+  files themselves (not just the run log): literal `printLine`/`printWLine` message calls left in
+  Juliet = 0 in train, dev and holdout (was 31.8% clean vs 9.1% violation train; 73.7% vs 23.7%
+  holdout); one-sided literals of 6+ chars = 0. Still flagged by the tell check and kept on purpose:
+  `"%s\n"` (the CWE134 fix itself, 98 clean vs 9 violation train) and inline-asm strings in
+  FreeRTOS ports (~4.7% of clean vs 0.2% of violation train samples; dev balanced).
+  Token-bag baseline on this train: dev F1 0.633, holdout F1 0.641; shape-only 0.465 / 0.422.
+- Moved the superseded cells (sections 3-5, 9-11, 15-18, 19c-19h, 36 cells) from
+  `colab_phase0_setup.ipynb` into `colab_archive_superseded.ipynb`. Checked with an `ast`
+  pass: no active cell uses a name defined only in the archive.
+- **Retrain + score on the cleaned data (supersedes every earlier AUROC table).** Same recipe for
+  both (verdict-only, 4,000 of 16,247 train samples, rule_cap 60, 1 epoch). Phi trained in fp16
+  on a T4 (46 min, loss 0.072/0.069), Qwen in bf16 on an A100 (21 min, loss 0.051/0.047). No seed.
+  AUROC, dev = 420 samples (8 repos), holdout = 116 (95% CIs are about +/-0.05 on dev, +/-0.09
+  on holdout):
+  | model | dev all | dev Juliet | dev real code | holdout |
+  |---|---|---|---|---|
+  | Phi-4-mini base | 0.540 | 0.599 | 0.560 | 0.708 |
+  | Phi-4-mini clean_mix | 0.618 | 0.866 | 0.558 | 0.740 |
+  | Qwen7B base | 0.530 | 0.576 | 0.555 | 0.705 |
+  | Qwen7B clean_mix | 0.669 | 0.884 | 0.611 | 0.751 |
+  | token-bag LR | 0.696 | 0.844 | 0.674 | 0.618 |
+  Paired bootstrap (same samples, 2,000 resamples): the fine-tuning gain on Juliet is real (Phi
+  +0.27, Qwen +0.31, CIs exclude 0); on real code Phi +0.00 [-0.06,+0.06], Qwen +0.056
+  [-0.015,+0.127] (not significant); on the holdout +0.03 / +0.05 (CIs cross 0). Qwen vs Phi:
+  +0.051 on dev [-0.001,+0.098], borderline. The token-bag matches the LLMs on Juliet (0.844),
+  so a high Juliet AUROC is learnable from surface patterns and is not evidence of understanding.
+  **The earlier claim "Qwen's adapter beats the token-bag baseline on both splits (0.797/0.789
+  vs 0.750/0.760)" does not hold on the cleaned data**: dev 0.669 vs 0.696 (bag ahead, CIs
+  overlap), holdout 0.751 vs 0.618 (Qwen ahead, CIs overlap). The token-bag's holdout score fell
+  0.760 -> 0.618 once the Juliet message tell was removed, consistent with that tell having
+  inflated it (dev and holdout were also rebuilt, so this is not a controlled comparison).
+  Real embedded code is the weak spot: every model is at 0.56-0.61 and the bag reaches 0.674.
+- **R7: Qwen on the full train split (16,247 samples, 1 epoch, seed 42, bf16, 85 min).** Loss
+  0.078 -> 0.027 train, 0.058 -> 0.027 val, token acc 97.6% -> 98.9%; val loss still falling at
+  the end. AUROC: dev all 0.764 [0.717,0.810], Juliet 0.926, **real code 0.721 [0.668,0.775]**,
+  holdout 0.638 [0.532,0.741] (token-bag: 0.696 / 0.844 / 0.674 / 0.618). Paired bootstrap vs the
+  4,000-sample run (R6): dev all +0.096 [+0.056,+0.137], real code **+0.110 [+0.059,+0.161]**,
+  Juliet +0.042 [-0.010,+0.104], **holdout -0.113 [-0.195,-0.027]**. Vs the untuned base: real
+  code +0.166 [+0.091,+0.236] (the first significant real-code gain), holdout -0.067 [-0.205,+0.080].
+  Real-code gain is broad, not one repo (R6 -> R7 per repo, n=24-111 each, direction only):
+  freertos 0.67 -> 0.77, mbedtls 0.71 -> 0.85, lwip 0.45 -> 0.60, riot 0.31 -> 0.81,
+  tinyusb 0.48 -> 0.67; contiki_ng, stm32_hal, zephyr flat.
+  **Trade-off on unseen CWEs:** CWE476 (null pointer) AUROC base 0.851 -> R6 0.810 -> R7 0.606
+  while CWE369 (divide by zero) goes 0.624 -> 0.728 -> 0.798 (n~58 each, direction only).
+  Hypothesis, not tested: training on buffer/format-string/integer-overflow Juliet families
+  (52% of the data) overwrites what the base model already knew about null pointers, while
+  divide-by-zero resembles the integer-overflow family. **Vs the token-bag on the same samples**
+  (the bag also trained on the full train split, so this one is data-matched; paired bootstrap):
+  Qwen R7 - bag: dev all +0.068 [+0.025,+0.112], Juliet +0.082 [+0.004,+0.168], real code +0.046
+  [-0.001,+0.095] (borderline), holdout +0.020 [-0.081,+0.124] (tie). For comparison Qwen R6 - bag:
+  real code -0.064 [-0.126,-0.002], holdout +0.133 [+0.002,+0.266]; Phi R6 - bag: dev all -0.079
+  [-0.133,-0.024], real code -0.116 [-0.178,-0.052], holdout +0.122 [-0.001,+0.245]. So R7 is the
+  first model to beat the bag on the dev set, but it gave up the holdout edge R6 and Phi R6 had.
+  Per repo (n=24-111, direction only): R7 ahead of the bag on freertos, mbedtls, riot, stm32_hal;
+  behind on lwip (0.60 vs 0.72). Phi R7 was interrupted at
+  step ~300 on an A100 (checkpoints 200/300 in `phi4mini_qlora_full1ep`, bf16, left untouched).
+  A100 units ran out, so the Phi full-data run is redone from scratch on a T4 in
+  `phi4mini_qlora_full1ep_fp16` (about 3 h, fp16, same GPU type as Phi's 4,000-sample run, which
+  isolates the data effect within Phi).
+
+## 2026-10-27 (Day 18) -- analysis that needs no GPU (saved scores only)
+- **Fusing LLM and token-bag scores** (average of percentile ranks, no fitting, paired bootstrap).
+  Qwen R7 + bag: dev all 0.752 vs Qwen R7 0.764 alone (-0.012 [-0.034,+0.010], no gain), vs bag
+  +0.056 [+0.033,+0.080]. Qwen R6 + bag: dev all 0.708 vs R6 0.669 (+0.040 [+0.012,+0.068]), real
+  code +0.057 [+0.024,+0.092], holdout 0.734 vs R6 0.751 (n.s.) and vs bag +0.116 [+0.039,+0.191].
+  Phi R6 + bag: dev all +0.068 [+0.039,+0.098] over Phi alone. Reading: fusion lifts a weak LLM up to
+  the level of the better component but not past it, and gives nothing for the strongest model. The
+  two score alike (Spearman 0.67-0.70 on dev); only about 10 of 200 real-code violations are ranked
+  high by exactly one of them. So the LLM-vs-bag "complementarity" is small. Note this is LLM vs a
+  bag-of-words, NOT LLM vs a static analyzer: RQ5 as written is still unmeasured, and cannot be
+  measured on dev because the dev labels come from cppcheck itself (circular).
+- **Error analysis, Qwen R7, dev real code**, threshold at 20% false alarms on clean windows:
+  recall 88/200 = 44%. Best rules: 20.7 6/6, 20.10 5/5, 21.1 8/9, 21.6 5/6 (preprocessor and
+  standard-library rules, mostly visible as tokens). Worst: 5.5 0/21, 2.7 0/5, 12.3 1/10, 7.2 1/8,
+  10.4 3/8. The token-bag has the same profile (5.5 1/21, 12.3 1/10, 2.7 0/5).
+- **Rule 5.5 ("identifiers distinct from macro names") is undecidable from a window**, like 2.5 /
+  8.4 / 8.6: the three samples read are FreeRTOS function definitions (`xTaskResumeAll`,
+  `pcTaskGetName`, ...) whose names collide with macros defined elsewhere; nothing in the window is
+  wrong. It is 21 of 200 dev real-code violations (10.5%, all FreeRTOS). Sensitivity analysis with
+  those 21 removed (all models, same samples): Qwen R7 real code 0.721 -> 0.736, token-bag 0.674 ->
+  0.685, Qwen R7 - bag real code +0.046 [0.000,+0.098] -> +0.051 [+0.008,+0.099]. Small effect, no
+  conclusion changes, so the data was NOT rebuilt; report it as a post-hoc sensitivity analysis and
+  consider adding 5.5 to `CONTEXT_DEPENDENT_RULE_IDS` for the next data rebuild.
+- Qualitative: the 3 clean windows Qwen R7 is surest are violations (a FreeRTOS `configASSERT(
+  strlen(...))`, an mbedtls typedef, an lwip checksum with a pointer-cast `((u8_t *)&t)[1]`) are
+  arguably real concerns: "clean" only means no tool finding within 6 lines, so some false alarms
+  may be misses of the labeller. The 3 surest misses were rule 2.7 (unused parameter in a no-op
+  stub), 8.2 (parameterless definition `critical_enter()`) and 7.2 (U suffix).
+
+## 2026-11-01 (Day 19) -- Phi R7 scored (full train split, fp16 on a T4, from scratch)
+- Training ran the full 1,016 steps; final adapter in `phi4mini_qlora_full1ep_fp16`. Scores saved as
+  `scores_phi_full1_{dev,holdout}.json`.
+- AUROC [95% CI]: dev 0.723 [0.673,0.771]; Juliet 0.893; real code 0.668 [0.611,0.727]; holdout 0.625
+  [0.532,0.728]. (Phi R6: 0.618 / 0.866 / 0.558 / 0.740; Phi base: 0.540 / 0.599 / 0.560 / 0.708.)
+- Paired vs Phi R6: dev +0.105 [+0.055,+0.148], real +0.109 [+0.057,+0.159], Juliet +0.027 (n.s.),
+  holdout -0.114 [-0.222,-0.005]. Vs Phi base: real +0.108 [+0.040,+0.177], holdout -0.082 (n.s.).
+- Vs token-bag (same samples): dev +0.027 [-0.018,+0.073], real -0.007 [-0.056,+0.044], holdout +0.007
+  -> Phi R7 is level with the bag. Qwen R7 - Phi R7: dev +0.041 [+0.010,+0.073], real +0.053
+  [+0.015,+0.090], holdout +0.013 (n.s.): the 7B model is better in-distribution, tied on unseen CWEs.
+- Holdout by CWE: Phi CWE476 0.836 base -> 0.748 R6 -> 0.708 R7; CWE369 0.620 -> 0.710 -> 0.687.
+  Qwen R7: CWE476 0.606, CWE369 0.798. Null-pointer detection declines with more Juliet training in both
+  models; the Juliet-overwrites-prior-knowledge hypothesis is still untested.
+- Real-code AUROC by repo (Phi R7 / Phi R6 / Qwen R7): mbedtls 0.83/0.76/0.85, stm32_hal 0.70/0.66/0.85,
+  riot 0.74/0.36/0.81, tinyusb 0.71/0.55/0.67, zephyr 0.53/0.45/0.62, contiki_ng 0.59/0.54/0.58,
+  lwip 0.45/0.41/0.60. lwip stays below chance for Phi in every run.
+- Caveat: Phi R7 is fp16/T4 and Qwen R7 bf16/A100, so the model gap mixes model size and precision.
+
+## 2026-11-01 (Day 19, cont.) -- R8: lower Juliet share (Phi, T4)
+- Setup: all real-code train samples (~7,760) + ~1,940 Juliet = 9,700 samples (Juliet 20% vs 48% in R7),
+  `real_fraction=0.8, rule_cap=100000`, 1 epoch, seed 42, fp16/T4, 607 steps. Adapter
+  `phi4mini_qlora_lowjuliet_fp16`; scores `scores_phi_lowjuliet_{dev,holdout}.json`.
+- AUROC: dev 0.704 [0.653,0.752]; Juliet 0.818; real code 0.688 [0.631,0.749]; holdout 0.544
+  [0.446,0.659]. Paired vs R7: dev -0.019 (n.s.), Juliet -0.076 [-0.134,-0.032], real +0.020
+  [-0.009,+0.049] (n.s.), holdout -0.081 [-0.148,-0.016]. Vs R6: real +0.129 [+0.077,+0.182], holdout
+  -0.196 [-0.297,-0.084]. Vs bag: dev +0.008, real +0.013, holdout -0.074 (all n.s.).
+- Holdout by CWE: CWE476 0.713 (R7 0.708, R6 0.748, base 0.836); CWE369 0.400 (R7 0.687, R6 0.710).
+- Conclusion: hypothesis rejected. Cutting Juliet to 20% did not restore CWE476; the CWE476 decline from
+  base is already there at R6 and is not a function of the Juliet share. Real-code AUROC did not rise
+  with 2x more real-code share, so real-code gain from R6 -> R7 is mostly about total training steps /
+  more real code at all, not about removing Juliet. The holdout is Juliet-only code, so less Juliet
+  training hurts it (CWE369 falls below chance); the holdout measures "unseen CWE within Juliet style"
+  and is partly confounded with Juliet exposure. Not tested: whether the base model's CWE476 knowledge
+  is lost through any fine-tuning at all (e.g., lower LR / fewer steps), 2 epochs, marking the flagged line.
+
+## 2026-11-02 (Day 20) -- data size and a preprocessing audit
+- **Set sizes** (violation / clean): train 16,247 (Juliet 4,224/4,224; real 3,900/3,899); val 2,025;
+  test 2,048; dev 420 (real 200/148, Juliet 36/36); CWE holdout 116 (Juliet only, 59/57). Real-code
+  training windows by `source` tag: cppcheck 3,509, freertos 1,582, lwip 666, zephyr 504, tinyusb 501,
+  mbedtls 447, flawfinder 152, riot 131, clang 219, cert 40, stm32_hal 31, contiki_ng 17 (very uneven).
+  Only two points on the data-size curve (4k -> 16k gave +0.11 real-code AUROC for both models), so
+  whether data is the limit is open; R8 (more real share, same steps) did not help.
+- **Audit finding: dev leaks at file level for 7 of 8 repos.** `held_out._file_key` only covers
+  Juliet and FreeRTOS, so for mbedtls/riot/tinyusb/contiki_ng/lwip/zephyr/stm32_hal the dev windows come
+  from files that also supply training windows (39/40, 24/24, 40/40, 18/28, 35/39, 38/40, 26/26). Exact
+  code overlap train-dev is 0, but of 348 real dev samples 111 start within 13 lines of a train window
+  (overlapping/adjacent context), 109 more are in the same file, 128 are from files absent from train.
+  AUROC by group (Qwen R7 / Phi R7 / bag): no file in train 0.765/0.685/0.687; same file far
+  0.656/0.591/0.598; near a train window 0.795/0.774/0.765. Inflation is mixed and confounded with rule
+  mix (largest for Phi and the bag), model ranking unchanged. The train/val/test split is also random
+  per sample, not grouped by file.
+- **Decision:** one combined rebuild before more GPU time: (1) exclude dev files from train for all
+  repos, (2) split train/val/test grouped by file, (3) add rule 5.5 to the context-dependent list,
+  (4) check real-code headroom (raw findings 113,609 vs 7.8k kept). All models then get retrained and
+  re-scored; the numbers above stay as the first-generation results.
+- **Where real code is lost (from the v2 build log):** usable real violations are plentiful (22,097
+  findings after dropping non-defect and context-dependent rules; 18,948 unique file:line locations), but
+  balancing per (repo, preprocessor bucket) keeps min(violations, clean). Clean windows are the limit:
+  mbedtls p0 had 3,903 violation windows and 288 clean ones (kept 288+288); contiki_ng p0 184 vs 13;
+  riot/stm32_hal are violation-limited instead (stm32_hal p0: 23 violations vs 855 clean). Exact dedup
+  dropped 10,183 of 47,890 records and MinHash 5,014 more. So more total real data needs more clean windows
+  (relaxing margin / sampling from findings-free files of the same repos, with a file-style shortcut check)
+  or more repos, not a higher violation cap. Not done yet.
+- **Implemented (v3 pipeline, GPU-free, new paths `dev_set_v3` / `splits_v3` / `cwe_holdout_v3`):**
+  `held_out._file_key` now keys every repo as (repo, repo-relative path), so dev files are excluded from
+  train for all 8 repos; `split_dataset(group_by_file=True)` assigns each source file (Juliet files too)
+  to one split by hash, CERT C falls back to stratified-random; rule 5.5 added to
+  `CONTEXT_DEPENDENT_RULE_IDS`; Juliet training records carry their file. Local test (scratchpad
+  `test_v3.py`): keys match between dev and harvest records, no file crosses splits, split is
+  order-independent, 80/10/10 ratio holds. Notebook section R9 (3 cells) rebuilds dev v3, splits v3,
+  holdout v3 and prints set sizes, file overlap (must be 0), leak checks and the token-bag baseline on v3.
+  `src.zip` rebuilt (prefix `src/`) and copied to Drive. v2 data and results are untouched.
+
+## 2026-11-03 (Day 21) -- second-wave harvest and data v3 built
+- **R9a (2 Nov):** 7 permissive-license repos harvested (ThreadX, MCUboot, FreeRTOS-Plus-TCP, MQTT-C,
+  NuttX sched+mm, RT-Thread src, CMSIS RTX5): 30,815 raw findings, 15,747 usable (nuttx 5,882,
+  rt_thread 3,013, freertos_plus_tcp 2,503, cmsis_rtx 2,080, threadx 930, mcuboot 843, mqtt_c 496).
+  Distinct usable MISRA rule ids 83 -> 91. First run failed because `flawfinder` was not installed in the
+  session (it runs last, so cppcheck/clang-tidy work for 4 repos was lost); the cell now installs it and
+  checks all three analyzers up front. A re-clone of the 8 old repos 11 days after harvest was checked for
+  line drift (60 findings per repo, identifier-on-flagged-line test at the harvest-time commit vs today's
+  HEAD): no measurable difference (tinyusb 60/60 vs 60/60, mbedtls 56/56, zephyr 47/47, freertos 58/58,
+  lwip 56 vs 55), although Zephyr/tinyusb/mbedtls/lwip had commits in the scanned paths. Commit hashes were
+  not recorded at harvest time; record them for the thesis.
+- **Data v3 built (R9, GPU-free):** dev_set_v3 700 samples (real 340 viol / 288 clean from 14 repos, Juliet
+  36/36); cwe_holdout_v3 116 (unchanged); splits_v3 train 20,788 / val 2,709 / test 3,349. Train: real
+  6,072 viol / 6,232 clean (v2: 3,900/3,899), Juliet 4,224/4,220, CERT 20/20. Real-code windows per repo:
+  freertos 3,094, nuttx 2,531, freertos_plus_tcp 1,328, lwip 1,028, zephyr 883, rt_thread 769, tinyusb 693,
+  mcuboot 484, threadx 458, mbedtls 450, cmsis_rtx 425, riot 140, contiki_ng 17, mqtt_c 4, stm32_hal 0.
+- **File separation verified:** train/val/test/dev file overlap is 0 for all 6 pairs (v2 had 32% of real dev
+  samples within 13 lines of a train window). 9,557 of 57,595 real records (17%) were dropped because they
+  sit in dev files.
+- **Token-bag baseline on v3 (honest numbers, trained on v3 train):** dev 0.672 [0.630,0.712], Juliet
+  0.845, real code 0.658 [0.617,0.698], holdout 0.625 (v2: 0.696 / 0.844 / 0.674 / 0.618). Real-code CI
+  halved (dev real n = 628 vs 348).
+- **Known remaining issues in v3:** (1) clean-window supply still limits balancing (mbedtls p0 2,820
+  violation vs 194 clean, rt_thread p0 1,413 vs 350, cmsis_rtx p2 545 vs 21, nuttx p0 2,062 vs 831);
+  (2) stm32_hal has 0 training windows (110 of its 158 usable findings sit in the 6 dev files, the rest
+  were removed by dedup/balancing), so its 30 dev samples are a held-out-repo slice; contiki_ng 17 and
+  mqtt_c 4 are negligible; (3) inline-asm windows: 467 in train (156 viol / 311 clean, clean-lean 2:1,
+  cppcheck cannot analyse asm), 10 in dev; train one-sided asm string literals (`mrs r0, control`,
+  `tst r0, #1`, `svc %0`) occur 88-91x in clean and 0x in violation windows, but not in dev; (4) 'bad'/
+  'good' tokens in train: violation 88/10,316, clean 35/10,472 (small); (5) val/test real classes are not
+  balanced (grouped split), irrelevant for dev scoring.
+
+## Day 22 (2026-11-03) - Data audit, clean-up, learning curve
+
+- Re-audited v3 (no leaks): exact duplicates across sets 0 (except 1 train/holdout Juliet pair), shared source files 0 for all pairs, no comments/CWE ids/tool names in dev, violation vs clean windows same length. Found: 12 duplicate windows in dev, 1 train/holdout duplicate, 4 CERT C records with non-breaking spaces, 752/58/106/16 inline-asm real-code windows in train/val/test/dev (clean-lean 3:1 in train).
+- Added `src/dataset/postprocess.py::clean_splits` (called at the end of R9 cell 58); applied to Drive. v3 is now the cleaned version: train 20,035 / val 2,651 / test 3,243 / dev 672 / holdout 116. Old files in `data/pre_clean_backup/`. Real-code train 5,899 viol / 5,693 clean; dev real 319 / 281.
+- Near-duplicates (5-gram Jaccard >= 0.85) of a train record: real code 1% of val/test/dev; Juliet 43% of val/test, 38% of dev, 8% of holdout (flow variants), so Juliet scores are optimistic; trust real-code and holdout.
+- Token-bag on cleaned v3: dev 0.671, Juliet 0.847, real 0.656, holdout 0.620.
+- Bag learning curve (real-code train windows -> dev real AUROC): 500 0.598, 1k 0.622, 2k 0.638, 4k 0.651, 8k 0.663, all 11.6k 0.667. About +0.013 per doubling, flattening. Real+Juliet 0.656 (< real only), Juliet only 0.421 (below chance). Per-repo: nuttx 0.82, cppcheck 0.78, lwip/mqtt_c 0.75, mbedtls/zephyr 0.52, riot 0.47.
+- Notebook: cells 68-70 (Qwen section 19g) retargeted from splits_v2 to splits_v3 (same recipe, 4,000 samples, mix 0.5), adapter `qwen7b_qlora_v3_mix`, tag `ft_qwen_v3_mix`, base re-scored as `scores_base_qwen_v3_*`. Only the data differs from the v2 Qwen run.
+- Still open: record repo commit hashes at harvest; val/test real-code classes not balanced.
+
+- Added two private industrial projects as an evaluation-only set (`ind_a`, `ind_b`; proprietary, permission to evaluate and report to the company, not to publish). Slim zips (C/H sources only, no unit tests) in `private/` on Drive; workflow in `notebooks/colab_private_eval.ipynb` (harvest with cppcheck/clang-tidy/flawfinder, balanced windows via `load_multi_repo_samples`, scoring of base and fine-tuned models plus the token-bag). Not in any split, dev set, src.zip or the published dataset; `private/` is git-ignored.
+
+- Private-set check: 57% of the violation windows in the first private evaluation set had rule id `misra-config` (cppcheck MISRA addon meta-message "checking incomplete because of missing configuration"), which was missing from `NON_DEFECT_RULE_IDS`. Added it; `clean_splits` now also drops non-defect-rule violation records. Applied to the Drive v3 data: train 19,854 / val 2,635 / test 3,220 / dev 668 / holdout 116 (181 / 16 / 23 / 4 records dropped). Private set filtered to 311 samples (184 violation / 127 clean); raw copies kept in `private/raw_unfiltered/`.
+- Private-set AUROC after filtering (v2-trained adapters, never saw this code): ft Qwen 0.792 [0.734, 0.844], base Qwen 0.675, ft Phi 0.687 [0.623, 0.748], base Phi 0.566, token-bag 0.649 [0.585, 0.713]. Fine-tuned Qwen is about +0.14 over the bag and +0.12 over its base; Phi fine-tuning adds about +0.12 over its base and is slightly above the bag (0.687 vs 0.649, CIs overlap). The private set has 23 duplicate records (288 distinct windows), not yet removed.
+
+## Day 23 (2026-11-04) - First leak-free scores (T4 session)
+
+- R10, existing v2-trained adapters scored on the clean dev_set_v3 (668; real code n=596, Juliet n=72) and cwe_holdout_v3 (116). AUROC [95% CI]: dev all / real code: bag 0.670 / 0.654 [0.607, 0.698]; ft Phi full1ep 0.733 / 0.705 [0.663, 0.750]; ft Qwen full1ep 0.771 / 0.747 [0.708, 0.786]. Holdout: bag 0.622, Phi 0.625, Qwen 0.638 (all CIs about +-0.10, no difference). So the fine-tuned models still beat the bag on real code with the leak removed (Qwen +0.09, Phi +0.05); the old v2 dev numbers (Qwen 0.795) were only slightly inflated.
+- R11, Phi trained on v3 with 2,000 samples (125 steps; mix 0.5 = 1,040 real windows + 960 Juliet): dev 0.554, real code 0.557 [0.513, 0.602] (below the bag), holdout 0.696 [0.597, 0.782], private set 0.578 [0.518, 0.642] vs 0.687 for ft Phi full1ep. Interpretation: the budget is too small (about 1,000 real windows; the bag learning curve gives 0.62 at 1k), and a Juliet-heavy mix does not transfer to real code (bag trained on Juliet only: 0.42). This run says nothing about data quality; it only shows that 2k samples of this mix is too little.
+- Next: a Qwen v3 run on a stronger GPU with a real-code-heavy mix (all or most of the 11.4k real windows), then re-score on dev v3, holdout v3 and the private set.
+
+## Day 24 (2026-11-05) - RQ3 fix verifier scaffold
+
+- Added `src/eval/fix_verifier.py` (+ `tests/test_fix_verifier.py`, passes with fake analyzers; run `python tests/test_fix_verifier.py`). A proposed window is spliced into the original file; the finding's own tool is re-run on the original and the patched copy. Checks: original finding gone, no new findings (key = rule id + text of the flagged line, so line shifts do not matter), no new syntaxError, gcc -fsyntax-only not worse (only when the original compiles), patch not empty/unchanged. Cases whose finding cannot be reproduced on a single file are `invalid_case` and excluded from rates. Control patches: identity (must never succeed) and delete-flagged-line (measures how easily a degenerate fix satisfies the analyzer).
+- Notebook: R12 (controls on real tools, CPU, needs clone-only cell 33) and R13 (base Qwen proposes fixes, verified; GPU). Not run yet.
+- Known limits (to state in the thesis): success means "analyzer satisfied", not "behaviour preserved"; comment-based suppressions are lost; Juliet sanitizer runs (PLAN section 3 d) not implemented; fine-tuned adapters are verdict-only and cannot produce fixes until training targets with `fixed_code` exist.
+
+## Day 29 (2026-11-10) - Move to the FAU Alex cluster; first Qwen v3 run
+
+- **Cluster setup (NHR@FAU, project b195ab, Alex, A100-40GB).** Account became usable on 10 Nov (home dir is created on the first day after the invitation; "not permitted to use Alex" until then). Login via `csnhr.nhr.fau.de` jump host, `ssh alex` entry in the laptop `~/.ssh/config`. Everything lives in `$HPCVAULT` (`envs/thesis` uv venv, `hf_cache`, `thesis/{src,scripts,data,private,models,results}`); python 3.12, torch 2.11+cu128, transformers 5.22, peft 0.21, trl 1.17, bitsandbytes 0.50. Compute nodes run offline (`HF_HUB_OFFLINE=1`). Job scripts in `scripts/slurm/` (`gpu_test`, `train`, `score`, `setup_env.sh`); the 24 h job limit is handled by `qlora_train.py` resuming from the latest checkpoint in `out_dir`.
+- `qlora_train.py` CLI extended (`--no-4bit`, `--gradient-checkpointing`, `--real-fraction`, `--rule-cap`, batch/accum/seed/target-mode options); defaults unchanged, so the Colab recipe is unaffected. New `src/eval/score_cli.py` scores dev v3, the CWE holdout and the private set.
+- Decision: first Alex runs keep 4-bit NF4 QLoRA and the existing recipe (verdict target, seed 42, 1 epoch, max_val 200) so that only data and hardware change. bf16 LoRA is a separate ablation if wanted.
+- Smoke tests passed (GPU check; Phi-4-mini 20 steps, bf16 LoRA). Speed on A100-40GB: Qwen 7B 4-bit, batch 2 x accum 8, about 4.3 s/step.
+- **Run `qwen7b_v3_real85`:** Qwen2.5-Coder-7B, 4-bit, 9,000 samples (`real_fraction` 0.85, `rule_cap` 100000), 563 steps, 41 min, final eval loss 0.059. AUROC [95% CI], single seed:
+
+  | | dev all | dev real (n=596) | holdout | private (n=288) |
+  |---|---|---|---|---|
+  | Qwen base (rescored) | 0.544 | 0.553 [0.508, 0.601] | 0.705 [0.606, 0.795] | 0.659 [0.595, 0.722] |
+  | Qwen ft v3 real85 | 0.733 [0.697, 0.768] | 0.723 [0.684, 0.763] | 0.602 [0.492, 0.702] | 0.767 [0.711, 0.820] |
+  | (ref) Qwen ft v2 full split | 0.771 | 0.747 [0.708, 0.786] | 0.638 | 0.783 |
+  | (ref) token-bag | 0.670 | 0.654 [0.607, 0.698] | 0.622 | 0.627 |
+
+  Reading: +0.17 over base on real code, about +0.07 over the bag; no gain over the v2 full-split adapter (intervals overlap), and the holdout stays below the base (CIs about +-0.10). A real-code-heavy 9k mix does not beat the full split; the first Alex run is not evidence that more real code helps. Not paired-bootstrap compared yet.
+- Next: Qwen on the full v3 train split (19,854 samples, same recipe) as the closest repeat of the v2 run, then Phi, then possibly a second seed. Scores are in `results/v3/` (private ones in `private/results/`) on Alex.
+
+## Day 31 (2026-11-12) - Qwen on the full v3 split
+
+- **Run `qwen7b_v3_full1ep`** (Alex, A100-40GB): Qwen2.5-Coder-7B, 4-bit QLoRA, all 19,854 v3 train samples, 1 epoch, verdict target, seed 42; 1,241 steps in 1 h 29 min (4.3 s/step), final eval loss 0.049. Queue wait was about 4 h; the first submission (4988157) was marked CANCELLED by the scheduler and replaced by an identical job (4989270), cause unknown, no effect on the run.
+- AUROC [95% CI], single seed:
+
+  | | dev all | dev real (n=596) | holdout (n=116) | private (n=288) |
+  |---|---|---|---|---|
+  | Qwen base | 0.544 | 0.553 [0.508, 0.601] | 0.705 [0.606, 0.795] | 0.659 [0.595, 0.722] |
+  | Qwen ft v3 real85 (9k) | 0.733 | 0.723 [0.684, 0.763] | 0.602 [0.492, 0.702] | 0.767 [0.711, 0.820] |
+  | **Qwen ft v3 full split** | **0.765** [0.729, 0.799] | **0.743** [0.706, 0.782] | **0.712** [0.606, 0.804] | **0.760** [0.704, 0.821] |
+  | (ref) Qwen ft v2 full split | 0.771 | 0.747 [0.708, 0.786] | 0.638 | 0.783 |
+  | (ref) token-bag | 0.670 | 0.654 [0.607, 0.698] | 0.622 | 0.627 |
+
+- Reading: v3 full split ties the v2 full-split adapter on real code and the private set, so the leak fix and the seven extra repos did not change Qwen's quality. About +0.09 over the bag on real code (CIs barely separate; paired test pending). Full split vs the 9k real-heavy mix: +0.02 on real code, CIs overlap. Holdout: the full run is level with the base (0.712 vs 0.705), so the v2 drop below the base ("more in-distribution data costs unseen-CWE generalization") is not reproduced on v3.
+- **Paired bootstrap (new `src/eval/compare_cli.py`, 2,000 resamples, same samples for both models), A - B [95% CI]:**
+  full vs base: real code +0.190 [+0.134, +0.245], holdout +0.006 [-0.143, +0.158], private +0.101 [+0.032, +0.171].
+  full vs real85: real code +0.019 [-0.006, +0.044], holdout +0.109 [+0.049, +0.173], private -0.007 [-0.045, +0.032].
+  So fine-tuning gains on real code and private code are significant; the real-heavy 9k mix does not help real code; and its lower holdout is a real effect of the smaller Juliet share (~1,350 vs ~8,000 Juliet samples; the holdout is Juliet code), repeating R8, not noise. Separate CIs (0.712 [0.606, 0.804] vs 0.602 [0.492, 0.702]) overlap and hid this. Comparisons against the v2 adapter and the bag need their score files from Drive.
+- Queued: Phi-4-mini full v3 split (seed 42; note: earlier Phi runs were fp16 on a T4, this one is bf16 compute on an A100) and Qwen full v3 split with seed 43 (seed variance). Paired bootstrap comparisons pending.
+- **Paired against the Colab-era scores** (copied from Drive to Alex `results/v3/colab/`, `private/results/colab/`; all pairs matched on sample_id: 596 / 116 / 288). The bag here is `scores_bag_*` (cleaned v3, 668 samples); `scores_token_bag_*` is the older 700-sample pre-clean file. No bag score file exists for the private set.
+  v3 full vs v2 full (Qwen): real -0.004 [-0.035, +0.026], holdout **+0.073 [+0.018, +0.140]**, private -0.023 [-0.064, +0.018].
+  v3 full vs bag: real **+0.089 [+0.049, +0.133]**, holdout +0.089 [-0.003, +0.188].
+  v3 real85 vs bag: real **+0.070 [+0.029, +0.111]**, holdout -0.020 [-0.109, +0.072].
+  (ref) v2 full vs bag: real **+0.093 [+0.048, +0.139]**.
+  Reading: every Qwen adapter beats the bag on real code with a paired CI above 0 (RQ1 on real code). v3 data does not change real-code or private quality vs v2, but lifts the holdout by +0.07 (to the base level), so on v3 the "fine-tuning costs unseen-CWE generalization" effect is gone; possible reason: v3 removed same-file leakage. Single seed; the seed-43 run checks this.

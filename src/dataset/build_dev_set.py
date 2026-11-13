@@ -101,6 +101,7 @@ def load_juliet_samples(
     cwe_classes: list[str] | None = None,
     max_per_cwe: int = 8,
     seed: int = 42,
+    include_cpp: bool = False,
 ) -> list[DevSetSample]:
     """Walk the given CWE folders under `juliet_root`, pull matched bad/good function
     bodies out of each .c/.cpp file, and return a shuffled, capped-per-CWE sample list.
@@ -120,7 +121,12 @@ def load_juliet_samples(
         seen_code: dict[str, bool] = {}
         conflicting: set[str] = set()
         for cwe_dir in cwe_dirs:
-            for src_file in sorted(list(cwe_dir.rglob("*.c")) + list(cwe_dir.rglob("*.cpp"))):
+            # Juliet's .cpp files are C++ tests (new/delete, classes, references); this
+            # project is embedded C, so they are skipped unless asked for.
+            juliet_files = list(cwe_dir.rglob("*.c"))
+            if include_cpp:
+                juliet_files += list(cwe_dir.rglob("*.cpp"))
+            for src_file in sorted(juliet_files):
                 try:
                     text = src_file.read_text(errors="ignore")
                 except OSError:
@@ -186,7 +192,12 @@ def load_cppcheck_samples(
         return []
 
     data = json.loads(findings_path.read_text())
-    misra_findings = [f for f in data.get("misra", []) if f.get("id", "").startswith("misra-")]
+    from src.dataset.instruction_pairs import is_context_dependent_finding
+
+    misra_findings = [
+        f for f in data.get("misra", [])
+        if f.get("id", "").startswith("misra-") and not is_context_dependent_finding(f)
+    ]
 
     # One pass to prefer rule-id diversity: sort so first occurrence of each id comes first.
     seen_ids: set[str] = set()
@@ -326,6 +337,111 @@ def load_cppcheck_clean_samples(
     return samples
 
 
+def load_multi_repo_samples(
+    all_findings: list[dict],
+    exclude_repos: set[str] | None = None,
+    max_per_repo: int = 20,
+    context_lines: int = 6,
+    margin: int = 6,
+    seed: int = 42,
+) -> tuple[list[DevSetSample], list[DevSetSample]]:
+    """Real-code violation + clean samples from every harvested repo in `all_findings`
+    EXCEPT `exclude_repos` (FreeRTOS already has its own dedicated, hand-tuned samples
+    from `load_cppcheck_samples`/`load_cppcheck_clean_samples` above -- this adds the
+    *other* harvested repos so dev's real-code portion is not FreeRTOS-only, matching
+    the multi-repo training set R3 builds from the same `all_findings`). Caps samples
+    per repo so no single repo (Zephyr dwarfs the others in raw finding count) swamps
+    the rest.
+
+    Violation windows come from `attach_code_snippets` (the function R3 uses for the
+    training set, which also drops non-defect findings such as missing includes). Needs
+    the repos still on disk (same Colab session as the harvest), same requirement as it."""
+    from src.dataset.instruction_pairs import attach_code_snippets
+
+    exclude_repos = exclude_repos or set()
+    rng = random.Random(seed)
+
+    by_repo: dict[str, list[dict]] = {}
+    for f in all_findings:
+        repo = f.get("repo")
+        if repo and repo not in exclude_repos:
+            by_repo.setdefault(repo, []).append(f)
+
+    violation_samples: list[DevSetSample] = []
+    clean_samples: list[DevSetSample] = []
+    for repo, findings in sorted(by_repo.items()):
+        attached = attach_code_snippets(findings, context_lines=context_lines)
+        # Prefer rule-id diversity within this repo (same approach as load_cppcheck_samples).
+        seen_ids: set[str] = set()
+        ordered: list[dict] = []
+        leftovers: list[dict] = []
+        for rec in attached:
+            rid = rec.get("id")
+            if rid not in seen_ids:
+                seen_ids.add(rid)
+                ordered.append(rec)
+            else:
+                leftovers.append(rec)
+        rng.shuffle(leftovers)
+        picked = (ordered + leftovers)[:max_per_repo]
+        for rec in picked:
+            violation_samples.append(DevSetSample(
+                sample_id=f"{repo}:{rec.get('file')}:{rec.get('line')}:{rec.get('id')}",
+                code=rec["code"],
+                source=f"{repo}-{rec.get('tool', 'misra')}",
+                ground_truth_violation=True,
+                ground_truth_rule_id=rec.get("id"),
+                cwe_id=None,
+                metadata={"repo": repo, "file": rec.get("file"), "line": rec.get("line"),
+                          "message": rec.get("message")},
+            ))
+
+        # Clean windows from the same files, >= `margin` lines from EVERY finding in the
+        # file -- not just the picked ones: a Zephyr file carries hundreds of findings, so
+        # staying clear of only the 20 picked would label unpicked-violation windows
+        # "clean". Matched to this repo's violation windows on preprocessor share, as the
+        # FreeRTOS dev samples are (macro-block windows otherwise predict the label).
+        flagged_by_file: dict[str, set[int]] = {}
+        for f in findings:
+            if f.get("file") and f.get("line"):
+                flagged_by_file.setdefault(f["file"], set()).add(int(f["line"]))
+        pool: list[tuple[str, int, str]] = []
+        for path in sorted({rec["file"] for rec in picked}):
+            try:
+                lines = read_code_lines(path)
+            except OSError:
+                continue
+            for start_line, snippet in pick_clean_windows(
+                lines, flagged_by_file.get(path, set()), 6,
+                context_lines=context_lines, margin=margin, rng=rng,
+            ):
+                pool.append((path, start_line, snippet))
+        by_bucket: dict[str, list[tuple[str, int, str]]] = {}
+        for item in pool:
+            by_bucket.setdefault(preproc_bucket(item[2]), []).append(item)
+        for bucket, want in sorted(Counter(preproc_bucket(r["code"]) for r in picked).items()):
+            items = by_bucket.get(bucket, [])
+            rng.shuffle(items)
+            if len(items) < want:
+                print(f"[build_dev_set] WARNING: {repo}: only {len(items)} clean windows in "
+                      f"bucket {bucket} (violations have {want})")
+            for path, start_line, snippet in items[:want]:
+                clean_samples.append(DevSetSample(
+                    sample_id=f"{repo}:{path}:{start_line}:clean",
+                    code=snippet,
+                    source=f"{repo}-clean-window",
+                    ground_truth_violation=False,
+                    ground_truth_rule_id=None,
+                    cwe_id=None,
+                    metadata={"repo": repo, "file": path, "line": start_line},
+                ))
+
+    print(f"[build_dev_set] multi-repo: {len(violation_samples)} violation + "
+          f"{len(clean_samples)} clean samples across {len(by_repo)} repos "
+          f"(excluded: {sorted(exclude_repos)})")
+    return violation_samples, clean_samples
+
+
 def assemble_dev_set(
     juliet_root: str,
     findings_json: str,
@@ -335,6 +451,9 @@ def assemble_dev_set(
     seed: int = 42,
     juliet_max_per_cwe: int = 12,
     clean_cppcheck_samples: int = 60,
+    multi_repo_findings: list[dict] | None = None,
+    multi_repo_exclude: set[str] | None = None,
+    multi_repo_max_per_repo: int = 20,
 ) -> list[DevSetSample]:
     juliet_samples = load_juliet_samples(
         juliet_root, cwe_classes=cwe_classes, max_per_cwe=juliet_max_per_cwe, seed=seed
@@ -346,6 +465,15 @@ def assemble_dev_set(
     )
 
     combined = juliet_samples + cppcheck_samples + clean_samples
+
+    if multi_repo_findings:
+        exclude = multi_repo_exclude or {"freertos"}
+        mr_viol, mr_clean = load_multi_repo_samples(
+            multi_repo_findings, exclude_repos=exclude,
+            max_per_repo=multi_repo_max_per_repo, seed=seed,
+        )
+        combined += mr_viol + mr_clean
+
     rng = random.Random(seed)
     rng.shuffle(combined)
     combined = combined[:target_size]

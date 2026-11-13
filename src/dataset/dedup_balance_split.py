@@ -142,14 +142,39 @@ def balance(records: list[dict], seed: int = 42, by_group: bool = True) -> list[
     return balanced
 
 
+def _file_group(record: dict) -> str | None:
+    """Source file a record was cut from ("repo::path"), or None (CERT C examples).
+    Windows from one file overlap or neighbour each other, and a Juliet file holds a bad
+    function and its good siblings (near-duplicates with the label flipped), so a split
+    that scatters one file over train and val/test leaks."""
+    meta = record.get("metadata") or {}
+    path = meta.get("file")
+    if not path:
+        return None
+    repo = meta.get("repo") or record.get("source")
+    return f"{repo}::{str(path).replace(chr(92), '/')}"
+
+
+def _group_split(group: str, ratios: dict[str, float], seed: int) -> str:
+    """Deterministic file -> split assignment from a hash, so the same file always lands
+    in the same split regardless of record order."""
+    u = int(hashlib.sha256(f"{seed}|{group}".encode("utf-8")).hexdigest()[:12], 16) / 16 ** 12
+    if u < ratios["train"]:
+        return "train"
+    return "val" if u < ratios["train"] + ratios["val"] else "test"
+
+
 def split_dataset(
     records: list[dict],
     held_out_cwes: list[str] | None = None,
     ratios: dict[str, float] | None = None,
     seed: int = 42,
+    group_by_file: bool = True,
 ) -> dict[str, list[dict]]:
-    """Route held-out-CWE samples entirely to test; stratified-random split the rest
-    by (source, has_violation) bucket."""
+    """Route held-out-CWE samples entirely to test. With `group_by_file`, every record
+    cut from the same source file goes to the same split (hash of the file path), so no
+    file contributes to both train and val/test; records without a file (CERT C) and
+    `group_by_file=False` fall back to a stratified-random split by (source, has_violation)."""
     held_out_cwes = set(held_out_cwes or DEFAULT_HELD_OUT_CWES)
     ratios = ratios or DEFAULT_SPLIT_RATIOS
     rng = random.Random(seed)
@@ -157,12 +182,22 @@ def split_dataset(
     forced_test = [r for r in records if r.get("cwe_id") in held_out_cwes]
     remaining = [r for r in records if r.get("cwe_id") not in held_out_cwes]
 
+    splits: dict[str, list[dict]] = {"train": [], "val": [], "test": list(forced_test)}
+    if group_by_file:
+        ungrouped = []
+        for r in remaining:
+            group = _file_group(r)
+            if group is None:
+                ungrouped.append(r)
+            else:
+                splits[_group_split(group, ratios, seed)].append(r)
+        remaining = ungrouped
+
     buckets: dict[tuple, list[dict]] = defaultdict(list)
     for r in remaining:
         key = (r.get("source"), r["target"]["has_violation"])
         buckets[key].append(r)
 
-    splits: dict[str, list[dict]] = {"train": [], "val": [], "test": list(forced_test)}
     for key, bucket in buckets.items():
         rng.shuffle(bucket)
         n = len(bucket)

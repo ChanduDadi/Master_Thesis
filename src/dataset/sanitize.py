@@ -174,7 +174,29 @@ def sanitize_juliet_function(code: str, func_name: str) -> str:
     because Juliet's good helpers (`static void goodG2B()`) are static while the `_bad`
     entry points are not -- the qualifier alone would reveal the label."""
     code = re.sub(r"^\s*static\s+", "", strip_comments(code))
-    return neutralize_identifiers(code, func_name)
+    return strip_print_messages(neutralize_identifiers(code, func_name))
+
+
+# Juliet's safe branches print a message ("data value is too large to perform arithmetic
+# safely.", "data is NULL", ...) that its flawed twin never has. Measured on the training
+# set: that literal sat in 27% of clean vs 1.3% of violation samples; blanking only the text
+# to "msg" did not help (printLine("msg") still in 31.8% of clean vs 9.1% of violation train,
+# 73.7% vs 23.7% of the CWE holdout), because the call itself marks the branch. So the whole
+# message statement is removed, and the empty `else { }` it leaves behind. The guard that
+# makes the branch safe stays: that is real code, and the model should judge it.
+# Format strings and the "AAAA..." buffers that set the overflow length are untouched.
+_MSG_ARG = r'L?"(?:\\.|[^"\\\n])*"'
+_PRINT_MSG_STMT_RE = re.compile(rf'\bprintW?Line\s*\(\s*{_MSG_ARG}\s*\)\s*;')
+_ELSE_UNBRACED_MSG_RE = re.compile(rf'\belse\s+printW?Line\s*\(\s*{_MSG_ARG}\s*\)\s*;')
+_ELSE_EMPTY_RE = re.compile(r'\belse\s*\{\s*\}')
+_BLANK_LINE_RE = re.compile(r'(?m)^[ \t]*\n')
+
+
+def strip_print_messages(code: str) -> str:
+    code = _ELSE_UNBRACED_MSG_RE.sub('', code)
+    code = _PRINT_MSG_STMT_RE.sub('', code)
+    code = _ELSE_EMPTY_RE.sub('', code)
+    return _BLANK_LINE_RE.sub('', code)
 
 
 def has_label_literal(code: str) -> bool:
@@ -223,3 +245,37 @@ def find_label_leaks(samples: list[dict], top_n: int = 10) -> dict:
         print(f"[leak_check] {name:<9} n={st['n']:<6} with leak tokens: {st['leaky']:<6} "
               f"top: {st['tokens'].most_common(5)}")
     return report
+
+
+_TELL_LITERAL_RE = re.compile(r'"((?:[^"\\\n]|\\.){3,})"')  # >=3 chars: "msg"-style stubs count
+
+
+def find_literal_tells(samples: list[dict], min_count: int = 20, purity: float = 0.9,
+                       top_n: int = 5) -> list[tuple]:
+    """String literals that almost only occur in one class (>= `purity` of >= `min_count`
+    uses) -- a shortcut `find_label_leaks` cannot see because the words are not 'bad' or
+    'good'. Returns [(literal, n_violation, n_clean)] and prints the share of each class
+    that carries one. A clean run lists nothing."""
+    viol: Counter = Counter()
+    clean: Counter = Counter()
+    n = {True: 0, False: 0}
+    per_sample = []
+    for s in samples:
+        label = bool(s["ground_truth_violation"]) if "ground_truth_violation" in s else bool(s["target"]["has_violation"])
+        lits = set(_TELL_LITERAL_RE.findall(s["code"]))
+        n[label] += 1
+        per_sample.append((label, lits))
+        (viol if label else clean).update(lits)
+    tells = [(lit, viol[lit], clean[lit]) for lit in set(viol) | set(clean)
+             if viol[lit] + clean[lit] >= min_count
+             and max(viol[lit], clean[lit]) / (viol[lit] + clean[lit]) >= purity]
+    tell_set = {t[0] for t in tells}
+    carry = {True: 0, False: 0}
+    for label, lits in per_sample:
+        if lits & tell_set:
+            carry[label] += 1
+    print(f"[literal_tells] {len(tells)} one-sided literals; carried by "
+          f"{carry[True]}/{n[True]} violation and {carry[False]}/{n[False]} clean samples")
+    for lit, v, c in sorted(tells, key=lambda t: -(t[1] + t[2]))[:top_n]:
+        print(f"[literal_tells]   viol={v} clean={c} {lit[:60]!r}")
+    return sorted(tells, key=lambda t: -(t[1] + t[2]))

@@ -22,3 +22,6 @@ data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Private evaluation-only data (never commit)
+private/

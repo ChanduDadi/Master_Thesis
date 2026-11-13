@@ -157,7 +157,52 @@ def _load_records(path: Path) -> list[dict]:
     return json.loads(path.read_text())
 
 
-def attach_code_snippets(findings: list[dict], context_lines: int = 6) -> list[dict]:
+# Analyzer findings that are not code defects: cppcheck/clang saying "I could not parse or
+# resolve this" (missing headers from our scan config, syntax/preprocessor failures) or
+# whole-program checks that are unreliable on a one-directory scan (`unusedFunction`
+# cannot see callers outside the scanned path). Labelling these windows "violation" is
+# label noise -- a model cannot learn a defect from a missing include. Measured on the
+# 8-repo harvest: 31.5% of dev and 16.7% of train real-code "violations" were non-MISRA IDs.
+NON_DEFECT_RULE_IDS = frozenset({
+    "missingInclude", "missingIncludeSystem", "syntaxError", "preprocessorErrorDirective",
+    "unknownMacro", "unusedFunction", "checkersReport", "toomanyconfigs",
+    "normalCheckLevelMaxBranches", "unmatchedSuppression",
+    # cppcheck MISRA addon: "checking is incomplete because of missing configuration"
+    # (unresolved macro / unknown type). A tool meta-message, not a code defect; it was 57%
+    # of the violations in the first private industrial evaluation set.
+    "misra-config",
+})
+NON_DEFECT_RULE_PREFIXES = ("clang-diagnostic-",)
+
+
+def is_non_defect_finding(finding: dict) -> bool:
+    rule_id = str(finding.get("id") or "")
+    return rule_id in NON_DEFECT_RULE_IDS or rule_id.startswith(NON_DEFECT_RULE_PREFIXES)
+
+
+# Real MISRA rules whose violation cannot be decided from a ~13-line window because they
+# are project-wide: 2.5 (unused macro: depends on every other file), 8.6 (exactly one
+# external definition), 8.4 (a compatible declaration must be visible, usually in a header),
+# 5.5 (identifier distinct from every macro name: the colliding macro is defined elsewhere;
+# 21 of 200 dev real-code violations were 5.5, all FreeRTOS function definitions, and no model
+# or baseline found them).
+# A window of #define lines looks identical whether the macro is used elsewhere or not, so
+# these labels teach nothing decidable. Measured: 33% of the real-code train violations in the
+# first 8-repo build (1,530 of 4,634) and 75% of all raw findings (85,579 of 113,609; Zephyr was
+# 95% rule 2.5). The final real-code train set shrank only 16% since balancing is limited by clean windows.
+CONTEXT_DEPENDENT_RULE_IDS = frozenset({
+    "misra-c2012-2.5", "misra-c2012-5.5", "misra-c2012-8.4", "misra-c2012-8.6",
+})
+
+
+def is_context_dependent_finding(finding: dict) -> bool:
+    return str(finding.get("id") or "") in CONTEXT_DEPENDENT_RULE_IDS
+
+
+def attach_code_snippets(
+    findings: list[dict], context_lines: int = 6, drop_non_defects: bool = True,
+    drop_context_dependent: bool = True,
+) -> list[dict]:
     """Attach a small source-code window (± `context_lines` around the flagged line)
     to each raw static-analysis finding from `src/harvest/repo_harvest.py` (fields:
     file, line, id, message, severity, repo, tool, scan_path -- no "code" field yet).
@@ -169,9 +214,17 @@ def attach_code_snippets(findings: list[dict], context_lines: int = 6) -> list[d
     """
     attached = []
     skipped = 0
+    dropped = 0
+    dropped_ctx = 0
     file_cache: dict[str, list[str]] = {}
 
     for finding in findings:
+        if drop_non_defects and is_non_defect_finding(finding):
+            dropped += 1
+            continue
+        if drop_context_dependent and is_context_dependent_finding(finding):
+            dropped_ctx += 1
+            continue
         file_path = finding.get("file")
         line = finding.get("line")
         if not file_path or not line:
@@ -200,6 +253,12 @@ def attach_code_snippets(findings: list[dict], context_lines: int = 6) -> list[d
         record["ground_truth_violation"] = True
         attached.append(record)
 
+    if dropped:
+        print(f"[instruction_pairs] attach_code_snippets: dropped {dropped}/{len(findings)} "
+              f"non-defect findings (missing includes, parser errors, unusedFunction, ...)")
+    if dropped_ctx:
+        print(f"[instruction_pairs] attach_code_snippets: dropped {dropped_ctx}/{len(findings)} "
+              f"project-wide-rule findings (MISRA 2.5 / 5.5 / 8.4 / 8.6: not decidable from a window)")
     if skipped:
         print(f"[instruction_pairs] attach_code_snippets: skipped {skipped}/{len(findings)} "
               f"findings (unreadable file or out-of-range line)")

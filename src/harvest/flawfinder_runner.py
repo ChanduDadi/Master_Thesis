@@ -58,7 +58,12 @@ def _parse_flawfinder_csv(csv_text: str) -> list[dict]:
             "severity": _severity_from_level(level),
             "message": row.get("Warning", ""),
             "file": row.get("File"),
-            "line": int(row["Line"]) if row.get("Line", "").isdigit() else None,
+            # row.get("Line", "") is not enough: csv.DictReader fills missing
+            # trailing columns (a row with fewer fields than the header -- seen on
+            # stm32_hal's HAL driver files, likely a warning message with an
+            # embedded newline shifting columns) with None, not the "" default, so
+            # .get's default never kicks in and .isdigit() crashes on None.
+            "line": int(row["Line"]) if (row.get("Line") or "").isdigit() else None,
         })
     return findings
 

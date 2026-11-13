@@ -39,7 +39,7 @@ def load_held_out_ids(dev_set_path: str) -> set[str]:
 
 
 def _file_key(sample) -> tuple[str, str] | None:
-    """Return ("juliet"|"freertos", repo-relative posix path) for a dev-set sample or a
+    """Return (repo name or "juliet", repo-relative posix path) for a dev-set sample or a
     training record, or None if it cannot be tied to a held-out-able source file.
 
     Handles: DevSetSample / dev-set dicts (source + metadata.file) and raw harvest /
@@ -59,6 +59,16 @@ def _file_key(sample) -> tuple[str, str] | None:
         p = str(file_).replace("\\", "/")
         marker = "/repos/freertos/"
         return "freertos", p.split(marker, 1)[-1] if marker in p else p.rsplit("/", 1)[-1]
+
+    # Every other harvested repo: dev samples carry metadata.repo + an absolute checkout path
+    # (/content/repos/<repo>/<relpath>), training records the same under "repo"/"file" or
+    # under metadata. Key on (repo, path relative to the repo root).
+    repo = repo or (metadata.get("repo") if isinstance(metadata, dict) else None)
+    file_ = file_ or rel
+    if repo and file_:
+        p = str(file_).replace("\\", "/")
+        marker = f"/repos/{repo}/"
+        return str(repo), p.split(marker, 1)[-1] if marker in p else p
     return None
 
 
