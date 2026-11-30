@@ -1,0 +1,19 @@
+{
+ "tag": "rq4_phi4_14b_cp2ep_Q6_K",
+ "gguf": "/home/vault/b195ab/b195ab22/thesis/models/gguf/phi4_14b_v3_cp_os60x4_2ep/Q6_K.gguf",
+ "size_gib": 11.204044133424759,
+ "device": "gpu",
+ "threads": null,
+ "dev": {
+  "n": 668,
+  "auroc": 0.8144721233689205,
+  "sec_per_sample": 0.11772341650619986,
+  "tokens_per_sec": 2041.7923094714724
+ },
+ "holdout": {
+  "n": 116,
+  "auroc": 0.7496283080582813,
+  "sec_per_sample": 0.13299258084413756,
+  "tokens_per_sec": 2060.3301248118737
+ }
+}

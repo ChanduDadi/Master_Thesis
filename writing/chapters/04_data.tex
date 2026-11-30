@@ -1,0 +1,199 @@
+\chapter{Data}\label{ch:data}
+% DRAFT 1 (19 Nov 2026). Numbers computed from data/splits_v3, dev_set_v3, cwe_holdout_v3 and the
+% logbook. Private set: aggregate numbers only.
+
+This chapter describes where the code samples come from, how they are labelled, how the
+dataset was cleaned and split, and which sets are used for evaluation. All results in this
+thesis are reported on the third version of the dataset (v3); earlier versions are only
+mentioned where they explain a design decision.
+
+\section{Sources}\label{sec:data_sources}
+
+The dataset combines three kinds of C code.
+
+\paragraph{Open-source embedded repositories.}
+Real code is taken from 15 open-source embedded C projects: real-time operating systems
+(FreeRTOS, Zephyr, RIOT, NuttX, RT-Thread, ThreadX, Contiki-NG, CMSIS-RTX), network and
+protocol stacks (lwIP, FreeRTOS-Plus-TCP, MQTT-C), security and boot code (Mbed~TLS, MCUboot),
+the TinyUSB stack and the STM32F4 HAL drivers. Only permissively licensed repositories were
+used; projects under the GPL were left out on purpose. For the fix experiments
+(Chapter~\ref{ch:rq3}) every repository is pinned to the last commit before 3~November~2026,
+so that the original files can be re-analysed exactly.
+
+\paragraph{NIST Juliet test suite.}
+The Juliet test suite for C/C++~\cite{boland2012juliet} contains synthetic test cases, each
+with a flawed (\enquote{bad}) and a fixed (\enquote{good}) variant of the same function for one
+CWE class. It provides labels that are independent of any static analyzer. Only C files are
+used (\texttt{.cpp} files were removed after an audit found C++ constructs in 16\,\% of the
+first-generation samples). Four CWE classes are used for training: CWE-121 (stack-based buffer
+overflow), CWE-122 (heap-based buffer overflow), CWE-134 (uncontrolled format string) and CWE-190
+(integer overflow). Two further classes, CWE-369 (divide by zero) and CWE-476 (NULL pointer
+dereference), are never trained on and form a held-out test set
+(Section~\ref{sec:data_eval}).
+
+\paragraph{CERT C examples.}
+A small number of compliant and non-compliant code examples from the SEI CERT C coding
+standard (20 of each in the training split) are included for coverage of CERT rules.
+
+\paragraph{Private industrial code.}
+Two proprietary embedded C projects from industry (called \textit{ind\_a} and \textit{ind\_b})
+are used \emph{only for evaluation}. They are never trained on, are not part of any split or
+of the published dataset, and only aggregate results are reported.
+
+\section{Samples and Labels}\label{sec:data_labels}
+
+\paragraph{Code windows.}
+A sample from a real repository is a short window of code: the line reported by a static
+analyzer plus six lines before and after it (13 lines). Comments are removed, because they
+can leak the label (for example a comment explaining a MISRA deviation), so the median sample
+is 9 lines long in the real-code development set. A Juliet sample is a single extracted
+function. In Juliet, identifiers such as \texttt{bad}, \texttt{good} or the CWE number reveal
+the label, so all label-bearing identifiers are renamed to neutral names
+(\texttt{ident\_1}, \texttt{ident\_2}, \ldots) in a pseudo-random order, and the function itself
+becomes \texttt{target\_function}. Listing~\ref{lst:juliet_example} shows a training sample.
+
+\begin{lstlisting}[style=embc, caption={A Juliet training sample after renaming (CWE-190,
+labelled as a violation).}, label=lst:juliet_example]
+void target_function()
+{
+    short data;
+    data = 0;
+    if(globalReturnsTrue())
+    {
+        data = (short)RAND32();
+    }
+    if(globalReturnsTrue())
+    {
+        {
+            short result = data + 1;
+            printIntLine(result);
+        }
+    }
+}
+\end{lstlisting}
+
+\paragraph{Violation labels from static analyzers.}
+Real-code windows are labelled with four analyzers: cppcheck with its MISRA~C:2012
+addon~\cite{misra2012}, cppcheck's own checks, clang-tidy and Flawfinder. A window centred on a
+finding is a \emph{violation} sample, and the finding's rule identifier becomes the target rule.
+Across all splits the real-code violations cover 133 distinct rule identifiers, 74 of them MISRA
+rules. The largest groups are MISRA rule families 15 (control flow), 17 (functions),
+10 (essential type model) and 20 (preprocessor).
+
+\paragraph{Clean windows.}
+A window is labelled \emph{clean} if none of the analyzers reports a finding inside it or
+within a small margin around it. Clean windows are sampled from the same files as the
+violations and matched to them on the share of preprocessor lines, because MISRA findings
+cluster in macro-heavy code; without this matching the share of \texttt{\#} lines alone would
+predict the label. Clean windows from the same files are essential: in the first version of
+the data every real-code sample was a violation and every clean sample came from Juliet, so a
+model could reach a high score by recognising the code style instead of the defect.
+
+\paragraph{What the labels mean.}
+The real-code labels are weak labels. \enquote{Violation} means that an analyzer reported a
+finding, and \enquote{clean} means that no analyzer of this tool set reported one, not that the
+code is proven compliant. Analyzer false positives become false labels, and real defects that
+the analyzers miss appear as clean windows. Juliet labels do not have this problem but come
+from synthetic code. This is why the models are judged on several sets
+(Section~\ref{sec:data_eval}) and why the comparison with the analyzers in
+Chapter~\ref{ch:rq5} is made on Juliet only.
+
+\section{Cleaning and Leakage Control}\label{sec:data_cleaning}
+
+The dataset was built three times. Each rebuild followed an audit that read random samples
+from every split and checked for shortcuts that let a model predict the label without
+understanding the code. The main problems found and fixed were:
+
+\begin{itemize}
+  \item \textbf{Non-defect findings.} Some analyzer messages report configuration or parser
+        problems (missing includes, syntax errors, unknown macros) or are unreliable on a
+        partial scan (\texttt{unusedFunction}). These were removed as labels.
+  \item \textbf{Rules that cannot be decided from a window.} MISRA rules 2.5, 8.4 and 8.6 (and,
+        in v3, rule 5.5) depend on the rest of the program, for example whether a macro is used
+        elsewhere. Nothing inside a 13-line window shows the violation, so these rules were
+        dropped. They made up 75\,\% of all raw findings and a third of the first-generation
+        real-code violations.
+  \item \textbf{Label tells in Juliet.} The safe branches of Juliet functions often print a
+        message (e.g.\ \enquote{data value is too large to perform arithmetic safely}), which
+        appeared far more often in clean than in flawed samples. These print statements are
+        removed; the guarding condition, which is the real evidence, is kept.
+  \item \textbf{Leakage between splits.} An audit of the second version found that 32\,\% of
+        the development windows lay within 13 lines of a training window from the same source
+        file. In v3 the splits are therefore made by \emph{file}: no source file contributes to
+        more than one of train, validation, test and development (checked for all pairs).
+  \item \textbf{Other clean-up.} Windows consisting of inline assembly (which cppcheck cannot
+        analyse, so they were mostly labelled clean), exact duplicates, duplicates across the
+        train and development sets and near-duplicates (MinHash) were removed.
+\end{itemize}
+
+One limitation remains: Juliet contains many variants of the same test case that differ only
+in their control flow. After de-duplication, 43\,\% of the Juliet windows in the validation
+and test splits are still near-duplicates of a training window. Scores on Juliet samples are
+therefore optimistic, and the models are judged on real code, the held-out CWEs and the private
+set.
+
+\section{Training Splits}\label{sec:data_splits}
+
+Table~\ref{tab:data_splits} shows the v3 training, validation and test splits. Juliet samples
+are balanced between flawed and safe variants; the real-code part has roughly as many clean
+windows as violations in the training split.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & \textbf{train} & \textbf{validation} & \textbf{test} \\
+\midrule
+Real code, violation & 5,698 & 708 & 1,278 \\
+Real code, clean     & 5,673 & 859 & 880 \\
+Juliet, flawed       & 4,224 & 524 & 533 \\
+Juliet, safe         & 4,219 & 540 & 521 \\
+CERT C examples      & 40    & 4   & 8   \\
+\midrule
+\textbf{Total}       & \textbf{19,854} & \textbf{2,635} & \textbf{3,220} \\
+\bottomrule
+\end{tabular}
+\caption{Size of the v3 splits. Splits are grouped by source file.}
+\label{tab:data_splits}
+\end{table}
+
+\section{Evaluation Sets}\label{sec:data_eval}
+
+Models are compared on three sets that test different things (Table~\ref{tab:data_eval}).
+
+\begin{itemize}
+  \item \textbf{Development set, real code} (596 windows): 315 violations and 281 clean windows
+        from 155 files of all 15 repositories. The files do not appear in any training split.
+        The violations are sampled to cover many different rules rather than following the
+        skewed rule frequencies of the training data, so this set tests breadth. It is the main
+        set for detection (Chapter~\ref{ch:rq1}), explanations (Chapter~\ref{ch:rq2}) and the
+        300 fix cases (Chapter~\ref{ch:rq3}). The development set also contains 72 Juliet
+        samples (6 per class for six CWE classes), which are reported separately.
+  \item \textbf{CWE holdout} (116 Juliet functions): CWE-369 and CWE-476, which no model was
+        trained on (59 flawed, 57 safe). It tests whether detection transfers to an unseen
+        vulnerability class. Its labels do not depend on any analyzer, which makes it the
+        set for the comparison with static analyzers (Chapter~\ref{ch:rq5}).
+  \item \textbf{Private industrial set} (288 windows): 161 violations and 127 clean windows from
+        the two industrial projects, labelled and cleaned in the same way as the open-source
+        code. It tests whether the results carry over to proprietary code that comes from
+        outside the open-source repositories.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Set} & \textbf{n} & \textbf{violation} & \textbf{clean} & \textbf{labels from} \\
+\midrule
+Development, real code & 596 & 315 & 281 & static analyzers \\
+CWE holdout            & 116 & 59  & 57  & Juliet (by construction) \\
+Private industrial     & 288 & 161 & 127 & static analyzers \\
+\bottomrule
+\end{tabular}
+\caption{Evaluation sets used throughout the thesis.}
+\label{tab:data_eval}
+\end{table}
+
+All three sets are small enough that confidence intervals matter: the 95\,\% bootstrap interval
+of an AUROC is about $\pm 0.04$ on the development set and $\pm 0.10$ on the CWE holdout
+(Section~\ref{sec:method_stats}).

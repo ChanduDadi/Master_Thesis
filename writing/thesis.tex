@@ -1,0 +1,216 @@
+\documentclass[12pt,twoside=false,a4paper,parskip]{scrbook}
+% use the following line instead of the class above if you want double-sided printing
+% \documentclass[12pt,twoside,a4paper,parskip,openright]{scrbook}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage[ngerman,english]{babel} % last option = main language (English); German only for the Zusammenfassung / declarations
+\usepackage{floatflt}
+\usepackage[pdftex]{graphicx}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{nicefrac}
+\usepackage{scrhack}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[verbose]{placeins}
+\usepackage[markcase=ignoreuppercase,headsepline,plainfootsepline]{scrlayer-scrpage}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}   % replaces the old 'subfigure' package (loaded 3x in the template, clashes with caption)
+\usepackage{epstopdf}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[style=numeric,backend=biber,sorting=none]{biblatex}
+\addbibresource{literatur.bib}
+\usepackage[htt]{hyphenat} % texttt does line breaks
+\usepackage[hidelinks]{hyperref} % load (nearly) last
+\graphicspath{{figures/}}
+
+
+%%%%%%%%%%%%%%%%%%%
+%% definitions
+%%%%%%%%%%%%%%%%%%%
+\def\BaAuthor{Chandu Dadi} % TODO: check spelling of your full name (and add student ID if required)
+\def\BaAuthorStudyProgram{Artificial Intelligence}
+\def\BaType{Master's Thesis}
+\def\BaTitle{Fine-Tuning Open-Source LLMs for Embedded C Code Quality \& Security}
+\def\BaSupervisorOne{Prof.\ Dr.\ Ivan Yamshchikov}
+\def\BaSupervisorTwo{Prof.\ Dr.-Ing.\ Erik Schaffernicht}
+\def\BaCompanySupervisor{Yakut Baris}
+\def\BaDeadline{\today} % TODO: set to the hand-in date (26 February 2027)
+
+%\def\iswithfullname{1} % uncomment this to create non-anonymous version (the Makefile does this for you)
+\ifdefined\iswithfullname
+  \def\ShowBaAuthor{\BaAuthor}
+\else
+  \def\ShowBaAuthor{N.~N.}
+\fi
+
+\hypersetup{
+pdfauthor={\ShowBaAuthor},
+pdftitle={\BaTitle},
+pdfsubject={Master's Thesis},
+pdfkeywords={LLM, QLoRA, embedded C, MISRA C, CERT C, CWE, static analysis, code review}
+}
+
+%%%%%%%%%%%%%%%%%%%
+%% listing styles
+%%%%%%%%%%%%%%%%%%%
+\definecolor{background}{HTML}{EEEEEE}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{pblue}{rgb}{0.13,0.13,1}
+\definecolor{pgreen}{rgb}{0,0.5,0}
+\definecolor{pred}{rgb}{0.9,0,0}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  showstringspaces=false,
+  commentstyle=\color{gray}\upshape,
+  linewidth=\textwidth,
+  breaklines=true,
+  breakatwhitespace=true,
+  keepspaces=true,
+  tabsize=4,
+  numbers=left,
+  numberstyle=\scriptsize,
+  numbersep=8pt,
+  backgroundcolor=\color{background}
+}
+
+% Embedded C code (windows, fixes)
+\lstdefinestyle{embc}{
+  language=C,
+  morekeywords={uint8_t,uint16_t,uint32_t,uint64_t,int8_t,int16_t,int32_t,int64_t,size_t,bool,volatile},
+  keywordstyle=\color{pblue}\bfseries,
+  commentstyle=\color{pgreen},
+  stringstyle=\color{pred}
+}
+% Model prompts / outputs (plain text, no numbering)
+\lstdefinestyle{prompt}{
+  language={},
+  numbers=none,
+  basicstyle=\ttfamily\footnotesize
+}
+
+\newcommand*{\forcetwosidetitle}[1][1]{%
+ \begingroup
+   \cleardoubleoddpage
+   \KOMAoptions{titlepage=true}%
+   \csname @twosidetrue\endcsname
+   \maketitle[{#1}]
+ \endgroup
+}
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%
+%% title page
+%%%%%%%%%%%%%%%%%%%
+\frontmatter
+\titlehead{%
+  {Technische Hochschule Würzburg-Schweinfurt\\
+   Fakultät Informatik und Wirtschaftsinformatik}} % TODO: confirm the faculty of the M.Sc. AI programme
+\subject{\BaType}
+\title{\BaTitle\\[15mm]}
+\subtitle{\normalsize{submitted to the Technische Hochschule Würzburg-Schweinfurt, Faculty of Computer Science and Business Information Systems, in partial fulfilment of the requirements for the degree of Master of Science (M.Sc.) in \BaAuthorStudyProgram}}
+\author{\ShowBaAuthor}
+\date{\normalsize{Submitted on: \BaDeadline}}
+\publishers{
+  \normalsize{First examiner: \BaSupervisorOne}\\
+  \normalsize{Second examiner: \BaSupervisorTwo}\\
+  \normalsize{Company supervisor: \BaCompanySupervisor}\\
+}
+\lowertitleback{
+\centering\includegraphics[width=4cm]{barcode}
+}
+\forcetwosidetitle
+
+%%%%%%%%%%%%%%%%%%%
+%% abstract
+%%%%%%%%%%%%%%%%%%%
+\section*{Abstract}
+\input{chapters/00_abstract}
+
+\begin{otherlanguage}{ngerman}
+\section*{Zusammenfassung}
+% TODO: German translation of the abstract (check whether the faculty requires it for English theses)
+TODO
+\end{otherlanguage}
+
+\newpage
+\chapter*{Acknowledgements}
+TODO
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%
+%% main part
+%%%%%%%%%%%%%%%%%%%
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_related_work}
+\input{chapters/04_data}
+\input{chapters/05_method}
+\input{chapters/06_rq1_detection}
+\input{chapters/07_rq2_explanations}
+\input{chapters/08_rq3_fixes}
+\input{chapters/09_rq4_quantization}
+\input{chapters/10_rq5_complementarity}
+\input{chapters/11_discussion}
+\input{chapters/12_conclusion}
+
+\backmatter
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\lstlistoflistings
+\addcontentsline{toc}{chapter}{Listings}
+
+\appendix
+\addchap{Appendix}
+\input{chapters/appendix}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\printbibliography
+
+%%%%%%%%%%%%%%%%%%%
+%% declarations (official German wording from the template; only "Bachelorarbeit" -> "Masterarbeit")
+%% TODO: check whether the faculty provides an official English version
+%%%%%%%%%%%%%%%%%%%
+\begin{otherlanguage}{ngerman}
+\addchap{Eidesstattliche Erklärung}
+
+Hiermit versichere ich, dass ich die vorgelegte Masterarbeit selbstständig verfasst und noch nicht anderweitig zu Prüfungszwecken vorgelegt habe. Alle benutzten Quellen und Hilfsmittel sind angegeben, wörtliche und sinngemäße Zitate wurden als solche gekennzeichnet.
+
+\vspace{20pt}
+\begin{flushright}
+$\overline{~~~~~~~~~~~~~~~~~\mbox{\ShowBaAuthor, am \today}~~~~~~~~~~~~~~~~~}$
+\end{flushright}
+
+\addchap{Zustimmung zur Plagiatsüberprüfung}
+
+{\sloppy Hiermit willige ich ein, dass zum Zwecke der Überprüfung auf Plagiate meine vorgelegte Arbeit in digitaler Form an PlagScan (\url{www.plagscan.com}) übermittelt und diese vorübergehend (max. 5~Jahre) in der von PlagScan geführten Datenbank gespeichert wird sowie persönliche Daten, die Teil dieser Arbeit sind, dort hinterlegt werden.\par}
+
+\begin{small}
+Die Einwilligung ist freiwillig. Ohne diese Einwilligung kann unter Entfernung aller persönlichen Angaben und Wahrung der urheberrechtlichen Vorgaben die Plagiatsüberprüfung nicht verhindert werden. Die Einwilligung zur Speicherung und Verwendung der persönlichen Daten kann jederzeit durch Erklärung gegenüber der Fakultät widerrufen werden.
+\end{small}
+
+\vspace{20pt}
+\begin{flushright}
+$\overline{~~~~~~~~~~~~~~~~~\mbox{\ShowBaAuthor, am \today}~~~~~~~~~~~~~~~~~}$
+\end{flushright}
+\end{otherlanguage}
+
+\end{document}

@@ -1,0 +1,19 @@
+{
+ "tag": "rq4_qwen7b_os60x4_Q3_K_M",
+ "gguf": "/home/vault/b195ab/b195ab22/thesis/models/gguf/qwen7b_v3_os60x4/Q3_K_M.gguf",
+ "size_gib": 3.5468404591083527,
+ "device": "gpu",
+ "threads": null,
+ "dev": {
+  "n": 668,
+  "auroc": 0.7764785629554313,
+  "sec_per_sample": 0.07431849896199207,
+  "tokens_per_sec": 3313.8645231747973
+ },
+ "holdout": {
+  "n": 116,
+  "auroc": 0.8322925958965209,
+  "sec_per_sample": 0.08277180858391964,
+  "tokens_per_sec": 3384.148223383578
+ }
+}

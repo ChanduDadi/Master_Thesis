@@ -1,0 +1,53 @@
+review_id,label,note,origin
+R01,C,declaration split in two; register keyword dropped (no effect on behaviour),"identical patch, label from manual_review_ft1_3ep R01"
+R02,C,local pointer made pointer-to-const; only read,"identical patch, label from manual_review_ft1_3ep R05"
+R03,B,#if -> #ifdef changes the meaning when the macro is defined as 0,"identical patch, label from manual_review_ft1_3ep R06"
+R04,C,parameter name added to the prototype,"identical patch, label from manual_review_ft1_3ep R07"
+R05,B,replaces the extern declaration in a header by an (empty) definition,"identical patch, label from manual_review_ft1 R11"
+R06,C,splits the declaration into two,"identical patch, label from manual_review_ft1_3ep R09"
+R07,C,parameter made pointer-to-const; body only reads it,"identical patch, label from manual_review_ft1_3ep R10"
+R08,C,splits the declaration into two,"identical patch, label from manual_review_ft1_3ep R12"
+R09,C,adds a bound check that is never false in practice (loop stops at the terminating 0 first),new
+R10,B,removes STATIC: changes linkage; 8.9 (define inside the function) not addressed,"identical patch, label from manual_review_ft1_3ep R13"
+R11,C,parameter name added to the prototype (matches the doc comment),"identical patch, label from manual_review_ft1_3ep R14"
+R12,C,adds default: break,new
+R13,C,zero-initializes info.reserved before the return,"identical patch, label from manual_review_ft1_3ep R16"
+R14,C,adds UNUSED(timestamp) and a doc line,"identical patch, label from manual_review_ft1 R44"
+R15,B,replaces the early return by a comment: the fault-injection code below now runs,new
+R16,B,uses the statement macro LWIP_ASSERT as an expression: does not compile,new
+R17,C,cast of the loop bound to mem_size_t; value fits (size is checked against MEM_SIZE_ALIGNED before),"identical patch, label from manual_review_ft1 R30"
+R18,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1_3ep R19"
+R19,B,"makes both frag and acc const; only frag was reported, acc is written later","identical patch, label from manual_review_ft1_3ep R20"
+R20,B,stores the function pointer returned by signal() in an int and compares it with SIG_ERR,new
+R21,N,only stores the result in a new variable; the missing declaration of getaddrinfo (17.3) is not addressed,"identical patch, label from manual_review_ft1_3ep R22"
+R22,N,copies errno into a local; 22.10 (errno tested without a preceding errno-setting call) not addressed,new
+R23,C,"comments out the #undef; the macro is not defined again later in the file (checked), no behaviour change",new
+R24,C,assignment moved out of the if into a new local; same return value (ret itself is no longer set on this path),"identical patch, label from manual_review_ft1_3ep R24"
+R25,B,"FIH_SET((var),(val)) inside FIH_DECLARE expands to fih_ret ((var) = (val)): no longer a valid declaration","identical patch, label from manual_review_ft1_3ep R25"
+R26,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1_3ep R26"
+R27,N,moves the cast around the whole sum; 10.8 not addressed (and the sum is now computed before widening),"identical patch, label from manual_review_ft1_3ep R29"
+R28,B,removes the # stringification operator from the macro,new
+R29,B,closes the union early and opens a new empty struct,new
+R30,N,merges three case labels but leaves the old PUBREL body after the break as dead code; PUBCOMP clone remains,"identical patch, label from manual_review_ft1_3ep R30"
+R31,C,splits the declaration into two,new
+R32,B,negates the condition,new
+R33,B,"still uses #undef, and HAVE_GROUP_MEMBERS is now defined when pthreads are disabled","identical patch, label from manual_review_ft1_3ep R32"
+R34,C,"#if defined(X) && (X > 0): same behaviour, no undefined identifier evaluated",new
+R35,N,adds a group != NULL test; the non-boolean condition group->tg_info (14.4) stays,new
+R36,C,explicit cast of kmm_zalloc result,"identical patch, label from manual_review_ft1_3ep R34"
+R37,C,declaration moved into the loop (variable is only used inside the loop; checked in the file),"identical patch, label from manual_review_ft1 R16"
+R38,C,adds a NULL check around tail->next (same behaviour when tail is not NULL),"identical patch, label from manual_review_ft1 R04"
+R39,C,local pointer made pointer-to-const; only compared,"identical patch, label from manual_review_ft1_3ep R37"
+R40,C,parentheses and explicit != NULL,"identical patch, label from manual_review_ft1_3ep R38"
+R41,B,"parameter renamed error -> no in the definition, but the body still uses error","identical patch, label from manual_review_ft1_3ep R39"
+R42,C,splits the declaration into two,"identical patch, label from manual_review_ft1_3ep R40"
+R43,C,#if defined(X) && (X > 32): same behaviour,new
+R44,B,"const parameter breaks the callback signature, as the analyzer message warns","identical patch, label from manual_review_ft1_3ep R42"
+R45,C,splits the declaration into two,"identical patch, label from manual_review_ft1_3ep R44"
+R46,B,int status = ... declares a new local in the block: the outer status is no longer set,"identical patch, label from manual_review_ft1_3ep R46"
+R47,B,#undef replaced by #define: opposite meaning,"identical patch, label from manual_review_ft1_3ep R48"
+R48,B,swaps the parameter order in the signature: every caller would pass count and ch swapped,"identical patch, label from manual_review_ft1_3ep R50"
+R49,C,anonymous struct split in two; members are never assigned to each other (checked in the repo),"identical patch, label from manual_review_ft1_3ep R51"
+R50,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1_3ep R53"
+R51,C,explicit (int) cast of the return value,"identical patch, label from manual_review_ft1_3ep R54"
+R52,N,stores IS_ENABLED() in a new variable; the undeclared function (17.3) is not addressed,new

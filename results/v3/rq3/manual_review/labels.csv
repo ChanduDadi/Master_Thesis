@@ -1,0 +1,51 @@
+review_id,label,note
+R01,C,adds explicit != NULL to the pointer condition; only a blank line dropped
+R02,B,deletes the end of the previous function and the declaration rt_err_t ret; adds a stray }
+R03,N,parentheses around *buf++ do not remove the combined side effect
+R04,N,only a comment removed; the missing declaration (17.3) is not addressed
+R05,B,parameter renamed e->a in the definition but the body (after the window) still uses e
+R06,B,function renamed only at the definition; header declaration and callers still use _clist_sort
+R07,B,drops the } that closes the previous function; branch-clone not addressed
+R08,C,"casts the loop bound to mem_size_t; same behaviour as long as MEM_SIZE fits mem_size_t (lwIP sizes it so); silences rather than restructures"
+R09,B,"turns the continuation line of an existing if-condition into a second 'if (' (syntax error); also shadows num with a new long"
+R10,N,only a comment removed
+R11,B,removes the uint32_t cast: bitwise & on a void pointer does not compile
+R12,B,calls functions that do not exist (mqtt_unpack_puback_response etc.) and changes the switch
+R13,C,((void)(x)) parenthesizes the macro parameter
+R14,B,deletes the second condition: the function now returns true whenever CONFIG_SWAP_NONATOMIC is set
+R15,B,C++ reinterpret_cast in a C file
+R16,B,replaces the version macro by an undefined name HAL_VERSION
+R17,N,"only reformats the signature and adds /** inside an existing comment; the comma declaration (12.3) stays"
+R18,B,adds an #endif that closes the #if early (its real #endif follows after the window)
+R19,B,moves the continuation lines of a multi-line #define below the NULL block: breaks the macro
+R20,C,"strtol with end-pointer check instead of atoi; stricter on invalid names, which is the intent of the warning"
+R21,B,deletes the #defines THREAD_STACKSIZE/MUTEX_NUM/THREAD_NUM and an #endif; identifier not renamed
+R22,B,removes the #if RT_THREAD_PRIORITY_MAX > 32 guard: code now always compiled
+R23,B,adds a stray } (unbalanced braces); the 10.3 issue is not addressed
+R24,C,RT_NULL -> NULL; same value
+R25,B,rewrites the merge branch logic (drops the p/q comparison path)
+R26,C,explicit cast of kmm_zalloc result
+R27,C,oldhead is only compared afterwards; pointer to const is fine
+R28,B,adds braces correctly but deletes one of the two closing } after #endif
+R29,B,"inserts #include <string.h> inside a function body and uses memset_s (C11 Annex K, not in typical embedded libcs)"
+R30,B,replaces the closing */ by /* : the rest of the code becomes a comment
+R31,B,"memset_s (C11 Annex K) is not available in common embedded/glibc toolchains; does not build"
+R32,N,"adds APPLY_EXPAND_3..8 macro definitions (unrelated, likely duplicates of the lines after the window); no parentheses added"
+R33,B,deletes the comment end */ and #include clist.h; identifier not renamed
+R34,B,"""r""#n -> ""r#n"" changes the register name to the literal string r#n"
+R35,C,null check around tail->next; behaviour unchanged (comment says tail is never NULL there)
+R36,B,"removes the cast: pointer arithmetic on void * (GNU extension, not ISO C)"
+R37,B,adds a } that closes the function after energest_flush()
+R38,B,deletes the end of the previous function and the new function's header and int rc
+R39,N,0 -> 0U in an initializer; rule 8.9 (move object into its function) not addressed
+R40,B,removes #include <stdio.h> although the file uses snprintf
+R41,C,"default case returning ARM_DRIVER_ERROR_UNSUPPORTED, consistent with the speed switch above it"
+R42,B,removes the PSA_CHK error checks and the cleanup: label
+R43,C,(void)(x) parenthesizes the macro parameter
+R44,B,adds an #endif that closes the #if early; the #undef (20.5) is not addressed
+R45,B,swaps the parameter order of tu_memset_s: every caller now passes arguments in the wrong order
+R46,C,checks the return value of signal(); empty handler but behaviour unchanged
+R47,B,deletes the end of a comment (logic. */) and replaces #undef by #define (opposite meaning)
+R48,B,function renamed only at the definition; callers still use __disable_interrupts
+R49,N,whitespace only and a blank line dropped; ## still used
+R50,B,deletes two closing } at the end of the window

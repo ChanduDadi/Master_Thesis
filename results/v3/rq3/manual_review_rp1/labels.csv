@@ -1,0 +1,65 @@
+review_id,label,note,origin
+R01,C,splits the declaration into two,"identical patch, label from manual_review_v2 R38"
+R02,C,local pointer made pointer-to-const; only read,"identical patch, label from manual_review_ft1 R18"
+R03,C,parameter made pointer-to-const; body only reads it,"identical patch, label from manual_review_ft1 R14"
+R04,C,the reported uninitialised struct member is set to 0 before the struct is returned,new
+R05,C,adds UNUSED(timestamp); other changes are formatting and a doc line,"identical patch, label from manual_review_v2 R15"
+R06,C,declaration moved into the only block that uses the variable,new
+R07,C,"default branch is unreachable: ARM_ETH_PHY_DUPLEX_Msk is a single bit (Driver_ETH_PHY.h), HALF/FULL are exhaustive","corrected 16 Nov (was C in manual_review R41, B in ft1 R24 / 3ep R15)"
+R08,B,moves the continuation lines of a multi-line #define below the NULL block: breaks the macro,"identical patch, label from manual_review R19"
+R09,C,(void)(x) parenthesizes the macro parameter,"identical patch, label from manual_review R43"
+R10,C,casts the loop bound to mem_size_t; same behaviour as long as MEM_SIZE fits mem_size_t (lwIP sizes it so); silences rather than restructures,"identical patch, label from manual_review R08"
+R11,B,"makes both frag and acc const; only frag was reported, acc is written later","identical patch, label from manual_review_ft1 R13"
+R12,C,macro arguments parenthesised; expansion otherwise unchanged,new
+R13,C,splits the declaration into two,"identical patch, label from manual_review_r2 R31"
+R14,N,#undef only moved into an #else branch; it is still used,new
+R15,C,explicit cast of kmm_zalloc result,"identical patch, label from manual_review R26"
+R16,C,adds explicit != NULL to the pointer condition; only a blank line dropped,"identical patch, label from manual_review R01"
+R17,C,declaration moved into the loop (variable is only used inside the loop; checked in the file),"identical patch, label from manual_review_ft1 R16"
+R18,C,oldhead is only compared afterwards; pointer to const is fine,"identical patch, label from manual_review R27"
+R19,C,null check around tail->next; behaviour unchanged (comment says tail is never NULL there),"identical patch, label from manual_review R35"
+R20,B,parameter renamed in the signature only; the body (outside the window) still uses the old name -> does not compile,new
+R21,B,"const parameter breaks the callback signature, as the analyzer message warns","identical patch, label from manual_review_ft1 R36"
+R22,B,swaps the parameter order of tu_memset_s: every caller now passes arguments in the wrong order,"identical patch, label from manual_review R45"
+R23,C,explicit (int) cast of the return value,"identical patch, label from manual_review_ft1 R08"
+R24,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1 R43"
+R25,C,local pointer made pointer-to-const; only read,"identical patch, label from manual_review_ft1 R18"
+R26,C,parameter made pointer-to-const; body only reads it,"identical patch, label from manual_review_ft1 R14"
+R27,B,replaces the extern declaration in a header by an (empty) definition,"identical patch, label from manual_review_ft1 R11"
+R28,B,#if -> #ifdef changes the meaning when the macro is defined as 0,"identical patch, label from manual_review_ft1 R09"
+R29,C,splits the declaration into two,"identical patch, label from manual_review_ft1 R23"
+R30,C,parameter name added to the prototype (matches the doc comment),"identical patch, label from manual_review_ft1 R28"
+R31,B,early return commented out: enables the code path behind it,new
+R32,C,the reported uninitialised struct member is set to 0 before the struct is returned,new
+R33,C,unused parameter marked with the UNUSED macro already used for the other parameter,new
+R34,C,"default branch is unreachable: ARM_ETH_PHY_DUPLEX_Msk is a single bit (Driver_ETH_PHY.h), HALF/FULL are exhaustive","corrected 16 Nov (was C in manual_review R41, B in ft1 R24 / 3ep R15)"
+R35,B,"LWIP_ASSERT is a statement macro without a value; comparing it does not compile, and a new return is added",new
+R36,C,((void)(x)) parenthesizes the macro parameter,"identical patch, label from manual_review R13"
+R37,C,casts the loop bound to mem_size_t; same behaviour as long as MEM_SIZE fits mem_size_t (lwIP sizes it so); silences rather than restructures,"identical patch, label from manual_review R08"
+R38,B,"makes both frag and acc const; only frag was reported, acc is written later","identical patch, label from manual_review_ft1 R13"
+R39,N,result stored in a variable; the missing declaration of getaddrinfo is not addressed,new
+R40,B,adds perror output and a new return -1 path (not a library error code),new
+R41,C,assignment moved in front of the if; same evaluation,new
+R42,C,explicit casts to uint32_t before the addition and to uint16_t on assignment,"identical patch, label from manual_review_ft1_3ep R28"
+R43,C,macro arguments parenthesised; expansion otherwise unchanged,new
+R44,N,moves the cast around the whole sum; 10.8 not addressed (and the sum is now computed before widening),"identical patch, label from manual_review_ft1 R06"
+R45,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1 R17"
+R46,C,splits the declaration into two,"identical patch, label from manual_review_r2 R31"
+R47,C,increment moved to its own statement,"identical patch, label from manual_review_ft1 R46"
+R48,B,#if X > 0 replaced by #ifdef X: differs when the macro is defined as 0,new
+R49,C,explicit cast of kmm_zalloc result,"identical patch, label from manual_review R26"
+R50,C,adds explicit != NULL to the pointer condition; only a blank line dropped,"identical patch, label from manual_review R01"
+R51,C,declaration moved into the loop (variable is only used inside the loop; checked in the file),"identical patch, label from manual_review_ft1 R16"
+R52,C,oldhead is only compared afterwards; pointer to const is fine,"identical patch, label from manual_review R27"
+R53,C,null check around tail->next; behaviour unchanged (comment says tail is never NULL there),"identical patch, label from manual_review R35"
+R54,B,parameter renamed in the signature only; the body (outside the window) still uses the old name -> does not compile,new
+R55,B,"const parameter breaks the callback signature, as the analyzer message warns","identical patch, label from manual_review_ft1 R36"
+R56,C,splits the declaration into two,"identical patch, label from manual_review_ft1 R07"
+R57,C,splits the declaration into two,"identical patch, label from manual_review_ft1 R10"
+R58,B,int status = ... declares a new local in the block: the outer status is no longer set,"identical patch, label from manual_review_ft1 R22"
+R59,B,#undef replaced by #define: opposite meaning,"identical patch, label from manual_review_ft1 R29"
+R60,B,swaps the parameter order of tu_memset_s: every caller now passes arguments in the wrong order,"identical patch, label from manual_review R45"
+R61,C,anonymous struct split in two; members are never assigned to each other (checked in the repo),"identical patch, label from manual_review_ft1 R47"
+R62,B,#if X > 0 -> #ifdef X changes the meaning when X is defined as 0,"identical patch, label from manual_review_ft1_3ep R56"
+R63,C,explicit (int) cast of the return value,"identical patch, label from manual_review_ft1 R08"
+R64,C,parenthesizes the macro argument,"identical patch, label from manual_review_ft1 R43"

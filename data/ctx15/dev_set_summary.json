@@ -1,0 +1,12 @@
+{
+ "inp": "data/dev_set_v3.jsonl",
+ "context": 15,
+ "rows_in": 668,
+ "rows_out": 610,
+ "violation_kept": 312,
+ "clean_kept": 226,
+ "dropped_clean_now_contains_finding": 52,
+ "juliet_kept": 72,
+ "dropped_asm": 6,
+ "real_window_lines_median": 20
+}

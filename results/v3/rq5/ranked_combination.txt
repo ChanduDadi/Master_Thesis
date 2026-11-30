@@ -1,0 +1,34 @@
+
+=== CWE holdout (unseen CWEs): 116 samples, 59 bugs. Analyzers flag 36 (35 bugs, 1 false alarms); 24 bugs remain among the 80 unflagged samples (base rate 0.30)
+order                          bugs@36   bugs@46   bugs@56   bugs@76  avg precision
+random (expected)                 18.3      23.4      28.5      38.7           0.51
+analyzer only (expected)          35.0      38.0      41.0      47.0
+Qwen ft (s42): LLM only             24        29        36        50           0.71
+Qwen ft (s42): analyzer + LLM        35        43        49        57           0.95   | unflagged rest: AUROC 0.88, bugs in top 10 / 20: 8 / 14
+Qwen ft (s43): LLM only             26        30        36        48           0.69
+Qwen ft (s43): analyzer + LLM        35        42        48        57           0.95   | unflagged rest: AUROC 0.87, bugs in top 10 / 20: 7 / 13
+Qwen ft (s44): LLM only             22        29        35        48           0.65
+Qwen ft (s44): analyzer + LLM        35        40        46        57           0.92   | unflagged rest: AUROC 0.77, bugs in top 10 / 20: 5 / 11
+Qwen base: LLM only                 29        33        38        43           0.79
+Qwen base: analyzer + LLM           35        39        41        46           0.86   | unflagged rest: AUROC 0.52, bugs in top 10 / 20: 4 / 6
+Phi ft: LLM only                    20        27        33        45           0.64
+Phi ft: analyzer + LLM              35        41        44        56           0.92   | unflagged rest: AUROC 0.78, bugs in top 10 / 20: 6 / 9
+Phi base: LLM only                  26        31        37        48           0.76
+Phi base: analyzer + LLM            35        38        40        50           0.87   | unflagged rest: AUROC 0.56, bugs in top 10 / 20: 3 / 5
+
+=== dev Juliet (6 CWEs): 72 samples, 36 bugs. Analyzers flag 33 (23 bugs, 10 false alarms); 13 bugs remain among the 39 unflagged samples (base rate 0.33)
+order                          bugs@33   bugs@43   bugs@53   bugs@72  avg precision
+random (expected)                 16.5      21.5      26.5      36.0           0.50
+analyzer only (expected)          23.0      26.3      29.7      36.0
+Qwen ft (s42): LLM only             28        34        36        36           0.93
+Qwen ft (s42): analyzer + LLM        23        32        35        36           0.90   | unflagged rest: AUROC 0.93, bugs in top 10 / 20: 9 / 12
+Qwen ft (s43): LLM only             27        32        36        36           0.91
+Qwen ft (s43): analyzer + LLM        23        30        35        36           0.89   | unflagged rest: AUROC 0.90, bugs in top 10 / 20: 7 / 12
+Qwen ft (s44): LLM only             28        34        36        36           0.93
+Qwen ft (s44): analyzer + LLM        23        31        35        36           0.90   | unflagged rest: AUROC 0.92, bugs in top 10 / 20: 8 / 12
+Qwen base: LLM only                 18        23        29        36           0.65
+Qwen base: analyzer + LLM           23        25        30        36           0.76   | unflagged rest: AUROC 0.46, bugs in top 10 / 20: 2 / 7
+Phi ft: LLM only                    27        31        35        36           0.87
+Phi ft: analyzer + LLM              23        29        35        36           0.89   | unflagged rest: AUROC 0.87, bugs in top 10 / 20: 6 / 12
+Phi base: LLM only                  17        25        30        36           0.61
+Phi base: analyzer + LLM            23        26        30        36           0.69   | unflagged rest: AUROC 0.48, bugs in top 10 / 20: 3 / 7

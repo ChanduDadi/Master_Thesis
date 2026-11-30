@@ -1,0 +1,49 @@
+review_id,label,note
+R01,C,parameter name added to the prototype
+R02,B,"parameter renamed error -> no in the definition, but the body still uses error"
+R03,N,only stores the result in a new variable; the missing declaration of getaddrinfo (17.3) is not addressed
+R04,C,adds a NULL check around tail->next (same behaviour when tail is not NULL)
+R05,B,swaps the parameter order in the signature: every caller would pass count and ch swapped
+R06,N,moves the cast around the whole sum; 10.8 not addressed (and the sum is now computed before widening)
+R07,C,splits the declaration into two
+R08,C,explicit (int) cast of the return value
+R09,B,#if -> #ifdef changes the meaning when the macro is defined as 0
+R10,C,splits the declaration into two
+R11,B,replaces the extern declaration in a header by an (empty) definition
+R12,C,"#ifdef plus runtime check; clumsy but same behaviour in all three configurations"
+R13,B,"makes both frag and acc const; only frag was reported, acc is written later"
+R14,C,parameter made pointer-to-const; body only reads it
+R15,C,explicit cast of kmm_zalloc result
+R16,C,declaration moved into the loop (variable is only used inside the loop; checked in the file)
+R17,C,parenthesizes the macro argument
+R18,C,local pointer made pointer-to-const; only read
+R19,B,changes the inline-asm output constraints (drops early-clobber &) and adds a second __asm__ volatile ( opener
+R20,B,memset_s under __STDC_VERSION__ >= 201112L: Annex K is optional, breaks C11 builds without it
+R21,C,parentheses added
+R22,B,int status = ... declares a new local in the block: the outer status is no longer set
+R23,C,splits the declaration into two
+R24,B,new default returns an error where the code so far fell through (should be default: break)
+R25,C,adds a bound check that is never false in practice (loop stops at the terminating 0 first)
+R26,C,parentheses and explicit != 0
+R27,B,replaces #undef by a redefinition of the macro (fprintf/abort)
+R28,C,parameter name added to the prototype (matches the doc comment)
+R29,B,#undef replaced by #define: opposite meaning
+R30,C,"cast of the loop bound to mem_size_t; value fits (size is checked against MEM_SIZE_ALIGNED before)"
+R31,C,zero-initializes info.reserved before the return
+R32,C,parentheses and explicit != NULL
+R33,C,explicit != NULL
+R34,C,local pointer made pointer-to-const; only compared
+R35,B,"FIH_SET((var),(val)) inside FIH_DECLARE expands to fih_ret ((var) = (val)): no longer a valid declaration"
+R36,B,"const parameter breaks the callback signature, as the analyzer message warns"
+R37,C,parenthesizes the macro argument
+R38,B,removes STATIC: changes linkage; 8.9 (define inside the function) not addressed
+R39,C,checks the return value of signal (adds a perror on failure only)
+R40,B,"wraps the trace macro in #ifdef TX_ENABLE_EVENT_LOGGING (wrong switch): trace event is dropped"
+R41,B,uses the statement macro LWIP_ASSERT as an expression: does not compile
+R42,C,wraps the #if in #ifdef; same behaviour (undefined macro evaluated to 0 before)
+R43,C,parenthesizes the macro argument
+R44,C,adds UNUSED(timestamp) and a doc line
+R45,N,adds a (void *) cast; the void* -> object pointer conversion (11.5) stays
+R46,C,increment moved to its own statement
+R47,C,"anonymous struct split in two; members are never assigned to each other (checked in the repo)"
+R48,B,adds #ifdef CONFIG_MISRA_2012 variants that drop static; 8.2 not addressed

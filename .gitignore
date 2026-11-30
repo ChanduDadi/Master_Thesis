@@ -1,0 +1,52 @@
+# ---- NEVER commit: proprietary industrial data and its results ----
+private/
+
+# ---- too big for git: model weights, adapters, GGUFs, checkpoints (156 GB) ----
+models/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+
+# ---- data: keep the core v3 sets (train/val/test/dev/holdout + small files),
+#      ignore derived training-set variants that the scripts can rebuild ----
+data/splits_v3/train_*.jsonl
+data/ctx15/*.jsonl
+data/rq2/train_expl.jsonl
+data/rq2/val_expl.jsonl
+
+# ---- intermediate RQ3 candidates (rebuildable, ~60 MB) ----
+results/v3/rq3/fixes_cand_*.jsonl
+results/v3/rq3/fix_train_candidates_*.jsonl
+
+# ---- zips made for sending to annotators (the folders themselves are kept) ----
+results/**/*.zip
+
+# ---- Python / Jupyter ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- LaTeX build files (keep thesis.tex, chapters, bib, figures) ----
+writing/*.aux
+writing/*.bbl
+writing/*.bcf
+writing/*.blg
+writing/*.lof
+writing/*.lol
+writing/*.lot
+writing/*.log
+writing/*.out
+writing/*.toc
+writing/*.run.xml
+writing/*.synctex.gz
+writing/*.fdb_latexmk
+writing/*.fls
+writing/thesis.pdf
+
+# ---- stray files ----
+/-
+/output.png
+*.log
+.env
+.claude/settings.local.json

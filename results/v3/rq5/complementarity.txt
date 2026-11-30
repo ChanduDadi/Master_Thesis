@@ -1,0 +1,70 @@
+
+=== CWE holdout (CWE369 / CWE476, never trained on): 59 bad, 57 good
+detector               recall (bad flagged)         false alarms (good flagged) 
+cppcheck                25/59  0.42 [0.31, 0.55]      0/57  0.00 [0.00, 0.06]   
+clang-tidy              34/59  0.58 [0.45, 0.69]      1/57  0.02 [0.00, 0.09]   
+flawfinder               0/59  0.00 [0.00, 0.06]      0/57  0.00 [0.00, 0.06]   
+any analyzer            35/59  0.59 [0.47, 0.71]      1/57  0.02 [0.00, 0.09]   
+Qwen ft (s42)           33/59  0.56 [0.43, 0.68]     19/57  0.33 [0.22, 0.46]    | at analyzers' false-alarm level: recall   3/59  0.05 [0.02, 0.14]
+Qwen ft (s43)           38/59  0.64 [0.52, 0.75]     23/57  0.40 [0.29, 0.53]    | at analyzers' false-alarm level: recall   1/59  0.02 [0.00, 0.09]
+Qwen ft (s44)           45/59  0.76 [0.64, 0.85]     24/57  0.42 [0.30, 0.55]    | at analyzers' false-alarm level: recall   3/59  0.05 [0.02, 0.14]
+Qwen base               55/59  0.93 [0.84, 0.97]     50/57  0.88 [0.77, 0.94]    | at analyzers' false-alarm level: recall   0/59  0.00 [0.00, 0.06]
+Phi ft                  40/59  0.68 [0.55, 0.78]     28/57  0.49 [0.37, 0.62]    | at analyzers' false-alarm level: recall   2/59  0.03 [0.01, 0.12]
+Phi base                58/59  0.98 [0.91, 1.00]     50/57  0.88 [0.77, 0.94]    | at analyzers' false-alarm level: recall  15/59  0.25 [0.16, 0.38]
+
+overlap on the bad samples (analyzers = any of the three; LLM = verdict):
+model             both  only analyzers  only LLM  neither  McNemar p   union recall        union false alarms
+Qwen ft (s42)       11              24        22        2     0.8830    57/59  0.97 [0.88, 0.99]   20/57  0.35 [0.24, 0.48]
+Qwen ft (s43)       16              19        22        2     0.7552    57/59  0.97 [0.88, 0.99]   24/57  0.42 [0.30, 0.55]
+Qwen ft (s44)       23              12        22        2     0.1214    57/59  0.97 [0.88, 0.99]   25/57  0.44 [0.32, 0.57]
+Qwen base           31               4        24        0     0.0002    59/59  1.00 [0.94, 1.00]   50/57  0.88 [0.77, 0.94]
+Phi ft              16              19        24        0     0.5424    59/59  1.00 [0.94, 1.00]   29/57  0.51 [0.38, 0.63]
+Phi base            34               1        24        0     0.0000    59/59  1.00 [0.94, 1.00]   50/57  0.88 [0.77, 0.94]
+
+per CWE, bad samples caught / good samples flagged:
+detector                    CWE369            CWE476
+cppcheck              1/29 |  0/28     24/30 |  0/29
+clang-tidy            7/29 |  0/28     27/30 |  1/29
+flawfinder            0/29 |  0/28      0/30 |  0/29
+any analyzer          7/29 |  0/28     28/30 |  1/29
+Qwen ft (s42)        29/29 | 19/28      4/30 |  0/29
+Qwen ft (s43)        29/29 | 23/28      9/30 |  0/29
+Qwen ft (s44)        29/29 | 23/28     16/30 |  1/29
+Qwen base            29/29 | 26/28     26/30 | 24/29
+Phi ft               29/29 | 24/28     11/30 |  4/29
+Phi base             28/29 | 24/28     30/30 | 26/29
+
+=== dev Juliet (6 CWEs: 121/122/134/190 seen in training, 369/476 not): 36 bad, 36 good
+detector               recall (bad flagged)         false alarms (good flagged) 
+cppcheck                 4/36  0.11 [0.04, 0.25]      0/36  0.00 [0.00, 0.10]   
+clang-tidy              10/36  0.28 [0.16, 0.44]      0/36  0.00 [0.00, 0.10]   
+flawfinder              16/36  0.44 [0.30, 0.60]     10/36  0.28 [0.16, 0.44]   
+any analyzer            23/36  0.64 [0.48, 0.78]     10/36  0.28 [0.16, 0.44]   
+Qwen ft (s42)           30/36  0.83 [0.68, 0.92]      6/36  0.17 [0.08, 0.32]    | at analyzers' false-alarm level: recall  36/36  1.00 [0.90, 1.00]
+Qwen ft (s43)           33/36  0.92 [0.78, 0.97]     11/36  0.31 [0.18, 0.47]    | at analyzers' false-alarm level: recall  31/36  0.86 [0.71, 0.94]
+Qwen ft (s44)           34/36  0.94 [0.82, 0.98]      9/36  0.25 [0.14, 0.41]    | at analyzers' false-alarm level: recall  35/36  0.97 [0.86, 1.00]
+Qwen base               30/36  0.83 [0.68, 0.92]     30/36  0.83 [0.68, 0.92]    | at analyzers' false-alarm level: recall  12/36  0.33 [0.20, 0.50]
+Phi ft                  31/36  0.86 [0.71, 0.94]     12/36  0.33 [0.20, 0.50]    | at analyzers' false-alarm level: recall  30/36  0.83 [0.68, 0.92]
+Phi base                33/36  0.92 [0.78, 0.97]     34/36  0.94 [0.82, 0.98]    | at analyzers' false-alarm level: recall  13/36  0.36 [0.22, 0.52]
+
+overlap on the bad samples (analyzers = any of the three; LLM = verdict):
+model             both  only analyzers  only LLM  neither  McNemar p   union recall        union false alarms
+Qwen ft (s42)       18               5        12        1     0.1435    35/36  0.97 [0.86, 1.00]   16/36  0.44 [0.30, 0.60]
+Qwen ft (s43)       21               2        12        1     0.0129    35/36  0.97 [0.86, 1.00]   21/36  0.58 [0.42, 0.73]
+Qwen ft (s44)       22               1        12        1     0.0034    35/36  0.97 [0.86, 1.00]   19/36  0.53 [0.37, 0.68]
+Qwen base           21               2         9        4     0.0654    32/36  0.89 [0.75, 0.96]   31/36  0.86 [0.71, 0.94]
+Phi ft              19               4        12        1     0.0768    35/36  0.97 [0.86, 1.00]   22/36  0.61 [0.45, 0.75]
+Phi base            23               0        10        3     0.0020    33/36  0.92 [0.78, 0.97]   34/36  0.94 [0.82, 0.98]
+
+per CWE, bad samples caught / good samples flagged:
+detector                    CWE121            CWE122            CWE134            CWE190            CWE369            CWE476
+cppcheck              0/6  |  0/6       1/6  |  0/6       0/6  |  0/6       0/6  |  0/6       0/6  |  0/6       3/6  |  0/6 
+clang-tidy            1/6  |  0/6       0/6  |  0/6       2/6  |  0/6       0/6  |  0/6       1/6  |  0/6       6/6  |  0/6 
+flawfinder            5/6  |  5/6       6/6  |  4/6       4/6  |  0/6       1/6  |  1/6       0/6  |  0/6       0/6  |  0/6 
+any analyzer          5/6  |  5/6       6/6  |  4/6       4/6  |  0/6       1/6  |  1/6       1/6  |  0/6       6/6  |  0/6 
+Qwen ft (s42)         6/6  |  0/6       6/6  |  0/6       5/6  |  0/6       6/6  |  0/6       6/6  |  6/6       1/6  |  0/6 
+Qwen ft (s43)         6/6  |  0/6       6/6  |  1/6       5/6  |  4/6       6/6  |  0/6       6/6  |  6/6       4/6  |  0/6 
+Qwen ft (s44)         6/6  |  0/6       6/6  |  0/6       5/6  |  2/6       6/6  |  0/6       6/6  |  6/6       5/6  |  1/6 
+Qwen base             6/6  |  5/6       6/6  |  5/6       6/6  |  6/6       1/6  |  4/6       6/6  |  6/6       5/6  |  4/6 
+Phi ft                6/6  |  0/6       6/6  |  0/6       5/6  |  6/6       6/6  |  0/6       6/6  |  6/6       2/6  |  0/6 
+Phi base              6/6  |  6/6       6/6  |  6/6       6/6  |  6/6       3/6  |  4/6       6/6  |  6/6       6/6  |  6/6 

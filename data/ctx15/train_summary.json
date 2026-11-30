@@ -1,0 +1,16 @@
+{
+ "inp": "data/splits_v3/train.jsonl",
+ "context": 15,
+ "rows_in": 19854,
+ "rows_out": 19288,
+ "juliet_kept": 8443,
+ "clean_kept": 4554,
+ "violation_kept": 5630,
+ "dropped_asm": 239,
+ "dropped_clean_now_contains_finding": 936,
+ "dropped_no_file": 40,
+ "dropped_old_window_not_found": 12,
+ "clean_topped_up": 661,
+ "clean_topup_missing": 452,
+ "real_window_lines_median": 20
+}

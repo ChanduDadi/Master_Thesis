@@ -1,0 +1,146 @@
+{
+  "holdout": {
+    "cppcheck": {
+      "tp": 25,
+      "fp": 0
+    },
+    "clang-tidy": {
+      "tp": 34,
+      "fp": 1
+    },
+    "flawfinder": {
+      "tp": 0,
+      "fp": 0
+    },
+    "any analyzer": {
+      "tp": 35,
+      "fp": 1
+    },
+    "Qwen ft (s42)": {
+      "tp": 33,
+      "fp": 19,
+      "tp_at_matched_fa": 3,
+      "both": 11,
+      "only_analyzers": 24,
+      "only_llm": 22,
+      "neither": 2
+    },
+    "Qwen ft (s43)": {
+      "tp": 38,
+      "fp": 23,
+      "tp_at_matched_fa": 1,
+      "both": 16,
+      "only_analyzers": 19,
+      "only_llm": 22,
+      "neither": 2
+    },
+    "Qwen ft (s44)": {
+      "tp": 45,
+      "fp": 24,
+      "tp_at_matched_fa": 3,
+      "both": 23,
+      "only_analyzers": 12,
+      "only_llm": 22,
+      "neither": 2
+    },
+    "Qwen base": {
+      "tp": 55,
+      "fp": 50,
+      "tp_at_matched_fa": 0,
+      "both": 31,
+      "only_analyzers": 4,
+      "only_llm": 24,
+      "neither": 0
+    },
+    "Phi ft": {
+      "tp": 40,
+      "fp": 28,
+      "tp_at_matched_fa": 2,
+      "both": 16,
+      "only_analyzers": 19,
+      "only_llm": 24,
+      "neither": 0
+    },
+    "Phi base": {
+      "tp": 58,
+      "fp": 50,
+      "tp_at_matched_fa": 15,
+      "both": 34,
+      "only_analyzers": 1,
+      "only_llm": 24,
+      "neither": 0
+    }
+  },
+  "dev_juliet": {
+    "cppcheck": {
+      "tp": 4,
+      "fp": 0
+    },
+    "clang-tidy": {
+      "tp": 10,
+      "fp": 0
+    },
+    "flawfinder": {
+      "tp": 16,
+      "fp": 10
+    },
+    "any analyzer": {
+      "tp": 23,
+      "fp": 10
+    },
+    "Qwen ft (s42)": {
+      "tp": 30,
+      "fp": 6,
+      "tp_at_matched_fa": 36,
+      "both": 18,
+      "only_analyzers": 5,
+      "only_llm": 12,
+      "neither": 1
+    },
+    "Qwen ft (s43)": {
+      "tp": 33,
+      "fp": 11,
+      "tp_at_matched_fa": 31,
+      "both": 21,
+      "only_analyzers": 2,
+      "only_llm": 12,
+      "neither": 1
+    },
+    "Qwen ft (s44)": {
+      "tp": 34,
+      "fp": 9,
+      "tp_at_matched_fa": 35,
+      "both": 22,
+      "only_analyzers": 1,
+      "only_llm": 12,
+      "neither": 1
+    },
+    "Qwen base": {
+      "tp": 30,
+      "fp": 30,
+      "tp_at_matched_fa": 12,
+      "both": 21,
+      "only_analyzers": 2,
+      "only_llm": 9,
+      "neither": 4
+    },
+    "Phi ft": {
+      "tp": 31,
+      "fp": 12,
+      "tp_at_matched_fa": 30,
+      "both": 19,
+      "only_analyzers": 4,
+      "only_llm": 12,
+      "neither": 1
+    },
+    "Phi base": {
+      "tp": 33,
+      "fp": 34,
+      "tp_at_matched_fa": 13,
+      "both": 23,
+      "only_analyzers": 0,
+      "only_llm": 10,
+      "neither": 3
+    }
+  }
+}

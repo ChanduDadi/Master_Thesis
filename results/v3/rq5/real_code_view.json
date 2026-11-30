@@ -1,0 +1,192 @@
+{
+  "by_tool": {
+    "cppcheck": {
+      "n": 155,
+      "qwen_ft_auroc": 0.7169555734129262,
+      "ci": [
+        0.6790001147973826,
+        0.7723955343818161
+      ],
+      "qwen_ft_flag_rate": 0.43870967741935485
+    },
+    "cppcheck-misra": {
+      "n": 155,
+      "qwen_ft_auroc": 0.7690391459074734,
+      "ci": [
+        0.7308581104350821,
+        0.8230668120766846
+      ],
+      "qwen_ft_flag_rate": 0.578494623655914
+    },
+    "clang-tidy": {
+      "n": 5,
+      "qwen_ft_auroc": 0.8281138790035586,
+      "ci": [
+        0.6640391459074733,
+        0.9630071174377224
+      ],
+      "qwen_ft_flag_rate": 0.7333333333333334
+    }
+  },
+  "by_family": {
+    "MISRA 20 preprocessor": {
+      "n": 56,
+      "qwen_ft_auroc": 0.7892835960006779,
+      "ci": [
+        0.7507673487544484,
+        0.8691654486527707
+      ],
+      "qwen_ft_flag_rate": 0.6190476190476191
+    },
+    "MISRA 10 essential types": {
+      "n": 26,
+      "qwen_ft_auroc": 0.7320923441919883,
+      "ci": [
+        0.6618310292909937,
+        0.8206303038598413
+      ],
+      "qwen_ft_flag_rate": 0.5128205128205128
+    },
+    "MISRA 12 expressions": {
+      "n": 20,
+      "qwen_ft_auroc": 0.651779359430605,
+      "ci": [
+        0.566067615658363,
+        0.751258896797153
+      ],
+      "qwen_ft_flag_rate": 0.2333333333333333
+    },
+    "MISRA 21 standard library": {
+      "n": 20,
+      "qwen_ft_auroc": 0.955338078291815,
+      "ci": [
+        0.9281850533807828,
+        0.9874644128113879
+      ],
+      "qwen_ft_flag_rate": 0.9666666666666667
+    },
+    "MISRA 11 pointer conversions": {
+      "n": 19,
+      "qwen_ft_auroc": 0.7433352063432603,
+      "ci": [
+        0.6240353998876194,
+        0.8579462446150964
+      ],
+      "qwen_ft_flag_rate": 0.543859649122807
+    },
+    "MISRA 8 declarations": {
+      "n": 15,
+      "qwen_ft_auroc": 0.6339659944642151,
+      "ci": [
+        0.49666963226571764,
+        0.7539916963226571
+      ],
+      "qwen_ft_flag_rate": 0.2888888888888889
+    },
+    "variableScope": {
+      "n": 11,
+      "qwen_ft_auroc": 0.7913835867572523,
+      "ci": [
+        0.7245066321578777,
+        0.8743125202199935
+      ],
+      "qwen_ft_flag_rate": 0.48484848484848486
+    },
+    "constVariablePointer": {
+      "n": 11,
+      "qwen_ft_auroc": 0.7561738380243718,
+      "ci": [
+        0.7067130378518278,
+        0.8354941766418634
+      ],
+      "qwen_ft_flag_rate": 0.4545454545454546
+    },
+    "MISRA 15 control flow": {
+      "n": 10,
+      "qwen_ft_auroc": 0.8495848161328589,
+      "ci": [
+        0.7632873665480427,
+        0.9594483985765124
+      ],
+      "qwen_ft_flag_rate": 0.7666666666666666
+    },
+    "MISRA 17 functions": {
+      "n": 10,
+      "qwen_ft_auroc": 0.837900355871886,
+      "ci": [
+        0.7349866548042705,
+        0.9345240213523132
+      ],
+      "qwen_ft_flag_rate": 0.6
+    },
+    "constParameterPointer": {
+      "n": 9,
+      "qwen_ft_auroc": 0.7378410438908659,
+      "ci": [
+        0.5590401344404903,
+        0.8890865954922894
+      ],
+      "qwen_ft_flag_rate": 0.5185185185185185
+    },
+    "MISRA 7 literals": {
+      "n": 8,
+      "qwen_ft_auroc": 0.5828143534994069,
+      "ci": [
+        0.46038701067615656,
+        0.7335631672597865
+      ],
+      "qwen_ft_flag_rate": 0.25
+    },
+    "knownConditionTrueFalse": {
+      "n": 8,
+      "qwen_ft_auroc": 0.8357799525504152,
+      "ci": [
+        0.7375444839857651,
+        0.9292704626334519
+      ],
+      "qwen_ft_flag_rate": 0.75
+    }
+  },
+  "by_agreement": {
+    "violation, 1 tool(s) report inside the window": {
+      "n": 172,
+      "qwen_ft_auroc": 0.7251510386493422,
+      "ci": [
+        0.6864939377638004,
+        0.7783890590085244
+      ],
+      "qwen_ft_flag_rate": 0.47674418604651164
+    },
+    "violation, 2 tool(s) report inside the window": {
+      "n": 97,
+      "qwen_ft_auroc": 0.7637426471487446,
+      "ci": [
+        0.7235567927504861,
+        0.8217040576732583
+      ],
+      "qwen_ft_flag_rate": 0.5429553264604811
+    },
+    "violation, 0 tool(s) report inside the window": {
+      "n": 28,
+      "qwen_ft_auroc": 0.7682596170140653,
+      "ci": [
+        0.7107873665480428,
+        0.8609605363497712
+      ],
+      "qwen_ft_flag_rate": 0.5476190476190476
+    },
+    "violation, 3 tool(s) report inside the window": {
+      "n": 18,
+      "qwen_ft_auroc": 0.786081455120601,
+      "ci": [
+        0.6841562870699882,
+        0.8795027678924476
+      ],
+      "qwen_ft_flag_rate": 0.6296296296296297
+    }
+  },
+  "clean_split": {
+    "pure": 268,
+    "with_findings": 13
+  }
+}

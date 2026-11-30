@@ -1,0 +1,4678 @@
+[
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_priority_change.c:90:AssignmentIntegerToAddress",
+    "score": 0.08730421537160785,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:424:clean",
+    "score": 0.8962606484891185,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:1100:misra-c2012-12.3",
+    "score": -0.7224882017044226,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:portable/IAR/ATMega323/portmacro.h:59",
+    "score": -0.8307892272081338,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_priority_change.c:105:clean",
+    "score": -1.3734284583804512,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/clist.c:115:nullPointer",
+    "score": -0.46886839996069407,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/misc/deadlock.c:142:shadowFunction",
+    "score": -0.5299246330578311,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/ipc.c:1625:clean",
+    "score": 0.7169508046952515,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:232:misra-c2012-15.5",
+    "score": -0.2425094017380591,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_05:CWE476_NULL_Pointer_Dereference__int_05_bad",
+    "score": -0.6451170740989093,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:293:clean",
+    "score": -0.7420713732929923,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:125:misra-c2012-20.2",
+    "score": -0.015620933239648888,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtservice.h:194:misra-c2012-11.9",
+    "score": -0.1520623383826404,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:3840",
+    "score": -0.9462455068825993,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:32",
+    "score": -0.6423619164611256,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove_04:CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memmove_04_bad",
+    "score": 0.5047235731407703,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:44:clean",
+    "score": 0.5172225405131735,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_environment_printf_08:CWE134_Uncontrolled_Format_String__char_environment_printf_08_bad",
+    "score": 0.8556180817958126,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/netif.c:1469:clean",
+    "score": -1.5450072416537954,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE135_02:CWE121_Stack_Based_Buffer_Overflow__CWE135_02_bad",
+    "score": 0.12034645657219603,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:3227",
+    "score": -1.7831743813519092,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Include/rtx_evr.h:109:misra-c2012-20.9",
+    "score": 0.20105931478360914,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:3218",
+    "score": -1.3079903778729378,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/mempool.c:77:clean",
+    "score": 1.1341697466722098,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_msg.c:487:uselessAssignmentArg",
+    "score": 0.4486633041772108,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/tcp_out.c:169:clarifyCalculation",
+    "score": 1.5691719474997476,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/tcp_out.c:1521:clean",
+    "score": 0.041225364752369625,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:296:unreadVariable",
+    "score": 1.118124042661258,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:211:clean",
+    "score": -0.043540807289112166,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int_rand_postinc_10:CWE190_Integer_Overflow__int_rand_postinc_10_bad",
+    "score": 2.25321082673891,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/inc/tx_api.h:354:misra-c2012-12.3",
+    "score": -0.956950949077073,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:208:misra-c2012-15.6",
+    "score": 0.35518290866925073,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:100:misra-c2012-21.1",
+    "score": 1.5529370377895804,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:357:misra-c2012-21.16",
+    "score": 1.1472064234114097,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_mutex_put.c:443:clean",
+    "score": -0.7006297031631938,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1895:misra-c2012-10.4",
+    "score": -1.6176379630897448,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:93",
+    "score": -2.511667742454733,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/inc/tx_api.h:1837:clean",
+    "score": 1.01450607928574,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:145:clean",
+    "score": -0.046182476328189975,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/kservice.c:441:uninitvar",
+    "score": 0.33092619482583185,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:937:clean",
+    "score": -1.38749900860788,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_31:CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_31_bad",
+    "score": 1.1456510807240339,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtthread.h:725:clean",
+    "score": -1.7351717194061043,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:110:misra-c2012-11.4",
+    "score": 1.8716666862817515,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1143:clean",
+    "score": -0.4974805798278207,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2418:misra-c2012-12.3",
+    "score": -1.6301744661488728,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:132",
+    "score": -1.2702052141525768,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/scheduler_mp.c:955:nullPointerRedundantCheck",
+    "score": -0.12032707758649316,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/timers/oneshot.h:301:clean",
+    "score": -0.7041189394781135,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:1448:clean",
+    "score": -1.2249263624394036,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_stack_analyze.c:73:variableScope",
+    "score": 0.7093067692025616,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_rtc_wakeup_template.c:271:misra-c2012-2.7",
+    "score": -1.9887153193906995,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/arch.h:290:clean",
+    "score": -0.6624063747369139,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:389:variableScope",
+    "score": -1.1574847392430436,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/device/usbd.h:118:clean",
+    "score": -1.2977518011855278,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_printf_08:CWE134_Uncontrolled_Format_String__char_listen_socket_printf_08_bad",
+    "score": 1.2286927562545733,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:921:misra-c2012-8.9",
+    "score": -0.7718443423110878,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:3599:misra-c2012-10.4",
+    "score": -2.441436360639584,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_connect_socket_06:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_connect_socket_06_bad",
+    "score": 1.2098391626223535,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:126:misra-c2012-2.7",
+    "score": -0.9123549981809823,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/mutex.h:803:constParameterPointer",
+    "score": 0.9482626555520467,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:417:clean",
+    "score": 0.8995062678406625,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:268:constVariablePointer",
+    "score": -0.43229811652692873,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:2208:misra-c2012-10.4",
+    "score": 0.5791123221261412,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/init/nx_start.c:322:clean",
+    "score": 0.4432541746945361,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_declare_ncpy_06:goodG2B2",
+    "score": -1.1175500156720453,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:196:misra-c2012-10.5",
+    "score": 0.9230839228884807,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:519:misra-c2012-8.9",
+    "score": 0.0781417958104268,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:2929:clean",
+    "score": -1.0063837501807977,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:382:clean",
+    "score": -0.6914569973199957,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:643:clean",
+    "score": -0.7760408359784922,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:278",
+    "score": 0.10543328178263489,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_memcpy_09:goodG2B2",
+    "score": 0.5739536366491037,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_21:goodB2G2Sink",
+    "score": -2.0527429833373807,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/compower.c:60:funcArgNamesDifferent",
+    "score": -0.7677724737688328,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int_fscanf_preinc_11:goodB2G2",
+    "score": -1.9267509382868606,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:344:variableScope",
+    "score": -0.313976384722217,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:65:misra-c2012-21.6",
+    "score": 0.7316582758451872,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/addrenv/addrenv.c:182:clean",
+    "score": -1.6172865435605162,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/system_work_q.c:17:misra-c2012-8.2",
+    "score": -0.08695799661139605,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/include/stdio.h:54:misra-c2012-20.7",
+    "score": 2.272122867800436,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/device/usbd.h:1094:clean",
+    "score": -1.2818669265763634,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:2396:clean",
+    "score": -1.1584710424713922,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_device.c:503:misra-c2012-15.6",
+    "score": -1.6973808050228092,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/timers.h:1360",
+    "score": -1.7299502189584408,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/energest.h:107:clean",
+    "score": -1.4034331473712411,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/components.c:94:variableScope",
+    "score": -1.9330079427405062,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/debug.c:172:variableScope",
+    "score": -0.05796464386489622,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:137:misra-c2012-20.2",
+    "score": 0.02109425319607372,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_file_printf_18:goodB2G",
+    "score": 0.11384219902794016,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:676:misra-c2012-10.8",
+    "score": 0.586473284737478,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:161:clean",
+    "score": -0.5891707408913923,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:427:clean",
+    "score": 0.7839642832296909,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_queue_front_send.c:208:redundantAssignment",
+    "score": -1.774108658354865,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:100:misra-c2012-11.5",
+    "score": 1.2038956748933993,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/mps_reader.c:437:clean",
+    "score": -0.5501074078611727,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/Include/cmsis_os2.h:280:clean",
+    "score": -0.4563182073130956,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_05:CWE476_NULL_Pointer_Dereference__int64_t_05_bad",
+    "score": -1.0452945234464572,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2489:misra-c2012-7.2",
+    "score": -0.6519756551637547,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:7963:misra-c2012-7.2",
+    "score": -1.3689423985637346,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int64_t_max_postinc_02:CWE190_Integer_Overflow__int64_t_max_postinc_02_bad",
+    "score": 1.4517578618830116,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_evflags.c:362:constVariablePointer",
+    "score": 0.6187529268796041,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/clist.c:26:misra-c2012-12.3",
+    "score": 2.02321874789436,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:103:clean",
+    "score": 0.1508995084907186,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:3471",
+    "score": -2.0120842139946737,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_msgqueue.c:300:unreadVariable",
+    "score": 0.3086534730787928,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/signal/sig_dispatch.c:448:identicalInnerCondition",
+    "score": -0.6596300509344021,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_delay.c:58:misra-c2012-17.8",
+    "score": 0.2189496840277609,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_zero_modulo_05:goodB2G2",
+    "score": -1.2456477559512973,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_ncpy_09:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_ncpy_09_bad",
+    "score": 1.2463111989014102,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:158:clean",
+    "score": 0.27050477647307297,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:725:clean",
+    "score": 0.015482474124904305,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_mempool.c:696:duplicateBranch",
+    "score": -0.21756735664618934,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509.c:159:clean",
+    "score": -1.888933652152592,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:4577",
+    "score": -0.48250169808680254,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/list.h:359:redundantInitialization",
+    "score": -1.0874345346792995,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:200:clean",
+    "score": 0.6123583083716876,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_tim_template.c:57:misra-c2012-12.3",
+    "score": -0.9044086991756658,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/clist.c:66:misra-c2012-12.1",
+    "score": 0.568607196138886,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/etimer.c:92:constVariablePointer",
+    "score": 1.1715845226442163,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:274:knownConditionTrueFalse",
+    "score": -0.4933448665583039,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fgets_17:goodB2G",
+    "score": -0.16903274333110027,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:235:clean",
+    "score": 0.678449456200075,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic.c:153:clean",
+    "score": -0.10012629551565619,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:57:oppositeInnerCondition",
+    "score": 0.005432838341481255,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:1208:misra-c2012-13.3",
+    "score": 0.5824539343952868,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/critical.h:65:misra-c2012-8.2",
+    "score": -1.7779329266686503,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:1164:misra-c2012-11.8",
+    "score": -2.18123374098713,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/mutex_pi_tc.c:142:shadowVariable",
+    "score": 0.3786030182495388,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_debug.h:205:clean",
+    "score": -0.5475108348659606,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:680:misra-c2012-10.4",
+    "score": -0.6556213453255194,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:7802:misra-c2012-12.3",
+    "score": -1.2376631388558403,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/arch.h:228:misra-c2012-20.1",
+    "score": 2.1178898153761567,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/image_ecdsa.c:91:redundantInitialization",
+    "score": -0.9263710816719973,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:1472",
+    "score": -1.1793260750254198,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_11:CWE476_NULL_Pointer_Dereference__deref_after_check_11_bad",
+    "score": -0.19972154664270933,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/autostart.h:49:misra-c2012-8.11",
+    "score": -0.21479899713877085,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/netif.c:484:redundantPointerOp",
+    "score": 0.2727075514026867,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/msg_q.c:43:clean",
+    "score": 0.41510074398072916,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/crypto/common.h:18:misra-c2012-20.9",
+    "score": -1.0243569551475815,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/image.h:168:clean",
+    "score": -2.1811297623941983,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/fault_injection_hardening.h:317:clean",
+    "score": -0.8380409204789682,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE129_connect_socket_01:goodG2B",
+    "score": -0.09262869566108642,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_types.h:570:misra-c2012-10.4",
+    "score": -1.0132441340272191,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_msg.c:1034:clean",
+    "score": 0.10951903969644877,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:221:clean",
+    "score": 0.7469610309968694,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:59:bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp",
+    "score": 1.4916178720039501,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-clang-tidy",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int_fgets_postinc_10:goodB2G2",
+    "score": -1.16648075634278,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:108:clean",
+    "score": -1.3731520214399655,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/cc.h:171:misra-c2012-21.1",
+    "score": -0.04052668326257566,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:537:misra-c2012-15.7",
+    "score": 0.21360608526712052,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:261:misra-c2012-10.8",
+    "score": 1.3303889201613484,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/arch.h:82:misra-c2012-21.6",
+    "score": 1.218435971218998,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:141:misra-c2012-20.2",
+    "score": -0.19153435008171385,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_priv.h:533:misra-c2012-10.6",
+    "score": -0.04865864729118333,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509_oid.c:413:clean",
+    "score": -2.5499005390852743,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:3124:duplicateAssignExpression",
+    "score": 1.1177006122032045,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/inc/tx_api.h:2096:misra-c2012-20.1",
+    "score": -0.042909562514818006,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/clock/clock_getres.c:48:funcArgNamesDifferent",
+    "score": -0.4084830165797463,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/kservice.c:100:clean",
+    "score": -0.6195256922686031,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/bitarithm.c:43:misra-c2012-14.2",
+    "score": -0.3766239028091688,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_img_hash.c:158:clean",
+    "score": -0.82321645959901,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:8037",
+    "score": -0.498231810891114,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/Core/Include/cmsis_gcc.h:157:comparePointers",
+    "score": -0.3477846592603707,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1681:misra-c2012-11.5",
+    "score": 0.8801243813199625,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/sched/sched_mergepending.c:99:nullPointerRedundantCheck",
+    "score": -1.112411788506204,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_area.c:219:funcArgNamesDifferent",
+    "score": 0.5034284970418059,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/app_memory/app_memdomain.h:126:clean",
+    "score": 1.8399437300314219,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:159:misra-c2012-10.1",
+    "score": 0.18664794700323764,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/msg_q.c:164:bugprone-branch-clone",
+    "score": 0.16815443072899333,
+    "ground_truth_violation": true,
+    "source": "zephyr-clang-tidy",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:528:uninitvar",
+    "score": -1.1772247865765155,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/object_tc.c:557:unreachableCode",
+    "score": -0.7386063228849296,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/sched/sched_mergepending.c:140:clean",
+    "score": -0.28859460200300724,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/ipc.c:1169:clean",
+    "score": -0.213810174605602,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:661:misra-c2012-12.3",
+    "score": 0.23242604049092053,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_img_hash.c:57:unassignedVariable",
+    "score": -1.591204253629834,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/bitarithm.c:29:misra-c2012-10.1",
+    "score": 0.5028552467057235,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:666:clean",
+    "score": 0.7395867125241442,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:41:clean",
+    "score": -0.5501327452548167,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:87:misra-c2012-21.1",
+    "score": 3.3281346444366133,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/device/usbd.h:1026:misra-c2012-21.1",
+    "score": 1.045672804833515,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:95:misra-c2012-21.1",
+    "score": 1.8555192544449106,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/GCC/ARM_CM3/portmacro.h:130:misra-c2012-20.7",
+    "score": -0.537567803136067,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:36:clean",
+    "score": -1.8824343180589607,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/cdc/cdc_host.c:109:clean",
+    "score": -0.9131642330078277,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:45:clean",
+    "score": -0.5394941787448969,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/energest.h:179:misra-c2012-2.7",
+    "score": -1.1567713450311166,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_fifo.c:116:clean",
+    "score": -2.5029345957883766,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:336:misra-c2012-10.3",
+    "score": 1.2103819116462684,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/Include/cmsis_os2.h:242:clean",
+    "score": 0.23564475470561813,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:76:funcArgNamesDifferent",
+    "score": -0.681474298891353,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:48:misra-c2012-20.2",
+    "score": 0.5744428719045095,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:60:misra-c2012-17.3",
+    "score": -0.8675149808126937,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_common.h:220:misra-c2012-17.8",
+    "score": -1.4809598053411897,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:124",
+    "score": 0.738736705273582,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/WinPCap/FaultInjection.c:40:clean",
+    "score": -2.1839025989591048,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:134",
+    "score": -1.429261064140767,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/ports/cortex_m4/gnu/inc/tx_port.h:477:clean",
+    "score": -0.1434988086663372,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:633:clean",
+    "score": -0.5267835943146727,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtservice.h:234:misra-c2012-11.4",
+    "score": 0.011623958806504853,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/components.c:99:unreadVariable",
+    "score": -2.1588155774729714,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic.c:80:clean",
+    "score": 1.1855874815560172,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/signal/sig_dispatch.c:396:clean",
+    "score": -0.7366572283494729,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/loader.c:1928:knownConditionTrueFalse",
+    "score": -0.15377542780595874,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:354:clean",
+    "score": -0.06463562179848584,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/assert.c:35:misra-c2012-17.7",
+    "score": -1.1931815067783604,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/energest.h:136:clean",
+    "score": 0.5201711869266941,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:115",
+    "score": -0.8828418872998717,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:225:misra-c2012-5.9",
+    "score": -1.1189844534918876,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:505:clean",
+    "score": -0.6770383952698036,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/critical.h:75:clean",
+    "score": -2.1533073721203513,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:3114",
+    "score": -1.21411779038079,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_area.c:223:misra-c2012-10.5",
+    "score": 0.7331134764523096,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/def.h:129:clean",
+    "score": -0.8424286533929616,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/debug.c:160:misra-c2012-14.4",
+    "score": -0.843926242631969,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/FreeRTOS.h:3177:misra-c2012-2.4",
+    "score": -0.9907613528813516,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:207:uninitvar",
+    "score": -1.4286310588357818,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:7064",
+    "score": -0.7494297073484603,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_cm.h:213:clean",
+    "score": -0.503722119671724,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE193_wchar_t_alloca_ncpy_34:goodG2B",
+    "score": -0.25095657177252084,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/object.c:524:clean",
+    "score": 0.7212596883702493,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__unsigned_int_max_add_18:goodB2G",
+    "score": -1.8074036186748559,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_priv.h:616:clean",
+    "score": -0.13388575646290266,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_common.h:372:misra-c2012-12.1",
+    "score": -2.464512134458495,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_priv.h:567:clean",
+    "score": 0.17071197277392064,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6778",
+    "score": -0.7856586388245613,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/cc.h:211:misra-c2012-20.4",
+    "score": -0.8516187394766394,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/Include/cmsis_os2.h:324:clean",
+    "score": -1.0251764266477283,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:423:constParameterPointer",
+    "score": -0.7777836476394299,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/GCC/ARM_CM3/portmacro.h:168:misra-c2012-20.7",
+    "score": 0.19389803609565562,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:8612",
+    "score": -1.913932701640823,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:782:clean",
+    "score": -0.04434873069072018,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_prioritize.c:75:unusedVariable",
+    "score": 0.23950021553294,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_delay.c:39:misra-c2012-15.5",
+    "score": -0.4673380245904114,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_memcpy_07:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_memcpy_07_bad",
+    "score": 1.3517254211680068,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/log.h:54:misra-c2012-21.6",
+    "score": 1.2502344474390688,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:75:misra-c2012-20.9",
+    "score": -1.3907570169233283,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/osal/osal_freertos.h:12:misra-c2012-20.2",
+    "score": 0.3626040879215689,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:258:misra-c2012-15.5",
+    "score": 0.390256945453068,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_lib.h:285:clean",
+    "score": -1.8960423077898778,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:3579",
+    "score": 0.038181509254600676,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/osal/osal_freertos.h:230:clean",
+    "score": -0.25251086086411956,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/x509.h:483:clean",
+    "score": 0.8970860729762502,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:129:misra-c2012-20.2",
+    "score": -0.015620933239648888,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_find_key.c:83:clean",
+    "score": -1.129144772281962,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:3757",
+    "score": -1.7476748191811782,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/tcp_out.c:1174:clean",
+    "score": -0.7441990186907415,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:117:misra-c2012-20.2",
+    "score": -0.22391009081477112,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:311:misra-c2012-11.4",
+    "score": -2.0771089965198137,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/object.c:571:clean",
+    "score": -0.20795161230800355,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_lib.h:171:misra-c2012-11.3",
+    "score": 0.07596872309629296,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/mem.c:561:clean",
+    "score": 0.6278736544976431,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:990:clean",
+    "score": -1.9869683432391085,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:147",
+    "score": -1.178127255291353,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_prioritize.c:135:clean",
+    "score": -1.4563841793189047,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:128:clean",
+    "score": -1.3114807508238142,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:1656:nullPointerArithmetic",
+    "score": 0.46341111705576926,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2401:misra-c2012-7.2",
+    "score": -0.8945629102416818,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_03:CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_03_bad",
+    "score": 0.772723456474986,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/stack-check.c:114:comparePointers",
+    "score": -0.06390786910634441,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:43:misra-c2012-20.2",
+    "score": 1.0141335508890743,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_types.h:243:misra-c2012-10.1",
+    "score": -0.8480795403733811,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/object.c:798:clean",
+    "score": -0.5346066672689332,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1198:clean",
+    "score": 0.43555342713814327,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_evflags.c:48:clean",
+    "score": -1.1512038392777297,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_02:CWE369_Divide_by_Zero__int_listen_socket_modulo_02_bad",
+    "score": 0.887574897666713,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:17:misra-c2012-21.6",
+    "score": 0.3266709911173006,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:124:clean",
+    "score": -0.6486438282870869,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:portable/GCC/ARM_CM3/portmacro.h:65",
+    "score": -0.8891445577412443,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/object.c:376:unusedVariable",
+    "score": -1.1055074508919571,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_delay.c:90:knownConditionTrueFalse",
+    "score": 0.2457025280159659,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6710",
+    "score": -1.6605531734756294,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_find_key.c:99:clean",
+    "score": -0.2091131813769798,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/image.h:202:misra-c2012-10.4",
+    "score": 1.2092024963479162,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/sched/sched_process_delivered.c:106:clarifyCalculation",
+    "score": -0.6630075688320904,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_dest_char_cat_31:goodG2B",
+    "score": 0.06859697463154205,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/ssl.h:3853:misra-c2012-8.11",
+    "score": -1.2703742855918636,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1846:misra-c2012-11.4",
+    "score": 1.7054745374493423,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/app_memory/app_memdomain.h:30:misra-c2012-20.10",
+    "score": 2.1789743517842246,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/ipc.c:2185:clean",
+    "score": 0.5295432548117666,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/kservice.c:900:clean",
+    "score": -0.5292445403329129,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_find_key.c:60:variableScope",
+    "score": -0.5492428427381724,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/cc.h:191:misra-c2012-20.10",
+    "score": 1.76282011881304,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:2381:misra-c2012-11.5",
+    "score": -1.8345304862407936,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/app_memory/app_memdomain.h:116:misra-c2012-20.7",
+    "score": 1.5536166640986622,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:8828:misra-c2012-20.1",
+    "score": 0.2421960522932833,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6829",
+    "score": -2.6342094581056688,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_05:goodB2G2",
+    "score": -1.7643750417609936,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:3696",
+    "score": -0.9812573072589469,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/ports/cortex_m4/gnu/inc/tx_port.h:212:misra-c2012-20.5",
+    "score": -0.13636109197278015,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_memmove_06:goodG2B2",
+    "score": -1.0058559128496347,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/init/nx_start.c:191:clean",
+    "score": -1.209999655406567,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/ports/cortex_m4/gnu/inc/tx_port.h:712:misra-c2012-8.11",
+    "score": -1.3197345100362519,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/include/kthread.h:245:knownConditionTrueFalse",
+    "score": 0.4157118071294048,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_fprintf_16:CWE134_Uncontrolled_Format_String__char_listen_socket_fprintf_16_bad",
+    "score": 1.180866310094102,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509_oid.c:176:clean",
+    "score": -1.16734499907811,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/object_tc.c:318:clean",
+    "score": -0.4276489426567319,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/addrenv/addrenv.c:135:variableScope",
+    "score": -0.35625084156442755,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_byte_pool_search.c:327:legacyUninitvar",
+    "score": 1.449501653494038,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/scheduler_mp.c:753:clean",
+    "score": -0.443180816290315,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:7905:misra-c2012-12.3",
+    "score": -1.0610332679262375,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:226:variableScope",
+    "score": 0.001999728670429607,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:380",
+    "score": -0.46632677153432944,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:4769",
+    "score": -2.372748728977042,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/sys/include/architecture.h:103:clean",
+    "score": 1.4916564541691801,
+    "ground_truth_violation": false,
+    "source": "riot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/ssl.h:3748:clean",
+    "score": -1.2944701010931356,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_05:goodB2G2",
+    "score": 0.4900660945249069,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:135:clean",
+    "score": 0.23188519864499937,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_common.h:140:misra-c2012-11.5",
+    "score": 0.5067920117490556,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_12:goodB2G",
+    "score": -0.053627829791235954,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_12:CWE369_Divide_by_Zero__int_connect_socket_divide_12_bad",
+    "score": 1.1734260571961672,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:73:misra-c2012-20.10",
+    "score": 1.5707814397349584,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/x509.h:360:misra-c2012-12.1",
+    "score": -0.5316415943280461,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/sys/include/architecture.h:91:misra-c2012-20.9",
+    "score": 1.0881918033794755,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/inc/tx_api.h:217:clean",
+    "score": -0.40850348559179006,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:607:misra-c2012-10.1",
+    "score": 0.2931485358096984,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6409",
+    "score": -1.7086232505966454,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/ssl_ciphersuites.h:270:misra-c2012-8.2",
+    "score": -0.4880568148212875,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/irq/irq_attach_wqueue.c:214:clean",
+    "score": -0.3747416096815974,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:160:misra-c2012-20.9",
+    "score": -1.3785101669090787,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:7448",
+    "score": -0.869362651418582,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_evflags.c:232:variableScope",
+    "score": -0.14206526384377902,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/BCC/16BitDOS/PC/prtmacro.h:96:misra-c2012-20.7",
+    "score": 0.7179753044250345,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_priority_change.c:210:clean",
+    "score": -0.7887495066887217,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:portable/GCC/ARM_CM3/portmacro.h:47",
+    "score": -0.9236298001962541,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/bitarithm.c:44:misra-c2012-10.4",
+    "score": -0.13892455889251534,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/object_tc.c:337:clean",
+    "score": -0.6863551819282266,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/memp.h:53:misra-c2012-20.10",
+    "score": 1.3442482583702788,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_compiler.h:11:misra-c2012-20.10",
+    "score": 2.230877141058557,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509.c:295:badBitmaskCheck",
+    "score": 1.4641459005717135,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/include/stdio.h:24:misra-c2012-20.13",
+    "score": -0.26663307925822954,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_modulo_14:CWE369_Divide_by_Zero__int_rand_modulo_14_bad",
+    "score": 0.6206332524847222,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_find_key.c:56:constParameterPointer",
+    "score": -1.2508303785933113,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:1650:misra-c2012-11.6",
+    "score": 0.9105218461732562,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:390:misra-c2012-11.5",
+    "score": -0.326138149728045,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_45:CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncpy_45_bad",
+    "score": -0.35774779268954304,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int_listen_socket_postinc_13:CWE190_Integer_Overflow__int_listen_socket_postinc_13_bad",
+    "score": 1.2279116056715778,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/ipc.c:168:constVariablePointer",
+    "score": 0.21922343643193487,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/init/nx_start.c:250:clean",
+    "score": -3.2493322396061854,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:2188",
+    "score": -0.6617375545568207,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_evflags.c:517:clean",
+    "score": -0.5363065812102318,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/string.h:64:misra-c2012-8.2",
+    "score": -0.4612660600619789,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1179:clean",
+    "score": -0.6891208016184961,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/Include/cmsis_os2.h:68:misra-c2012-21.1",
+    "score": 1.3035363373481175,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:110:misra-c2012-18.4",
+    "score": 1.5729904616699562,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:217:misra-c2012-20.2",
+    "score": 0.6860308854153059,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:115:misra-c2012-21.1",
+    "score": 1.5588480673873426,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/WinPCap/FaultInjection.c:128:clean",
+    "score": -1.7381731935238476,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/cdc/cdc_host.c:1547:clean",
+    "score": 0.04505106959856478,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/list.h:170",
+    "score": -0.6332027310130485,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:158:clean",
+    "score": 0.5179420881675058,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:2753:constParameterPointer",
+    "score": 0.4367715325560846,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_img_hash.c:128:unreadVariable",
+    "score": 1.5243757824948798,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/boot_record.h:18:misra-c2012-21.1",
+    "score": 1.721928502148988,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/module/mod_modhandle.c:61:unreadVariable",
+    "score": -0.32800825671250045,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtthread.h:174:clean",
+    "score": -1.0834381402581816,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:922:clean",
+    "score": -1.8200485607273122,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:102:misra-c2012-11.5",
+    "score": -0.849474539857792,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_cpy_17:goodG2B",
+    "score": -2.5449813599085167,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_mutex_put.c:183:clean",
+    "score": -0.5525252780241929,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/timers/oneshot.h:246:clean",
+    "score": -0.9924262028332086,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/BCC/16BitDOS/PC/prtmacro.h:97:misra-c2012-20.7",
+    "score": 0.5428595407948983,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_loader.c:73:constVariablePointer",
+    "score": 0.3407088974663207,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_05:CWE476_NULL_Pointer_Dereference__wchar_t_05_bad",
+    "score": -1.5285683758068735,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_lib.h:222:clean",
+    "score": -0.03559646922116402,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:181:misra-c2012-20.2",
+    "score": -0.3258176658698183,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/sched.h:250:misra-c2012-8.12",
+    "score": -1.5942356029546028,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:344:clean",
+    "score": -0.5329536736842371,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_priv.h:433:misra-c2012-12.1",
+    "score": -0.21674772653914512,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__wchar_t_connect_socket_fprintf_18:goodB2G",
+    "score": 0.775083624615818,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/system_work_q.c:27:clean",
+    "score": -1.3464537693556498,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int64_t_rand_square_14:CWE190_Integer_Overflow__int64_t_rand_square_14_bad",
+    "score": 1.8439457136790418,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/def.h:79:misra-c2012-21.1",
+    "score": 0.3623071214153248,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1157:clean",
+    "score": 0.1577432004164938,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509_oid.c:196:clean",
+    "score": -1.2993176074907689,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/irq/irq_attach_wqueue.c:197:clean",
+    "score": -0.7349814611690939,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:409:misra-c2012-14.4",
+    "score": -0.4361174406197056,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/fault_injection_hardening.h:178:misra-c2012-8.10",
+    "score": -0.9841487606005722,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_fifo.c:370:misra-c2012-17.7",
+    "score": -0.5556303966904,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:197:shadowVariable",
+    "score": -0.916744512690327,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:5962",
+    "score": -3.3108953155095384,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/netif.c:1599:clean",
+    "score": -1.2202713970283572,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/timers/oneshot.h:262:clean",
+    "score": -3.2166789845770962,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509write_crt.c:219:duplicateCondition",
+    "score": 0.5686837699463757,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:322:clean",
+    "score": -0.24695393953360437,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_vfprintf_12:CWE134_Uncontrolled_Format_String__char_listen_socket_vfprintf_12_bad",
+    "score": 1.0480297358000368,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:97:misra-c2012-20.2",
+    "score": -0.31997205955070995,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:3335",
+    "score": -1.6286402655029342,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/types.h:22:misra-c2012-19.2",
+    "score": -0.6364301653898284,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:4874:misra-c2012-15.4",
+    "score": -0.6296556408277789,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:321:knownConditionTrueFalse",
+    "score": -1.1150298279191695,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/ports/cortex_m4/gnu/inc/tx_port.h:505:clean",
+    "score": 0.5158530388120409,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/sched/sched_get_stackinfo.c:117:uninitStructMember",
+    "score": 0.22456883375369105,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/inc/tx_api.h:1725:clean",
+    "score": 1.1307273888016305,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:88:misra-c2012-17.7",
+    "score": 1.3309938926299572,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/assert.c:13:misra-c2012-21.6",
+    "score": 1.5040930040019673,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/sched.h:329:clean",
+    "score": -2.508870787546322,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:2555:constParameterPointer",
+    "score": 1.8169710615930375,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:92:misra-c2012-17.8",
+    "score": 1.053627150256723,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/log.h:97:clean",
+    "score": -0.14058629863738178,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6447",
+    "score": -1.5254376067374091,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:235:misra-c2012-20.7",
+    "score": 0.3103356115718097,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_alloca_cat_02:CWE121_Stack_Based_Buffer_Overflow__dest_wchar_t_alloca_cat_02_bad",
+    "score": 0.19462693926686947,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_cm.h:205:misra-c2012-10.1",
+    "score": -0.902062089853994,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:55:misra-c2012-20.5",
+    "score": 1.0092182191609058,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:500:clean",
+    "score": 0.07795144746490595,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/def.h:142:clean",
+    "score": -0.4625272704550042,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:60:clean",
+    "score": -0.5611700788115931,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/mps_reader.c:107:clean",
+    "score": -0.3962790403061004,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:208:clean",
+    "score": -0.028860810765833106,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1212:clean",
+    "score": -0.11449369617461827,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/picolibc-freertos.h:66:misra-c2012-20.7",
+    "score": 1.9166218343768076,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:58:clean",
+    "score": -2.049031099529163,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/cdc/cdc_host.c:1299:misra-c2012-3.1",
+    "score": 0.39935233649654733,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtservice.h:247:misra-c2012-12.1",
+    "score": 0.37813732008794476,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__int_rand_postinc_08:goodB2G2",
+    "score": -2.4104156995674466,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:523:clean",
+    "score": 0.4381806421466222,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio.h:434:misra-c2012-20.7",
+    "score": -0.8593216636328199,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/WinPCap/FaultInjection.c:24:clean",
+    "score": -1.6809701021926289,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/init/nx_start.c:561:shiftTooManyBitsSigned",
+    "score": 0.7666275923086014,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic.c:8:clean",
+    "score": -0.3327198253482344,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_delete.c:99:clean",
+    "score": -1.2031085485198914,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/types.h:29:clean",
+    "score": -1.1985706871613129,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/clock/clock_getres.c:58:clean",
+    "score": -0.5295622602000107,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/loader.c:2540:clean",
+    "score": -1.2560890629589678,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/etimer.c:183:clean",
+    "score": -1.2212172517167819,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:377:redundantAssignment",
+    "score": -0.09034454291972474,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__char_max_multiply_13:CWE190_Integer_Overflow__char_max_multiply_13_bad",
+    "score": 0.8735871077127427,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic_disabled.c:27:misra-c2012-20.1",
+    "score": -0.8600873196370818,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:61:clean",
+    "score": -0.48768458960513894,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:390:misra-c2012-10.1",
+    "score": -1.0536235102590812,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/STM32/Drivers/F4/stm32f4xx_hal_eth.c:680:clean",
+    "score": -0.35567534818588453,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:430:clean",
+    "score": 1.2992976680129444,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:951:clean",
+    "score": -1.0329319047417136,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_mutex_put.c:470:clean",
+    "score": -0.9585014232026837,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:488:unreadVariable",
+    "score": -1.7051194643264658,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:408:clean",
+    "score": -0.7893350434591045,
+    "ground_truth_violation": false,
+    "source": "riot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/etimer.c:170:clean",
+    "score": -1.2610414358645958,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:479:misra-c2012-8.9",
+    "score": 0.26098903281052466,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_delete.c:66:clean",
+    "score": 0.5299640498131453,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fscanf_32:goodB2G",
+    "score": 1.010382383815269,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_fifo.c:558:misra-c2012-14.4",
+    "score": -0.07361449399946088,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_delete.c:176:shadowFunction",
+    "score": -0.28931959666558915,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:3190",
+    "score": -1.0821446133174175,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/klibc/utest/TC_rt_memcmp.c:53:unusedStructMember",
+    "score": -0.32607079340800516,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/etimer.h:201:constParameterPointer",
+    "score": -0.6249542722759343,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_fprintf_02:goodB2G2",
+    "score": 0.7472187259564591,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_modulo_32:CWE369_Divide_by_Zero__int_fscanf_modulo_32_bad",
+    "score": 1.3118808741704542,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/group/group_create.c:249:knownConditionTrueFalse",
+    "score": 0.47900462344276573,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/irq/irq_attach_wqueue.c:181:unusedVariable",
+    "score": 0.31901927074738046,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/cdc/cdc_host.c:1204:clean",
+    "score": -0.9362103146203443,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:404:clean",
+    "score": -1.6669988395549193,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c:445:clean",
+    "score": -0.07471388783697816,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_common.h:102:misra-c2012-15.5",
+    "score": 0.3764779219468919,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:599:misra-c2012-10.5",
+    "score": -0.513436655561218,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/node-id.h:68:negativeIndex",
+    "score": -1.3100337195640714,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_msg.c:1394:clean",
+    "score": 0.5142311011029169,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/timers.h:666",
+    "score": -0.8675594832837604,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_host.c:1032:clean",
+    "score": 0.06095829336794284,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/timers/oneshot.h:541:redundantAssignment",
+    "score": -1.0239632205680538,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_modulo_34:CWE369_Divide_by_Zero__int_fscanf_modulo_34_bad",
+    "score": 1.0571625792063613,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:127:clean",
+    "score": -0.43500973625582906,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:8114:misra-c2012-7.2",
+    "score": -2.1583285871425084,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/etimer.c:60:variableScope",
+    "score": -0.4675565652835523,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_mutex_put.c:85:constVariablePointer",
+    "score": 0.4766511163151401,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/cc.h:49:clean",
+    "score": 0.8354094172067126,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:92:misra-c2012-21.1",
+    "score": 2.0135482176540838,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/picolibc-freertos.h:76:misra-c2012-20.7",
+    "score": 2.0666529492688785,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:727:misra-c2012-12.2",
+    "score": -0.6651445409922495,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/image.h:40:misra-c2012-20.5",
+    "score": -1.7297450026137646,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/ed25519_psa.c:48:redundantAssignment",
+    "score": -0.825409620734396,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/arch/arc/syscall.h:19:misra-c2012-21.1",
+    "score": 0.9410868346055578,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_cm.h:123:clean",
+    "score": -0.43007908367201075,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/sched/sched_get_stackinfo.c:70:clean",
+    "score": -0.045081719781676494,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/sys/include/architecture.h:124:clean",
+    "score": 2.3052557303771044,
+    "ground_truth_violation": false,
+    "source": "riot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/scheduler_mp.c:524:clean",
+    "score": -0.2740503224656572,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:8834:misra-c2012-20.1",
+    "score": 0.1368831903414766,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:395:missingReturn",
+    "score": 0.2029630838881894,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/mutex.h:432:misra-c2012-7.2",
+    "score": 0.5820521739435554,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/misc/deadlock.c:96:clean",
+    "score": -0.48720438706760805,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:209:misra-c2012-20.2",
+    "score": -0.5088880623033066,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:109:misra-c2012-10.4",
+    "score": 1.9345991429424119,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__char_rand_square_18:CWE190_Integer_Overflow__char_rand_square_18_bad",
+    "score": 1.8806613565629418,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509write_crt.c:428:clean",
+    "score": 0.4164989217923476,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_fifo.h:119:misra-c2012-12.3",
+    "score": -1.851582448133908,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_memcpy_05:CWE122_Heap_Based_Buffer_Overflow__c_CWE806_wchar_t_memcpy_05_bad",
+    "score": 1.337270524101831,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic.c:34:bugprone-easily-swappable-parameters",
+    "score": 0.8923658321119362,
+    "ground_truth_violation": true,
+    "source": "zephyr-clang-tidy",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_fprintf_16:goodB2G",
+    "score": 0.7730709730984763,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/ipc.c:3370:clean",
+    "score": -0.3989726413097904,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_09:CWE476_NULL_Pointer_Dereference__binary_if_09_bad",
+    "score": -0.6146122142499282,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE129_rand_14:goodB2G2",
+    "score": -0.7873963980125004,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_device.c:1177:clean",
+    "score": -1.2865347445071649,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:244:misra-c2012-8.2",
+    "score": -0.9400726054671661,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_18:goodG2B",
+    "score": -1.3233409414129536,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:304:constParameterPointer",
+    "score": 1.0052678986590184,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:298:clean",
+    "score": -1.355866532745881,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c:1185:uninitvar",
+    "score": 0.013150781178790788,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/mem.c:942:moduloofone",
+    "score": 0.8305896423534925,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:226:misra-c2012-20.2",
+    "score": 0.7794274326884918,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/compiler_stack_protect.c:35:bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp",
+    "score": -1.1091014697899573,
+    "ground_truth_violation": true,
+    "source": "zephyr-clang-tidy",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/arch/arm/cortex_m/memory_map.h:94:misra-c2012-20.5",
+    "score": 2.5292896321415594,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_find_key.c:125:clean",
+    "score": -1.3029923180167755,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_priority_change.c:231:clean",
+    "score": -1.0519247777541956,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:40:misra-c2012-12.1",
+    "score": 0.18835436825275548,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/atomic_c11.c:127:clean",
+    "score": 0.9905708108310478,
+    "ground_truth_violation": false,
+    "source": "riot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_host.c:978:misra-c2012-16.3",
+    "score": -0.43666845329006854,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/mutex.h:612:clean",
+    "score": -0.47111177611705446,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:2146",
+    "score": -1.07395672516803,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/energest.h:122:clean",
+    "score": -0.673935346742739,
+    "ground_truth_violation": false,
+    "source": "contiki_ng-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/GCC/ATMega323/portmacro.h:108:misra-c2012-20.7",
+    "score": -0.5435569756263047,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:portable/GCC/ARM_CM3/portmacro.h:129:misra-c2012-20.7",
+    "score": -0.1968678492569911,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_11:goodB2G2",
+    "score": -1.1860406899558722,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c:906:clean",
+    "score": -2.282965976183142,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/task.h:100:misra-c2012-2.3",
+    "score": -0.6424210180108897,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_prioritize.c:102:clean",
+    "score": -1.8522970875033822,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/def.c:153:variableScope",
+    "score": -0.3660233543372089,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_18:goodB2G",
+    "score": 0.833785842311543,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:420:misra-c2012-15.5",
+    "score": -0.4445817025423108,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:1199:misra-c2012-10.3",
+    "score": 0.8087118703241852,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/klibc/utest/TC_rt_memcmp.c:32:constVariable",
+    "score": -1.9548923324239287,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_priv.h:145:clean",
+    "score": -0.5285779039612233,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE122_Heap_Based_Buffer_Overflow:CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_memmove_45:goodG2B",
+    "score": -0.5417687954831778,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE122"
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:71:clean",
+    "score": -1.2874709699355125,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/sched.h:891:constVariablePointer",
+    "score": -0.18521724283955368,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_loop_07:CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_loop_07_bad",
+    "score": 1.07980531130173,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:1314:clean",
+    "score": -1.8117503592320625,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:3128",
+    "score": -0.7714196897279381,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtthread.h:912:misra-c2012-10.4",
+    "score": 0.7260502002154802,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:970:clean",
+    "score": -1.2194270732695625,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_debug.h:186:clean",
+    "score": 0.42042692932796544,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_debug.h:263:clean",
+    "score": 0.3029857863358141,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/fault_injection_hardening.h:261:misra-c2012-14.4",
+    "score": -1.2934545606134529,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/FreeRTOS.h:3258:misra-c2012-19.2",
+    "score": -0.7772567920978094,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:249:clean",
+    "score": -0.2314516958502054,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:portable/GCC/ATMega323/portmacro.h:61",
+    "score": -0.6539055998219857,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/netif.c:1149:clean",
+    "score": -0.39438067325895454,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/signal/sig_dispatch.c:202:clean",
+    "score": -1.3156314619452905,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__char_type_overrun_memmove_06:CWE121_Stack_Based_Buffer_Overflow__char_type_overrun_memmove_06_bad",
+    "score": 0.406635262858121,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:235:clean",
+    "score": -1.5209356758746102,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/timers.h:1201",
+    "score": -0.8098014402264441,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_common.h:353:misra-c2012-18.4",
+    "score": -1.2682066748468603,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:66:clean",
+    "score": 1.2101935842080997,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:104:clean",
+    "score": -2.595615878293185,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/osal/osal_freertos.h:252:clean",
+    "score": -1.115346270061701,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/object.c:497:clean",
+    "score": -0.18524468104747024,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_thread_stack_analyze.c:214:clean",
+    "score": -1.416760260244745,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:133:misra-c2012-20.2",
+    "score": 0.02109425319607372,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE806_wchar_t_alloca_memmove_01:goodG2B",
+    "score": -1.1131524345883308,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/fault_injection_hardening.h:359:clean",
+    "score": -2.1433264981939315,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/include/lwip/arch.h:388:misra-c2012-20.5",
+    "score": -0.06519543720933987,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509write_crt.c:529:clean",
+    "score": 0.26998365478686676,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:91:clean",
+    "score": 0.3462563391083944,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:444:misra-c2012-12.2",
+    "score": -0.67413885208735,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_rtc_alarm_template.c:171:misra-c2012-17.3",
+    "score": 0.0669262453118524,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_11:CWE476_NULL_Pointer_Dereference__struct_11_bad",
+    "score": -0.12116096710744426,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_fifo.c:244:clean",
+    "score": -1.1980014294662682,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_host.c:567:clean",
+    "score": -0.3167551156948961,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:3883",
+    "score": -2.2653801018803263,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:109:misra-c2012-20.2",
+    "score": -0.35621038270462724,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_08:CWE369_Divide_by_Zero__int_fgets_divide_08_bad",
+    "score": 0.7035796877726278,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2541:misra-c2012-7.2",
+    "score": -1.3459751483268492,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:77:clean",
+    "score": -0.7285883351417876,
+    "ground_truth_violation": false,
+    "source": "freertos_plus_tcp-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/tcp_out.c:763:clean",
+    "score": -0.07136773962132889,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:2451",
+    "score": -2.4460986243539113,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/kservice.c:959:clean",
+    "score": -0.7099142548194731,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_byte_pool_search.c:251:clean",
+    "score": -0.3600432924858771,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/osal/osal_none.h:24:misra-c2012-11.6",
+    "score": -0.8282703613091201,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/mps_reader.c:126:funcArgNamesDifferent",
+    "score": -1.1054781555790838,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/boot_status.h:143:clean",
+    "score": -2.289584655726364,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_debug.h:241:clean",
+    "score": 1.508841613330035,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:936:constVariablePointer",
+    "score": -0.4522953189620502,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/mempool.c:90:clean",
+    "score": -0.4065701064502878,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/net_sockets.c:152:knownConditionTrueFalse",
+    "score": 0.0787465254770732,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:7826",
+    "score": -2.017973133660947,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_cm.h:108:clean",
+    "score": -0.9724570939563962,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:109:misra-c2012-21.1",
+    "score": 1.5529370377895804,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:1219:clean",
+    "score": -0.17557330470570973,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/contiki-default-conf.h:107:misra-c2012-20.9",
+    "score": 1.9850107195021862,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:96:misra-c2012-14.4",
+    "score": -0.4368859546833813,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:725:clean",
+    "score": -1.4106023900776037,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/cc.h:76:misra-c2012-20.7",
+    "score": 0.16155853129338343,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_04:good2",
+    "score": -0.5652421499186745,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_tls13_keys.c:1486:redundantAssignment",
+    "score": -0.8942898454238949,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_performance_info_get.c:75:constParameterPointer",
+    "score": 0.8811607327602377,
+    "ground_truth_violation": true,
+    "source": "threadx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt.c:50:misra-c2012-15.5",
+    "score": 0.47527903244472514,
+    "ground_truth_violation": true,
+    "source": "mqtt_c-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/dynamic.c:137:clean",
+    "score": 0.3127982403227063,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/WinPCap/FaultInjection.c:93:moduloofone",
+    "score": -2.9043528353900876,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_08:goodB2G2",
+    "score": 0.34871933232283964,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE369"
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/init/nx_start.c:564:shiftNegativeLHS",
+    "score": 1.1648646800983176,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/compower.c:79:misra-c2012-13.4",
+    "score": -1.089543452142421,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/include/mqtt.h:770:clean",
+    "score": -1.6192126207161512,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/x509_oid.c:153:unusedStructMember",
+    "score": -0.34978040375296704,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/FreeRTOS.h:3214",
+    "score": -1.6246977724038794,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/msg_q.c:293:clean",
+    "score": -0.8463984918266617,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/ssl.h:1267:clean",
+    "score": -2.4971631614934333,
+    "ground_truth_violation": false,
+    "source": "mbedtls-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/timers.h:34",
+    "score": -1.1157492074851292,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/object_tc.c:458:clean",
+    "score": 0.008685447284281583,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2108:misra-c2012-7.2",
+    "score": -1.814547364242512,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_msg.c:795:unusedVariable",
+    "score": -0.6343464387233482,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/include/stdio.h:41:misra-c2012-17.1",
+    "score": -0.43685548109700456,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/utest/hooklist_tc.c:70:constParameterCallback",
+    "score": -0.009226164833094047,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:include/task.h:2100",
+    "score": -0.8094599754241224,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/kservice.c:469:knownConditionTrueFalse",
+    "score": -0.6704132035572374,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/mempool.c:49:bugprone-multi-level-implicit-pointer-conversion",
+    "score": 0.9743944291570935,
+    "ground_truth_violation": true,
+    "source": "zephyr-clang-tidy",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/osal/osal_freertos.h:110:clean",
+    "score": -0.4013829571507592,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_types.h:360:clean",
+    "score": -1.23718787580232,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1689:misra-c2012-11.5",
+    "score": 0.9053467531009611,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/mempool.c:118:clean",
+    "score": 0.7400947266908633,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/FreeRTOS.h:3254:misra-c2012-19.2",
+    "score": -0.8607622696427736,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/boot_status.h:183:misra-c2012-20.7",
+    "score": -0.7536070903722195,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/WinPCap/FaultInjection.c:78:unreachableCode",
+    "score": -1.7202936835802773,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__char_fscanf_postinc_12:goodB2G",
+    "score": -0.7319918582587244,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_02:goodG2B2",
+    "score": -0.38957779317402974,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE476"
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_lib.h:129:misra-c2012-11.5",
+    "score": 0.5075905289467986,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/group/group_create.c:356:clean",
+    "score": -0.6405166482102218,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/klibc/kerrno.c:118:funcArgNamesDifferent",
+    "score": 0.7092089643473979,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:312:clean",
+    "score": 0.31240117134581197,
+    "ground_truth_violation": false,
+    "source": "stm32_hal-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_block_pool_create.c:167:clean",
+    "score": -0.18869144648060307,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/bootutil_area.c:296:misra-c2012-10.3",
+    "score": -0.38837158915179193,
+    "ground_truth_violation": true,
+    "source": "mcuboot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/include/bootutil/boot_record.h:77:clean",
+    "score": -2.064064924181225,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1907:misra-c2012-17.8",
+    "score": -0.9869231060540996,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:22:misra-c2012-21.1",
+    "score": -1.6393778924820286,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/loader.c:2217:clean",
+    "score": -0.2059782735827478,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_evflags.c:196:clean",
+    "score": -0.538184800262105,
+    "ground_truth_violation": false,
+    "source": "cmsis_rtx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE190_Integer_Overflow:CWE190_Integer_Overflow__short_rand_postinc_12:goodB2G",
+    "score": -0.7208260097921456,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE190"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/mps_reader.c:70:constVariablePointer",
+    "score": -1.3265043266734455,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtthread.h:475:clean",
+    "score": 0.31376838480857366,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/include/stdio.h:48:misra-c2012-20.5",
+    "score": 2.3399376538673233,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/include/rtservice.h:259:constParameterPointer",
+    "score": -0.26872973293651936,
+    "ground_truth_violation": true,
+    "source": "rt_thread-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "stm32_hal:/content/repos/stm32_hal/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c:527:misra-c2012-11.4",
+    "score": 0.24826269399689704,
+    "ground_truth_violation": true,
+    "source": "stm32_hal-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:4189:misra-c2012-7.2",
+    "score": -2.3873523811128154,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/msg_q.c:104:clean",
+    "score": -0.5272669302789732,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/sched/addrenv/addrenv.c:61:misra-c2012-8.9",
+    "score": 0.3781705536219738,
+    "ground_truth_violation": true,
+    "source": "nuttx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/net/linkaddr.h:64:misra-c2012-19.2",
+    "score": -2.589902249084746,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:2589",
+    "score": 0.3567878577931614,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_types.h:402:clean",
+    "score": -2.496529624664597,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "riot:/content/repos/riot/core/lib/clist.c:41:constVariablePointer",
+    "score": 0.427335612421206,
+    "ground_truth_violation": true,
+    "source": "riot-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/mempool.c:139:clean",
+    "score": 1.1530506024935654,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:6555",
+    "score": -0.9264232356663965,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE121_Stack_Based_Buffer_Overflow:CWE121_Stack_Based_Buffer_Overflow__CWE135_02:goodB2G2",
+    "score": -0.587056923164143,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE121"
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/include/mbedtls/x509.h:240:misra-c2012-12.3",
+    "score": -0.43950953620435906,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/list.h:141:clean",
+    "score": -0.5562457496372211,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/kernel/userspace/user_work.c:12:misra-c2012-11.5",
+    "score": -0.8504239599546518,
+    "ground_truth_violation": true,
+    "source": "zephyr-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/net/ipv6/tcpip.h:86:misra-c2012-20.1",
+    "score": 1.3472027494414491,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_mcu.h:40:misra-c2012-20.9",
+    "score": 1.6574006429371777,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "zephyr:/content/repos/zephyr/include/zephyr/sys/cbprintf.h:67:clean",
+    "score": -1.7061073315027617,
+    "ground_truth_violation": false,
+    "source": "zephyr-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/class/audio/audio_device.c:317:clean",
+    "score": -0.9173056620496735,
+    "ground_truth_violation": false,
+    "source": "tinyusb-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cmsis_rtx:/content/repos/cmsis_rtx/CMSIS/RTOS2/RTX/Source/rtx_core_ca.h:189:misra-c2012-2.7",
+    "score": 0.3064684445020801,
+    "ground_truth_violation": true,
+    "source": "cmsis_rtx-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mqtt_c:/content/repos/mqtt_c/src/mqtt_pal.c:157:clean",
+    "score": 1.6728467393744266,
+    "ground_truth_violation": false,
+    "source": "mqtt_c-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__wchar_t_connect_socket_fprintf_32:CWE134_Uncontrolled_Format_String__wchar_t_connect_socket_fprintf_32_bad",
+    "score": 1.2882633983007594,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "rt_thread:/content/repos/rt_thread/src/scheduler_mp.c:769:clean",
+    "score": -1.0262842374583703,
+    "ground_truth_violation": false,
+    "source": "rt_thread-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/inet_chksum.c:234:clean",
+    "score": -0.3324541569933267,
+    "ground_truth_violation": false,
+    "source": "lwip-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:319:misra-c2012-10.4",
+    "score": -1.2955280652367394,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "contiki_ng:/content/repos/contiki_ng/os/sys/compower.h:65:misra-c2012-12.3",
+    "score": -1.2576286514945079,
+    "ground_truth_violation": true,
+    "source": "contiki_ng-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_listen_socket_printf_14:goodB2G2",
+    "score": 0.8288980253163284,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__wchar_t_file_snprintf_32:goodB2G",
+    "score": 0.7693166753042936,
+    "ground_truth_violation": false,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "tinyusb:/content/repos/tinyusb/src/common/tusb_debug.h:39:misra-c2012-21.6",
+    "score": -0.3641201877965845,
+    "ground_truth_violation": true,
+    "source": "tinyusb-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "nuttx:/content/repos/nuttx/include/nuttx/sched.h:823:clean",
+    "score": -0.6221942117234027,
+    "ground_truth_violation": false,
+    "source": "nuttx-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:1729:misra-c2012-8.7",
+    "score": -1.1880088116660454,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mcuboot:/content/repos/mcuboot/boot/bootutil/src/image_ecdsa.c:54:clean",
+    "score": -0.8102102727173245,
+    "ground_truth_violation": false,
+    "source": "mcuboot-clean-window",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos:tasks.c:2368:misra-c2012-12.3",
+    "score": -0.9881125253457453,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "cppcheck-freertos-clean:tasks.c:7473",
+    "score": -0.6718924147928745,
+    "ground_truth_violation": false,
+    "source": "cppcheck-freertos-clean",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "freertos_plus_tcp:/content/repos/freertos_plus_tcp/source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.c:355:constVariablePointer",
+    "score": -2.258305887324842,
+    "ground_truth_violation": true,
+    "source": "freertos_plus_tcp-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "lwip:/content/repos/lwip/src/core/ipv4/etharp.c:723:duplicateBranch",
+    "score": -0.6753557853975224,
+    "ground_truth_violation": true,
+    "source": "lwip-cppcheck",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "mbedtls:/content/repos/mbedtls/library/ssl_misc.h:500:misra-c2012-10.8",
+    "score": -0.8149211059572493,
+    "ground_truth_violation": true,
+    "source": "mbedtls-cppcheck-misra",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "juliet:CWE134_Uncontrolled_Format_String:CWE134_Uncontrolled_Format_String__char_environment_vfprintf_17:CWE134_Uncontrolled_Format_String__char_environment_vfprintf_17_bad",
+    "score": 1.5335794011828137,
+    "ground_truth_violation": true,
+    "source": "juliet",
+    "cwe_id": "CWE134"
+  },
+  {
+    "sample_id": "cppcheck-freertos:include/deprecated_definitions.h:121:misra-c2012-20.2",
+    "score": -0.015620933239648888,
+    "ground_truth_violation": true,
+    "source": "cppcheck-freertos",
+    "cwe_id": null
+  },
+  {
+    "sample_id": "threadx:/content/repos/threadx/common/src/tx_queue_front_send.c:331:clean",
+    "score": -1.6611559408407228,
+    "ground_truth_violation": false,
+    "source": "threadx-clean-window",
+    "cwe_id": null
+  }
+]

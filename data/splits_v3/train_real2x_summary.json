@@ -1,0 +1,12 @@
+{
+ "train": "data/splits_v3/train.jsonl",
+ "mode": "real-repeat",
+ "real_factor": 2.0,
+ "seed": 42,
+ "rows_before": 19854,
+ "rows_after": 31265,
+ "real_windows": 11411,
+ "extra_rows": 11411,
+ "extra_violations": 5718,
+ "extra_clean": 5693
+}

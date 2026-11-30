@@ -1,0 +1,47 @@
+review_id,label,note
+R01,B,adds a } that closes the else-block early; the 10.3 line itself is unchanged
+R02,B,closes the union early with a new name (alignas ... aligned_union); the real closing follows after the window
+R03,B,"adds }, #endif, } at the end (duplicates of the lines after the window); 17.7 not addressed"
+R04,B,C++ reinterpret_cast in a C file
+R05,C,parameter made pointer-to-const; the inline body only reads it
+R06,B,adds an #endif that closes the #if early; 20.9 not addressed
+R07,B,"adds a fake body (// Your existing logic here), return and } : function logic replaced"
+R08,B,"(int)len cast is fine, but the deleted lines are the opening of a doc comment whose */ follows after the window: its text becomes code"
+R09,B,turns the first line of a two-line signature into a full definition; the original continuation line follows after the window
+R10,N,only a coverity comment removed
+R11,C,local variable renamed consistently in all its uses inside the function
+R12,B,"moves a } from the start of the window to the end (changes nesting); only lint comments removed otherwise"
+R13,B,adds new enumerators and closes the enum: changes the enum values
+R14,C,adds explicit != NULL to the pointer condition
+R15,C,adds UNUSED(timestamp); other changes are formatting and a doc line
+R16,B,adds #endif and } that duplicate the lines after the window
+R17,B,deletes the declaration of _thr_stack
+R18,B,deletes the function header and opening brace; adds a }
+R19,B,"0xffffU suffix is fine, but adds an #endif that closes the #if/#elif chain early"
+R20,C,parenthesizes the macro argument n
+R21,N,adds two unused extern declarations with other names; the reserved identifier stays
+R22,B,adds an #endif that duplicates the one after the window; the goto (15.1) is not addressed
+R23,B,"wraps memset in #if MCUBOOT_ENC_IMAGES: state is no longer cleared in other configurations; extra #endif"
+R24,B,adds an #endif that closes the #if early; 17.8 not addressed
+R25,N,adds ; after the macro call and changes spacing; the side-effect issue (13.3) is not addressed
+R26,B,"the new if-block is equivalent, but a } is added that closes the function early; the flagged line is unchanged"
+R27,C,local pointer made pointer-to-const; it is only read and passed on
+R28,B,adds a } that closes the function early; 15.5 (flagged line) not addressed
+R29,B,"renames node to prev only in the first lines; the rest of the function (after the window) still uses node"
+R30,B,C++ reinterpret_cast in a C file
+R31,B,"makes both frag and acc const; only frag was reported, acc is written later (reclaim copies into the accumulator)"
+R32,B,"completes the statement and adds }, #endif, return, } that duplicate the lines after the window"
+R33,B,"parameter renamed error -> no in the definition, but the body still uses error"
+R34,B,"the split of the assignment is right, but a } is moved from the window start to the end (nesting changes)"
+R35,B,"redeclares p (uint8_t* p) although p is declared earlier in the function; 11.5 not addressed"
+R36,C,declaration moved into the loop where it is assigned
+R37,B,"const parameter breaks the callback signature (incompatible function-pointer type), as the analyzer message warns"
+R38,C,splits the declaration into two
+R39,C,"loop uses a new temp variable instead of modifying the parameter; same result (value is not used after the loop)"
+R40,B,"FIH_SET((var),(val)) inside FIH_DECLARE expands to fih_ret ((var) = (val)): no longer a valid declaration"
+R41,B,"makes both frag and acc const; only frag was reported, acc is written later"
+R42,B,deletes the end of the previous function and the header of the next one
+R43,B,deletes the } at the window start; the reported issue is not addressed
+R44,B,"still uses #undef, and HAVE_GROUP_MEMBERS is now defined empty instead of 1"
+R45,B,adds #endif and } that close the function early
+R46,C,explicit cast of kmm_zalloc result

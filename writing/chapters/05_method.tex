@@ -1,0 +1,25 @@
+\chapter{Method}\label{ch:method}
+
+\section{Task Formulation and Prompting}\label{sec:method_task}
+% verdict / explain / fix target modes; prompt listing (style prompt).
+TODO
+
+\section{Fine-Tuning Setup}\label{sec:method_training}
+% 4-bit NF4 QLoRA, rank 16, LR 2e-4, 1 epoch, verdict target, seed 42 (+43, 44), max_val 200; hardware.
+TODO
+
+\section{Baselines}\label{sec:method_baselines}
+% base models zero-shot, token-bag logistic regression, static analyzers.
+TODO
+
+\section{Scoring and Decoding}\label{sec:method_scoring}
+% AUROC from the verdict-token probability; greedy decoding, repetition-penalty confound.
+TODO
+
+\section{Fix Verification}\label{sec:method_fixverifier}
+% splice fix into original file, rerun analyzer, checks (finding removed, no new findings, compiles,
+% not degenerate), v2 checks, controls (identity, delete-line), manual review.
+TODO
+
+\section{Statistical Analysis}\label{sec:method_stats}
+TODO

@@ -1,0 +1,39 @@
+596 real windows: 315 violation, 281 clean; median located span 13 lines
+clean windows flagged by the verdict (false alarms): Qwen ft 0.21, Phi ft 0.27
+
+A. by labelling tool (violation windows of that tool vs all clean windows)
+group                                       n  Qwen ft AUROC (3-seed mean) [95% CI]    flagged   Phi ft  Qwen base
+cppcheck                                  155  0.717 [0.68, 0.77]                         0.44    0.663      0.612
+cppcheck-misra                            155  0.769 [0.73, 0.82]                         0.58    0.765      0.497
+clang-tidy                                  5  0.828 [0.66, 0.96]                         0.73    0.947      0.460
+
+B. by rule family (n >= 8)
+group                                       n  Qwen ft AUROC (3-seed mean) [95% CI]    flagged   Phi ft  Qwen base
+MISRA 20 preprocessor                      56  0.789 [0.75, 0.87]                         0.62    0.745      0.415
+MISRA 10 essential types                   26  0.732 [0.66, 0.82]                         0.51    0.699      0.585
+MISRA 12 expressions                       20  0.652 [0.57, 0.75]                         0.23    0.645      0.600
+MISRA 21 standard library                  20  0.955 [0.93, 0.99]                         0.97    0.916      0.253
+MISRA 11 pointer conversions               19  0.743 [0.62, 0.86]                         0.54    0.770      0.610
+MISRA 8 declarations                       15  0.634 [0.50, 0.75]                         0.29    0.588      0.466
+variableScope                              11  0.791 [0.72, 0.87]                         0.48    0.802      0.830
+constVariablePointer                       11  0.756 [0.71, 0.84]                         0.45    0.703      0.803
+MISRA 15 control flow                      10  0.850 [0.76, 0.96]                         0.77    0.828      0.615
+MISRA 17 functions                         10  0.838 [0.73, 0.93]                         0.60    0.848      0.512
+constParameterPointer                       9  0.738 [0.56, 0.89]                         0.52    0.640      0.629
+MISRA 7 literals                            8  0.583 [0.46, 0.73]                         0.25    0.417      0.415
+knownConditionTrueFalse                     8  0.836 [0.74, 0.93]                         0.75    0.791      0.549
+
+C. violation windows by number of tools that report something inside (rerun on Alex)
+group                                       n  Qwen ft AUROC (3-seed mean) [95% CI]    flagged   Phi ft  Qwen base
+violation, 1 tool(s) report inside the window  172  0.725 [0.69, 0.78]                         0.48    0.717      0.544
+violation, 2 tool(s) report inside the window   97  0.764 [0.72, 0.82]                         0.54    0.722      0.589
+violation, 0 tool(s) report inside the window   28  0.768 [0.71, 0.86]                         0.55    0.673      0.417
+violation, 3 tool(s) report inside the window   18  0.786 [0.68, 0.88]                         0.63    0.779      0.659
+
+D. 'clean' windows: 268 clean for all three tools on the rerun, 13 with >= 1 finding inside (tools: {'cppcheck-misra': 11, 'clang-tidy': 2})
+  Qwen ft s42  flagged: pure clean 0.21, clean-with-findings 0.46; AUROC(clean-with-findings vs pure clean) 0.630; AUROC(violations vs pure clean) 0.749 (vs all clean 0.743)
+  Qwen ft s43  flagged: pure clean 0.19, clean-with-findings 0.38; AUROC(clean-with-findings vs pure clean) 0.734; AUROC(violations vs pure clean) 0.752 (vs all clean 0.742)
+  Qwen ft s44  flagged: pure clean 0.20, clean-with-findings 0.46; AUROC(clean-with-findings vs pure clean) 0.675; AUROC(violations vs pure clean) 0.756 (vs all clean 0.748)
+  Phi ft       flagged: pure clean 0.27, clean-with-findings 0.23; AUROC(clean-with-findings vs pure clean) 0.608; AUROC(violations vs pure clean) 0.721 (vs all clean 0.718)
+  Qwen base    flagged: pure clean 0.19, clean-with-findings 0.00; AUROC(clean-with-findings vs pure clean) 0.262; AUROC(violations vs pure clean) 0.543 (vs all clean 0.553)
+  Qwen ft 3-seed mean score: AUROC(clean-with-findings vs pure clean) 0.680 [0.54, 0.82]

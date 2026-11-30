@@ -1,0 +1,27 @@
+{
+ "derived_from": "splits_v3",
+ "steps": [
+  "nbsp->space",
+  "drop inline-asm real windows",
+  "exact dedup inside each set",
+  "drop train/val/test records whose code equals a dev/holdout record"
+ ],
+ "sizes": {
+  "train": 20035,
+  "val": 2651,
+  "test": 3243,
+  "dev": 672,
+  "holdout": 116
+ },
+ "post_clean": {
+  "module": "src/dataset/postprocess.py::clean_splits",
+  "sizes": {
+   "train": 20035,
+   "val": 2651,
+   "test": 3243,
+   "dev": 672,
+   "holdout": 116
+  },
+  "note": "counts above this key are from before the clean-up; old files in pre_clean_backup/"
+ }
+}

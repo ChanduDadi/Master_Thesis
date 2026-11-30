@@ -1,0 +1,54 @@
+{
+ "base_qwen": {
+  "false_alarm": [
+   68,
+   281
+  ],
+  "detected": [
+   93,
+   315
+  ],
+  "exact": [
+   0,
+   315
+  ],
+  "family": [
+   4,
+   315
+  ],
+  "quote": [
+   0,
+   313
+  ],
+  "mention": [
+   8,
+   231
+  ]
+ },
+ "ft_qwen_expl_v1": {
+  "false_alarm": [
+   57,
+   281
+  ],
+  "detected": [
+   159,
+   315
+  ],
+  "exact": [
+   52,
+   315
+  ],
+  "family": [
+   70,
+   315
+  ],
+  "quote": [
+   77,
+   313
+  ],
+  "mention": [
+   56,
+   231
+  ]
+ }
+}

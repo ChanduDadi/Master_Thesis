@@ -1,0 +1,506 @@
+{
+ "train": "data/splits_v3/train.jsonl",
+ "mode": "random",
+ "target": 60,
+ "max_repeat": 4,
+ "seed": 42,
+ "rows_before": 19854,
+ "rows_after": 23302,
+ "extra_violations": 1724,
+ "extra_clean": 1724,
+ "rules_oversampled": 103,
+ "per_rule": {
+  "ARR30-C": {
+   "before": 4,
+   "after": 4
+  },
+  "ARR38-C": {
+   "before": 1,
+   "after": 2
+  },
+  "INT30-C": {
+   "before": 3,
+   "after": 4
+  },
+  "INT31-C": {
+   "before": 4,
+   "after": 5
+  },
+  "STR31-C": {
+   "before": 8,
+   "after": 11
+  },
+  "access": {
+   "before": 1,
+   "after": 1
+  },
+  "arithOperationsOnVoidPointer": {
+   "before": 8,
+   "after": 11
+  },
+  "buffer": {
+   "before": 282,
+   "after": 363
+  },
+  "bugprone-assignment-in-if-condition": {
+   "before": 1,
+   "after": 1
+  },
+  "bugprone-branch-clone": {
+   "before": 81,
+   "after": 104
+  },
+  "bugprone-casting-through-void": {
+   "before": 27,
+   "after": 37
+  },
+  "bugprone-easily-swappable-parameters": {
+   "before": 81,
+   "after": 101
+  },
+  "bugprone-easily-swappable-parameters,-warnings-as-errors": {
+   "before": 5,
+   "after": 8
+  },
+  "bugprone-implicit-widening-of-multiplication-result": {
+   "before": 4,
+   "after": 4
+  },
+  "bugprone-macro-parentheses": {
+   "before": 9,
+   "after": 13
+  },
+  "bugprone-macro-parentheses,-warnings-as-errors": {
+   "before": 6,
+   "after": 9
+  },
+  "bugprone-multi-level-implicit-pointer-conversion": {
+   "before": 12,
+   "after": 16
+  },
+  "bugprone-narrowing-conversions": {
+   "before": 49,
+   "after": 60
+  },
+  "bugprone-narrowing-conversions,-warnings-as-errors": {
+   "before": 2,
+   "after": 2
+  },
+  "bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp": {
+   "before": 21,
+   "after": 26
+  },
+  "bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors": {
+   "before": 23,
+   "after": 32
+  },
+  "bugprone-signed-char-misuse,cert-str34-c": {
+   "before": 2,
+   "after": 2
+  },
+  "cert-msc30-c,cert-msc50-cpp": {
+   "before": 2,
+   "after": 4
+  },
+  "clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling": {
+   "before": 3,
+   "after": 5
+  },
+  "comparePointers": {
+   "before": 1,
+   "after": 1
+  },
+  "constParameterCallback": {
+   "before": 2,
+   "after": 3
+  },
+  "constParameterPointer": {
+   "before": 54,
+   "after": 68
+  },
+  "constStatement": {
+   "before": 6,
+   "after": 9
+  },
+  "constVariablePointer": {
+   "before": 50,
+   "after": 60
+  },
+  "duplicateAssignExpression": {
+   "before": 1,
+   "after": 1
+  },
+  "duplicateExpression": {
+   "before": 1,
+   "after": 2
+  },
+  "format": {
+   "before": 6,
+   "after": 9
+  },
+  "funcArgNamesDifferent": {
+   "before": 13,
+   "after": 17
+  },
+  "knownConditionTrueFalse": {
+   "before": 35,
+   "after": 49
+  },
+  "misc": {
+   "before": 1,
+   "after": 2
+  },
+  "misra-c2012-10.1": {
+   "before": 79,
+   "after": 101
+  },
+  "misra-c2012-10.3": {
+   "before": 99,
+   "after": 139
+  },
+  "misra-c2012-10.4": {
+   "before": 429,
+   "after": 566
+  },
+  "misra-c2012-10.5": {
+   "before": 9,
+   "after": 12
+  },
+  "misra-c2012-10.6": {
+   "before": 1,
+   "after": 2
+  },
+  "misra-c2012-10.8": {
+   "before": 23,
+   "after": 28
+  },
+  "misra-c2012-11.1": {
+   "before": 44,
+   "after": 57
+  },
+  "misra-c2012-11.2": {
+   "before": 3,
+   "after": 4
+  },
+  "misra-c2012-11.3": {
+   "before": 44,
+   "after": 63
+  },
+  "misra-c2012-11.4": {
+   "before": 96,
+   "after": 123
+  },
+  "misra-c2012-11.5": {
+   "before": 100,
+   "after": 131
+  },
+  "misra-c2012-11.6": {
+   "before": 43,
+   "after": 56
+  },
+  "misra-c2012-11.8": {
+   "before": 14,
+   "after": 16
+  },
+  "misra-c2012-11.9": {
+   "before": 38,
+   "after": 50
+  },
+  "misra-c2012-12.1": {
+   "before": 140,
+   "after": 178
+  },
+  "misra-c2012-12.2": {
+   "before": 3,
+   "after": 4
+  },
+  "misra-c2012-12.3": {
+   "before": 70,
+   "after": 93
+  },
+  "misra-c2012-13.3": {
+   "before": 51,
+   "after": 61
+  },
+  "misra-c2012-13.4": {
+   "before": 26,
+   "after": 30
+  },
+  "misra-c2012-14.2": {
+   "before": 3,
+   "after": 4
+  },
+  "misra-c2012-14.4": {
+   "before": 94,
+   "after": 126
+  },
+  "misra-c2012-15.1": {
+   "before": 88,
+   "after": 112
+  },
+  "misra-c2012-15.4": {
+   "before": 13,
+   "after": 17
+  },
+  "misra-c2012-15.5": {
+   "before": 455,
+   "after": 600
+  },
+  "misra-c2012-15.6": {
+   "before": 238,
+   "after": 305
+  },
+  "misra-c2012-15.7": {
+   "before": 27,
+   "after": 39
+  },
+  "misra-c2012-16.3": {
+   "before": 28,
+   "after": 33
+  },
+  "misra-c2012-16.4": {
+   "before": 2,
+   "after": 3
+  },
+  "misra-c2012-16.6": {
+   "before": 8,
+   "after": 12
+  },
+  "misra-c2012-17.1": {
+   "before": 18,
+   "after": 21
+  },
+  "misra-c2012-17.2": {
+   "before": 2,
+   "after": 3
+  },
+  "misra-c2012-17.3": {
+   "before": 106,
+   "after": 144
+  },
+  "misra-c2012-17.7": {
+   "before": 271,
+   "after": 351
+  },
+  "misra-c2012-17.8": {
+   "before": 427,
+   "after": 553
+  },
+  "misra-c2012-18.4": {
+   "before": 37,
+   "after": 50
+  },
+  "misra-c2012-19.2": {
+   "before": 29,
+   "after": 35
+  },
+  "misra-c2012-2.2": {
+   "before": 6,
+   "after": 9
+  },
+  "misra-c2012-2.3": {
+   "before": 75,
+   "after": 102
+  },
+  "misra-c2012-2.4": {
+   "before": 67,
+   "after": 81
+  },
+  "misra-c2012-2.7": {
+   "before": 46,
+   "after": 61
+  },
+  "misra-c2012-20.1": {
+   "before": 17,
+   "after": 21
+  },
+  "misra-c2012-20.10": {
+   "before": 63,
+   "after": 83
+  },
+  "misra-c2012-20.13": {
+   "before": 3,
+   "after": 5
+  },
+  "misra-c2012-20.14": {
+   "before": 1,
+   "after": 1
+  },
+  "misra-c2012-20.5": {
+   "before": 64,
+   "after": 84
+  },
+  "misra-c2012-20.7": {
+   "before": 191,
+   "after": 241
+  },
+  "misra-c2012-20.9": {
+   "before": 271,
+   "after": 349
+  },
+  "misra-c2012-21.1": {
+   "before": 286,
+   "after": 378
+  },
+  "misra-c2012-21.10": {
+   "before": 6,
+   "after": 7
+  },
+  "misra-c2012-21.16": {
+   "before": 1,
+   "after": 1
+  },
+  "misra-c2012-21.2": {
+   "before": 29,
+   "after": 40
+  },
+  "misra-c2012-21.3": {
+   "before": 15,
+   "after": 25
+  },
+  "misra-c2012-21.4": {
+   "before": 4,
+   "after": 4
+  },
+  "misra-c2012-21.5": {
+   "before": 7,
+   "after": 9
+  },
+  "misra-c2012-21.6": {
+   "before": 5,
+   "after": 6
+  },
+  "misra-c2012-21.8": {
+   "before": 1,
+   "after": 1
+  },
+  "misra-c2012-3.1": {
+   "before": 5,
+   "after": 6
+  },
+  "misra-c2012-4.1": {
+   "before": 1,
+   "after": 2
+  },
+  "misra-c2012-5.6": {
+   "before": 24,
+   "after": 31
+  },
+  "misra-c2012-5.7": {
+   "before": 2,
+   "after": 3
+  },
+  "misra-c2012-5.8": {
+   "before": 35,
+   "after": 49
+  },
+  "misra-c2012-5.9": {
+   "before": 124,
+   "after": 151
+  },
+  "misra-c2012-7.2": {
+   "before": 93,
+   "after": 117
+  },
+  "misra-c2012-7.3": {
+   "before": 6,
+   "after": 7
+  },
+  "misra-c2012-7.4": {
+   "before": 3,
+   "after": 4
+  },
+  "misra-c2012-8.11": {
+   "before": 2,
+   "after": 4
+  },
+  "misra-c2012-8.14": {
+   "before": 2,
+   "after": 2
+  },
+  "misra-c2012-8.2": {
+   "before": 13,
+   "after": 15
+  },
+  "misra-c2012-8.5": {
+   "before": 41,
+   "after": 57
+  },
+  "misra-c2012-8.7": {
+   "before": 24,
+   "after": 30
+  },
+  "misra-c2012-8.9": {
+   "before": 25,
+   "after": 33
+  },
+  "misra-c2012-9.2": {
+   "before": 2,
+   "after": 2
+  },
+  "moduloofone": {
+   "before": 1,
+   "after": 2
+  },
+  "nullPointerRedundantCheck": {
+   "before": 2,
+   "after": 2
+  },
+  "obsolete": {
+   "before": 1,
+   "after": 1
+  },
+  "race": {
+   "before": 11,
+   "after": 14
+  },
+  "redundantAssignment": {
+   "before": 2,
+   "after": 3
+  },
+  "redundantInitialization": {
+   "before": 1,
+   "after": 1
+  },
+  "selfAssignment": {
+   "before": 5,
+   "after": 5
+  },
+  "shadowFunction": {
+   "before": 11,
+   "after": 16
+  },
+  "shadowVariable": {
+   "before": 18,
+   "after": 22
+  },
+  "shell": {
+   "before": 24,
+   "after": 33
+  },
+  "uninitvar": {
+   "before": 1,
+   "after": 2
+  },
+  "unreadVariable": {
+   "before": 26,
+   "after": 35
+  },
+  "unsignedPositive": {
+   "before": 1,
+   "after": 1
+  },
+  "unusedVariable": {
+   "before": 14,
+   "after": 17
+  },
+  "va_list_usedBeforeStarted": {
+   "before": 1,
+   "after": 1
+  },
+  "variableScope": {
+   "before": 72,
+   "after": 98
+  }
+ }
+}

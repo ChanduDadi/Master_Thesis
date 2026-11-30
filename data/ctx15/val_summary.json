@@ -1,0 +1,16 @@
+{
+ "inp": "data/splits_v3/val.jsonl",
+ "context": 15,
+ "rows_in": 2635,
+ "rows_out": 2604,
+ "clean_kept": 784,
+ "juliet_kept": 1064,
+ "violation_kept": 701,
+ "dropped_clean_now_contains_finding": 59,
+ "dropped_asm": 21,
+ "dropped_no_file": 4,
+ "dropped_old_window_not_found": 2,
+ "clean_topped_up": 55,
+ "clean_topup_missing": 19,
+ "real_window_lines_median": 19
+}

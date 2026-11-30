@@ -1,0 +1,152 @@
+[
+  {
+    "repo": "freertos",
+    "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel.git",
+    "branch": "origin/main",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "ca759444e9ca59cfa3a9faa6cb8b49e0772ca520",
+    "commit_date": "2026-10-29T09:53:06-07:00",
+    "head_today": "ca759444e9ca59cfa3a9faa6cb8b49e0772ca520",
+    "extra_config": "_config_stub/FreeRTOSConfig.h"
+  },
+  {
+    "repo": "zephyr",
+    "url": "https://github.com/zephyrproject-rtos/zephyr.git",
+    "branch": "origin/main",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "d1b8eec76bfd14058854245d09aa1e413e355c4a",
+    "commit_date": "2026-11-02T16:47:49Z",
+    "head_today": "f8da8ea370508f274685a25ff19dbe5a9ff54790",
+    "extra_config": null
+  },
+  {
+    "repo": "mbedtls",
+    "url": "https://github.com/Mbed-TLS/mbedtls.git",
+    "branch": "origin/development",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "aaa713bc57d776a8b33761778b8b1edba2f6c4e1",
+    "commit_date": "2026-11-02T20:39:04Z",
+    "head_today": "3f0c3a8e307bb2785fe51c303447744b702c206d",
+    "extra_config": null
+  },
+  {
+    "repo": "stm32_hal",
+    "url": "https://github.com/STMicroelectronics/STM32CubeF4.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "60c8abe0ae88a23bbd1c925358330031e36dd20f",
+    "commit_date": "2026-10-05T11:32:20+01:00",
+    "head_today": "60c8abe0ae88a23bbd1c925358330031e36dd20f",
+    "extra_config": null
+  },
+  {
+    "repo": "contiki_ng",
+    "url": "https://github.com/contiki-ng/contiki-ng.git",
+    "branch": "origin/develop",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "c02eedae8b187123069891f81a7111b833701f9c",
+    "commit_date": "2026-10-25T22:04:34+01:00",
+    "head_today": "a304687372e2917d325d4d71cf68610fe9a6279b",
+    "extra_config": null
+  },
+  {
+    "repo": "riot",
+    "url": "https://github.com/RIOT-OS/RIOT.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "deafe11c95f744d49f6daafcd7ba20318d5f54e6",
+    "commit_date": "2026-11-02T23:44:15+01:00",
+    "head_today": "8c74e62268ed88e16a3ace5df8d23d37e4aa3b91",
+    "extra_config": null
+  },
+  {
+    "repo": "lwip",
+    "url": "https://github.com/lwip-tcpip/lwip.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "576da61ccf2ede6db877f733ce2ef42cd3fdeb89",
+    "commit_date": "2026-11-01T22:21:15+01:00",
+    "head_today": "053a2591785fda4cbbe205268c1e19f3ab9b055a",
+    "extra_config": null
+  },
+  {
+    "repo": "tinyusb",
+    "url": "https://github.com/hathach/tinyusb.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "70cc0d25b6b66ee352132c6deeaf5d07c3370a21",
+    "commit_date": "2026-11-02T20:49:10+05:30",
+    "head_today": "0b507f741f49849001cbf55520299ad031ce188a",
+    "extra_config": null
+  },
+  {
+    "repo": "threadx",
+    "url": "https://github.com/eclipse-threadx/threadx.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+    "commit_date": "2026-11-01T18:05:58+01:00",
+    "head_today": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+    "extra_config": null
+  },
+  {
+    "repo": "mcuboot",
+    "url": "https://github.com/mcu-tools/mcuboot.git",
+    "branch": "origin/main",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "55b121dd3a371bf968cac5d0fbbb1226a5f29804",
+    "commit_date": "2026-11-02T14:21:13Z",
+    "head_today": "1fa4c4ea9904c73f872e7ae2192f90882587f258",
+    "extra_config": null
+  },
+  {
+    "repo": "freertos_plus_tcp",
+    "url": "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git",
+    "branch": "origin/main",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "b86ad086e9870099bb0ac18a75dcb7f6dd508cc7",
+    "commit_date": "2026-10-16T09:59:30-07:00",
+    "head_today": "b86ad086e9870099bb0ac18a75dcb7f6dd508cc7",
+    "extra_config": null
+  },
+  {
+    "repo": "mqtt_c",
+    "url": "https://github.com/LiamBindle/MQTT-C.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "102e59c14dd0e01770b357a462bd462c83de62e2",
+    "commit_date": "2026-10-29T15:17:25-07:00",
+    "head_today": "102e59c14dd0e01770b357a462bd462c83de62e2",
+    "extra_config": null
+  },
+  {
+    "repo": "nuttx",
+    "url": "https://github.com/apache/nuttx.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "ab3f6f21249799ad563686120073f4837707ca52",
+    "commit_date": "2026-11-02T20:42:37-03:00",
+    "head_today": "fc6b10b3541258a6c8351fbe936bb56e2b7913fe",
+    "extra_config": null
+  },
+  {
+    "repo": "rt_thread",
+    "url": "https://github.com/RT-Thread/rt-thread.git",
+    "branch": "origin/master",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "2c88a3b69877b8b1ccb88b08829e989715e5233b",
+    "commit_date": "2026-11-02T18:20:45+08:00",
+    "head_today": "f601ffbdc45c7c92c8c4cbf05aae32be315ef910",
+    "extra_config": null
+  },
+  {
+    "repo": "cmsis_rtx",
+    "url": "https://github.com/ARM-software/CMSIS_5.git",
+    "branch": "origin/develop",
+    "cutoff": "2026-11-03 00:00 +0000",
+    "commit": "55b19837f5703e418ca37894d5745b1dc05e4c91",
+    "commit_date": "2024-09-03T16:32:18+02:00",
+    "head_today": "55b19837f5703e418ca37894d5745b1dc05e4c91",
+    "extra_config": null
+  }
+]

@@ -1,0 +1,814 @@
+[
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_13:CWE369_Divide_by_Zero__float_connect_socket_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_02:CWE369_Divide_by_Zero__int_fscanf_divide_02_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 8.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_09:CWE369_Divide_by_Zero__float_connect_socket_09_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.5
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_modulo_06:CWE369_Divide_by_Zero__int_fgets_modulo_06_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_17:CWE369_Divide_by_Zero__float_connect_socket_17_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.25
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_13:CWE369_Divide_by_Zero__int_listen_socket_modulo_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_31:CWE369_Divide_by_Zero__int_fgets_divide_31_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 4.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fscanf_08:CWE369_Divide_by_Zero__float_fscanf_08_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 8.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_10:CWE369_Divide_by_Zero__int_connect_socket_modulo_10_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_modulo_04:CWE369_Divide_by_Zero__int_fscanf_modulo_04_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 8.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_modulo_03:CWE369_Divide_by_Zero__int_fgets_modulo_03_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.25
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_rand_16:CWE369_Divide_by_Zero__float_rand_16_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_13:CWE369_Divide_by_Zero__int_fgets_divide_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_31:CWE369_Divide_by_Zero__int_connect_socket_modulo_31_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_07:CWE369_Divide_by_Zero__int_connect_socket_divide_07_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_18:CWE369_Divide_by_Zero__int_fscanf_divide_18_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_zero_modulo_12:CWE369_Divide_by_Zero__int_zero_modulo_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 2.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_divide_12:CWE369_Divide_by_Zero__int_rand_divide_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_divide_08:CWE369_Divide_by_Zero__int_listen_socket_divide_08_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.25
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_07:CWE369_Divide_by_Zero__int_fscanf_divide_07_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fgets_13:CWE369_Divide_by_Zero__float_fgets_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 4.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_11:CWE369_Divide_by_Zero__int_connect_socket_divide_11_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_12:CWE369_Divide_by_Zero__float_connect_socket_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_06:CWE369_Divide_by_Zero__int_fscanf_divide_06_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 8.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_05:CWE369_Divide_by_Zero__int_connect_socket_divide_05_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_modulo_16:CWE369_Divide_by_Zero__int_rand_modulo_16_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 6.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_16:CWE369_Divide_by_Zero__int_listen_socket_modulo_16_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fscanf_12:CWE369_Divide_by_Zero__float_fscanf_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.8125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_modulo_06:CWE369_Divide_by_Zero__int_fscanf_modulo_06_bad",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": true,
+    "score": 7.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_divide_21:goodB2G1",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -7.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_divide_04:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 7.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fgets_06:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 4.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_rand_67a:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 2.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_01:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 6.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_32:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 4.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_modulo_03:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fscanf_02:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 8.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_zero_18:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -2.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_45:goodB2GSink",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 1.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_11:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -5.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_18:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_66b:CWE369_Divide_by_Zero__int_connect_socket_divide_66b_goodB2GSink",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 2.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_fgets_16:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 4.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_rand_modulo_08:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 7.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_05:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_12:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -5.25
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_modulo_32:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 0.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_connect_socket_10:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_divide_07:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.25
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_zero_04:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -2.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_connect_socket_divide_06:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 6.0
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_modulo_06:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.75
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__float_zero_31:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 0.625
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fgets_modulo_31:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 5.375
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_fscanf_divide_32:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 7.125
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_modulo_18:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": 4.875
+  },
+  {
+    "sample_id": "juliet:CWE369_Divide_by_Zero:CWE369_Divide_by_Zero__int_listen_socket_divide_12:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE369",
+    "ground_truth_violation": false,
+    "score": -2.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_10:CWE476_NULL_Pointer_Dereference__wchar_t_10_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -0.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_05:CWE476_NULL_Pointer_Dereference__binary_if_05_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -2.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__null_check_after_deref_05:CWE476_NULL_Pointer_Dereference__null_check_after_deref_05_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -4.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_13:CWE476_NULL_Pointer_Dereference__int64_t_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_17:CWE476_NULL_Pointer_Dereference__deref_after_check_17_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -1.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_31:CWE476_NULL_Pointer_Dereference__wchar_t_31_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -4.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_31:CWE476_NULL_Pointer_Dereference__char_31_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -3.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_13:CWE476_NULL_Pointer_Dereference__char_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -0.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_11:CWE476_NULL_Pointer_Dereference__int64_t_11_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 3.0
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_09:CWE476_NULL_Pointer_Dereference__deref_after_check_09_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -1.0
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_17:CWE476_NULL_Pointer_Dereference__int64_t_17_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -2.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_03:CWE476_NULL_Pointer_Dereference__struct_03_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -1.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_06:CWE476_NULL_Pointer_Dereference__int64_t_06_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_08:CWE476_NULL_Pointer_Dereference__long_08_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 1.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_18:CWE476_NULL_Pointer_Dereference__long_18_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -3.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_18:CWE476_NULL_Pointer_Dereference__int_18_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -3.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_04:CWE476_NULL_Pointer_Dereference__deref_after_check_04_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -1.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_14:CWE476_NULL_Pointer_Dereference__int_14_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 1.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_11:CWE476_NULL_Pointer_Dereference__char_11_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 1.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_08:CWE476_NULL_Pointer_Dereference__char_08_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_01:CWE476_NULL_Pointer_Dereference__char_01_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_12:CWE476_NULL_Pointer_Dereference__int_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 3.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_12:CWE476_NULL_Pointer_Dereference__binary_if_12_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_03:CWE476_NULL_Pointer_Dereference__binary_if_03_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -2.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_13:CWE476_NULL_Pointer_Dereference__int_13_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": 0.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_09:CWE476_NULL_Pointer_Dereference__wchar_t_09_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -1.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_07:CWE476_NULL_Pointer_Dereference__binary_if_07_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -2.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_32:CWE476_NULL_Pointer_Dereference__long_32_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -3.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_16:CWE476_NULL_Pointer_Dereference__wchar_t_16_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -4.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_32:CWE476_NULL_Pointer_Dereference__int_32_bad",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": true,
+    "score": -3.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_07:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -2.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_22a:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 2.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_34:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_07:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 6.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_34:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 3.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_13:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 5.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_31:goodB2G",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_11:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 5.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_14:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -2.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_34:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 0.0
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_10:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -7.0
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_05:good2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -2.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_10:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -3.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_12:good1",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_45:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -3.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_08:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -2.375
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_08:good2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.0
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_63b:CWE476_NULL_Pointer_Dereference__struct_63b_goodB2GSink",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -6.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__wchar_t_45:goodB2GSink",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -3.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__deref_after_check_10:good2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -2.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__binary_if_17:good1",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -3.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_66a:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 3.75
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__long_34:goodG2B",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 1.875
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_03:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.125
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__struct_02:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.625
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int64_t_09:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_08:goodB2G2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -3.25
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__char_21:goodB2G2Sink",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": -4.5
+  },
+  {
+    "sample_id": "juliet:CWE476_NULL_Pointer_Dereference:CWE476_NULL_Pointer_Dereference__int_10:goodG2B2",
+    "source": "juliet",
+    "cwe_id": "CWE476",
+    "ground_truth_violation": false,
+    "score": 7.0
+  }
+]

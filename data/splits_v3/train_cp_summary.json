@@ -1,0 +1,14 @@
+{
+ "rows_in": 19854,
+ "rows_out": 20054,
+ "real_violation": 6013,
+ "real_clean": 5598,
+ "clean_dropped_contains_finding": 297,
+ "pair_clean_skipped_other_findings": 272,
+ "pair_violation_added": 295,
+ "pair_not_in_place": 361,
+ "pair_clean_added": 202,
+ "pair_violation_already_in_train": 179,
+ "pair_asm": 8,
+ "pair_no_code_change": 2
+}

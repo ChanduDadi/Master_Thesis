@@ -1,0 +1,16 @@
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.lol
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.pdf
+!figures/*.pdf
