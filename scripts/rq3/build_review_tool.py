@@ -30,6 +30,7 @@ from build_review_sheet import MISRA_HINTS  # noqa: E402
 
 D = ROOT / "results/v3/rq3"
 TEMPLATE = ROOT / "scripts/rq3/review_tool_template.html"
+CONTEXT = 40  # lines of extra context above / below the window that the tool can reveal
 LABELS = {"C": "Correct", "B": "Behaviour changed / broken", "N": "Not addressed", "U": "Unsure"}
 
 
@@ -47,6 +48,10 @@ def build(out_dir: Path) -> None:
         rule = c["rule_id"]
         misra = rule.startswith("misra-c2012-")
         rel = c["file"].split(f"/repos/{c['repo']}/", 1)[-1]
+        src = open(c["file"], errors="replace").read().split("\n")     # pinned repo copy; window = src[start:start+n]
+        n_win = len(c["window"].rstrip("\n").split("\n"))
+        above = src[max(0, c["start"] - CONTEXT):c["start"]]
+        below = src[c["start"] + n_win:c["start"] + n_win + CONTEXT]
         items.append({
             "id": k["spot_id"], "case_id": cid, "repo": c["repo"], "file": rel, "line": c["line"],
             "start": c["start"] + 1,                       # file line number of the first window line
@@ -56,6 +61,8 @@ def build(out_dir: Path) -> None:
             "hint": MISRA_HINTS.get(rule[len("misra-c2012-"):], "") if misra else "",
             "original": c["window"].rstrip("\n"),
             "fixed": f["patch"].strip("\n"),
+            "above": above, "below": below,                # extra context (unchanged lines), shown on request
+            "at_file_start": c["start"] - len(above) == 0, "at_file_end": c["start"] + n_win + len(below) >= len(src),
             "checks": {"target_removed": v["target_removed"], "new_findings": v["new_findings"],
                        "compile_errors_before": v["compile_errors_before"], "compile_errors_after": v["compile_errors_after"],
                        "lines_changed": v["lines_changed"]},

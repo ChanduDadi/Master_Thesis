@@ -1771,3 +1771,8 @@ dscoder33b (deepseek-ai/deepseek-coder-33b-instruct) same recipe (a100_80): base
   explanations A and B side by side with 1-5 buttons for correct / clear / useful, preference A / = / B, comment; autosave, Save,
   Undo/Redo, Export/Import JSON, full screen, dark mode. `--import <json>` -> ratings_<name>.csv for `--analyze`.
   Fixed in --analyze: an empty preference was counted as "no difference". Tested end to end in headless Chromium (no JS errors).
+- (30 Nov) RQ3 review tool: expandable context (supervisor feedback). Up to 40 lines above / below each window from the pinned
+  repo files (all 40 windows checked to match the files exactly), revealed git-style with bars above and below the code
+  ("Show 10 more", "Show all", "Hide"), in side-by-side and unified view; fixed-side line numbers shift by the lines the fix
+  adds; highlighting uses the full context (comments across the window edge). Tool now 215 kB; dataset id changed to
+  rq3-spot-0925e23343 (browser progress is per dataset id; import of an older export still works after a confirmation).

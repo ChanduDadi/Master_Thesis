@@ -126,6 +126,11 @@ td.loc{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 .diff tr.u-del td{background:var(--del-bg)} .diff tr.u-add td{background:var(--add-bg)}
 .diff .sign{width:18px;color:var(--ln);user-select:none;padding:0 2px}
 mark.x{background:var(--del-mark);color:inherit;border-radius:2px}
+.diff tr.ctx td.code{color:var(--muted)}
+.diff tr.ctx td{background:var(--surface)}
+.diff tr.expand td{background:var(--surface-2);padding:2px 8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);white-space:normal}
+.expbtn{border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:12px;padding:3px 8px;border-radius:5px}
+.expbtn:hover{background:var(--surface)}
 tr.add mark.x, td.r mark.x, tr.u-add mark.x{background:var(--add-mark)}
 .tk-kw{color:var(--tk-kw)} .tk-type{color:var(--tk-type)} .tk-str{color:var(--tk-str)}
 .tk-num{color:var(--tk-num)} .tk-com{color:var(--tk-com);font-style:italic} .tk-pp{color:var(--tk-pp)}
@@ -199,7 +204,8 @@ dialog .dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;bo
     The question is whether the fix is really <b>correct</b>.</p>
     <ol>
       <li>Click a finding in the list. Compare the <b>original</b> and the <b>fixed</b> code (changed lines are coloured,
-      the changed part of a line is marked; indentation-only changes are ignored). The flagged line has an orange bar.</li>
+      the changed part of a line is marked; indentation-only changes are ignored). The flagged line has an orange bar. Use the bars above and below the code to show
+      more lines of the original file (up to 40 in each direction).</li>
       <li>Choose your label and, if useful, write a short comment:
         <ul id="help-labels" class="labelhelp"></ul></li>
       <li>The <b>AI review</b> stays hidden until you have chosen your label, so it does not influence you. You can
@@ -462,15 +468,42 @@ function renderList() {
   const nt = $("#btn-next-todo"); if (nt) nt.onclick = () => { const t = ITEMS.find(it => statusOf(it.id) === "todo"); if (t) go(t.id); };
 }
 
+const ctxShown = {};                                          // per item: extra context lines shown {up, down}
+const STEP = 10;
+function expandRow(it, where, ncols) {
+  const c = ctxShown[it.id] || {up: 0, down: 0};
+  const total = where === "up" ? it.above.length : it.below.length, shown = c[where], hidden = total - shown;
+  const atEdge = where === "up" ? it.at_file_start : it.at_file_end;
+  const arrow = where === "up" ? "↑" : "↓", dirTxt = where === "up" ? "above" : "below";
+  let btns = "";
+  if (hidden > 0) {
+    btns += `<button class="expbtn" data-exp="${where}" data-n="${Math.min(STEP, hidden)}">${arrow} Show ${Math.min(STEP, hidden)} more lines ${dirTxt}</button>`;
+    if (hidden > STEP) btns += `<button class="expbtn" data-exp="${where}" data-n="${hidden}">Show all ${hidden}</button>`;
+  } else {
+    btns += `<span class="hint">${atEdge ? (where === "up" ? "Start of file" : "End of file") : `Context limit reached (${total} lines ${dirTxt})`}</span>`;
+  }
+  if (shown > 0) btns += `<button class="expbtn" data-exp="${where}" data-n="${-shown}">Hide</button>`;
+  return `<tr class="expand"><td colspan="${ncols}">${btns}</td></tr>`;
+}
 function renderDiff(it) {
   const a = it.original.split("\n"), b = it.fixed.split("\n");
-  const ha = highlightAll(a), hb = highlightAll(b);
+  const c = ctxShown[it.id] || {up: 0, down: 0};
+  const nU = it.above.length;
+  // highlight with the full context so that /* ... */ comments spanning the window edge are coloured correctly
+  const HA = highlightAll(it.above.concat(a, it.below)), HB = highlightAll(it.above.concat(b, it.below));
+  const ha = HA.slice(nU, nU + a.length), hb = HB.slice(nU, nU + b.length);
+  const upIdx = [...Array(c.up).keys()].map(k => nU - c.up + k);          // indices into it.above
+  const downIdx = [...Array(c.down).keys()];                               // indices into it.below
+  const lnUp = k => it.start - nU + k;                                     // file line of it.above[k]
   const rows = lineDiff(a, b);
   const flagIdx = it.line - it.start;                         // 0-based index of the flagged line
   const lnA = i => it.start + i, lnB = j => it.start + j;     // fixed snippet replaces the same file lines
   if (diffMode === "split") {
+    const ctxRow = (lnL, lnR, tok) => `<tr class="ctx"><td class="ln l">${lnL}</td><td class="code l">${renderTokens(tok)}</td><td class="ln r sep">${lnR}</td><td class="code r">${renderTokens(tok)}</td></tr>`;
     return `<table class="diff"><colgroup><col class="lnc"><col><col class="lnc"><col></colgroup>
       <thead><tr><th colspan="2">Original code </th><th colspan="2" class="mid">Fixed code <span class="hint">(proposed)</span></th></tr></thead><tbody>
+      ${expandRow(it, "up", 4)}
+      ${upIdx.map(k => ctxRow(lnUp(k), lnUp(k), HA[k])).join("")}
       ${rows.map(rw => {
         let sa = null, sb = null;
         if (rw.t === "chg") [sa, sb] = changedSpan(a[rw.l], b[rw.r]);
@@ -479,10 +512,13 @@ function renderDiff(it) {
         const flag = rw.l === flagIdx ? " flag" : "";
         return `<tr class="${rw.t}${flag}"><td class="ln l">${rw.l != null ? lnA(rw.l) : ""}</td><td class="code l">${L}</td>
           <td class="ln r sep">${rw.r != null ? lnB(rw.r) : ""}</td><td class="code r">${R}</td></tr>`;
-      }).join("")}</tbody></table>`;
+      }).join("")}
+      ${downIdx.map(k => `<tr class="ctx"><td class="ln l">${lnA(a.length + k)}</td><td class="code l">${renderTokens(HA[nU + a.length + k])}</td><td class="ln r sep">${lnB(b.length + k)}</td><td class="code r">${renderTokens(HB[nU + b.length + k])}</td></tr>`).join("")}
+      ${expandRow(it, "down", 4)}</tbody></table>`;
   }
   // unified
-  const out = [];
+  const out = [expandRow(it, "up", 4)];
+  for (const k of upIdx) out.push(`<tr class="ctx"><td class="ln l">${lnUp(k)}</td><td class="ln">${lnUp(k)}</td><td class="sign">&nbsp;</td><td class="code l">${renderTokens(HA[k])}</td></tr>`);
   for (const rw of rows) {
     let sa = null, sb = null;
     if (rw.t === "chg") [sa, sb] = changedSpan(a[rw.l], b[rw.r]);
@@ -491,6 +527,8 @@ function renderDiff(it) {
     if (rw.l != null && rw.t !== "eq") out.push(`<tr class="u-del${flag}"><td class="ln l">${lnA(rw.l)}</td><td class="ln"></td><td class="sign">−</td><td class="code l">${renderTokens(ha[rw.l], sa && sa[0], sa && sa[1])}</td></tr>`);
     if (rw.r != null && rw.t !== "eq") out.push(`<tr class="u-add"><td class="ln"></td><td class="ln r">${lnB(rw.r)}</td><td class="sign">+</td><td class="code r">${renderTokens(hb[rw.r], sb && sb[0], sb && sb[1])}</td></tr>`);
   }
+  for (const k of downIdx) out.push(`<tr class="ctx"><td class="ln l">${lnA(a.length + k)}</td><td class="ln">${lnB(b.length + k)}</td><td class="sign">&nbsp;</td><td class="code l">${renderTokens(HA[nU + a.length + k])}</td></tr>`);
+  out.push(expandRow(it, "down", 4));
   return `<table class="diff"><colgroup><col class="lnc"><col class="lnc"><col style="width:18px"><col></colgroup><tbody>${out.join("")}</tbody></table>`;
 }
 
@@ -565,6 +603,16 @@ function renderDetail(id) {
   $("#d-label").onchange = e => setLabel(id, e.target.value);
   $("#d-comment").oninput = e => { change(id, {comment: e.target.value}, true); };
   $("#app").querySelectorAll("[data-dm]").forEach(b => b.onclick = () => { diffMode = b.dataset.dm; persistUI(); render(); });
+  $("#app").querySelectorAll("[data-exp]").forEach(btn => btn.onclick = () => {
+    const where = btn.dataset.exp, n = +btn.dataset.n;
+    const c = ctxShown[id] || (ctxShown[id] = {up: 0, down: 0});
+    const total = where === "up" ? it.above.length : it.below.length;
+    // keep the code in place when lines are added above: remember where the window's first line is
+    const anchor = $(".diff tbody tr:not(.expand):not(.ctx)"), before = anchor ? anchor.getBoundingClientRect().top : 0;
+    c[where] = Math.max(0, Math.min(total, c[where] + n));
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    if (where === "up") { const a2 = $(".diff tbody tr:not(.expand):not(.ctx)"); if (a2) window.scrollBy(0, a2.getBoundingClientRect().top - before); }
+  });
   const rv = $("#d-reveal"); if (rv) rv.onclick = () => { change(id, {ai_seen: true, ai_seen_before_label: !r.label}); render(); };
 }
 
