@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explanation Rating</title>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7; --text:#1b1f24; --muted:#5d6672;
+  --accent:#2a64c9; --accent-ink:#ffffff; --focus:#2a64c9;
+  --code-bg:#fbfbfc; --ln:#9aa3ae;
+  --del-bg:#fde7e7; --del-mark:#f6b9b9; --add-bg:#e3f5e8; --add-mark:#a9e0b8; --flag-bg:#fff4cc;
+  --c:#1a7f45; --c-bg:#e1f4e8; --b:#b42318; --b-bg:#fde6e4; --n:#9a5b00; --n-bg:#fdf0d9; --u:#55606d; --u-bg:#eceff3;
+  --tk-kw:#8a2be2; --tk-type:#0b6e99; --tk-str:#a3460c; --tk-num:#1a7f45; --tk-com:#7b8591; --tk-pp:#b0237a;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --surface:#1b1e23; --surface-2:#23272e; --border:#323842; --text:#e6e9ee; --muted:#9aa4b1;
+    --accent:#6b9cf0; --accent-ink:#0d1117; --focus:#6b9cf0; --code-bg:#16191d; --ln:#5f6976;
+    --del-bg:#3a1d1f; --del-mark:#6b2a2e; --add-bg:#16301f; --add-mark:#245a35; --flag-bg:#3a3214;
+    --c:#5cc98a; --c-bg:#183324; --b:#f07a6f; --b-bg:#3a1d1b; --n:#e8b05c; --n-bg:#352a14; --u:#a7b0bc; --u-bg:#2a2f36;
+    --tk-kw:#c792ea; --tk-type:#6cc4e8; --tk-str:#f0a875; --tk-num:#8fd6a5; --tk-com:#76808c; --tk-pp:#f07ac0;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --surface:#1b1e23; --surface-2:#23272e; --border:#323842; --text:#e6e9ee; --muted:#9aa4b1;
+  --accent:#6b9cf0; --accent-ink:#0d1117; --focus:#6b9cf0; --code-bg:#16191d; --ln:#5f6976;
+  --del-bg:#3a1d1f; --del-mark:#6b2a2e; --add-bg:#16301f; --add-mark:#245a35; --flag-bg:#3a3214;
+  --c:#5cc98a; --c-bg:#183324; --b:#f07a6f; --b-bg:#3a1d1b; --n:#e8b05c; --n-bg:#352a14; --u:#a7b0bc; --u-bg:#2a2f36;
+  --tk-kw:#c792ea; --tk-type:#6cc4e8; --tk-str:#f0a875; --tk-num:#8fd6a5; --tk-com:#76808c; --tk-pp:#f07ac0;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+code,pre,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px}
+.bar h1{font-size:15px;margin:0 8px 0 0;font-weight:650;white-space:nowrap}
+.bar{row-gap:6px}
+.bar .grow{flex:1}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:5px 10px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn svg{width:15px;height:15px}
+.status{font-size:12px;color:var(--muted);white-space:nowrap}
+.status.warn{color:var(--n)}
+.who{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.who input{width:150px;border:1px solid var(--border);border-radius:7px;padding:4px 8px;background:var(--surface)}
+
+main{max-width:1500px;margin:0 auto;padding:16px}
+
+/* dashboard */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:26px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--muted)}
+.prog{height:6px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin-top:8px}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--surface-2);margin-top:8px}
+.stack>i{display:block;height:100%}
+
+/* list */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:4px 10px;cursor:pointer;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
+.filters select,.filters input{border:1px solid var(--border);border-radius:7px;padding:4px 8px;background:var(--surface)}
+.filters input{min-width:200px;flex:1;max-width:340px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--surface)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+td.loc{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.todo{background:var(--surface-2);color:var(--muted)}
+.chip.done{background:var(--c-bg);color:var(--c)}
+.chip.C{background:var(--c-bg);color:var(--c)} .chip.B{background:var(--b-bg);color:var(--b)}
+.chip.N{background:var(--n-bg);color:var(--n)} .chip.U{background:var(--u-bg);color:var(--u)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+
+/* detail */
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dhead .pos{color:var(--muted);font-size:13px}
+.dhead h2{margin:0 8px 0 4px;font-size:18px}
+.finding{padding:12px 14px;margin-bottom:12px}
+.finding .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.finding .rule{font-size:16px;font-weight:650}
+.finding .meta{color:var(--muted);font-size:13px}
+.finding .msg{margin-top:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.check{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:1px 8px;color:var(--muted)}
+.check b{color:var(--text);font-weight:600}
+.codepanel{margin-bottom:12px;overflow:hidden}
+.codehead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.codehead .t{font-weight:600}
+.codehead .grow{flex:1}
+.diff{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;background:var(--code-bg)}
+.diff td{border:0;padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;line-height:1.6}
+.diff td.ln{text-align:right;color:var(--ln);user-select:none;padding-right:6px;white-space:nowrap}
+.diff col.lnc{width:58px}
+.diff th{font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--border);padding:6px 8px;text-align:left}
+.diff th.mid{border-left:1px solid var(--border)}
+.diff td.sep{border-left:1px solid var(--border)}
+.diff tr.del td.l, .diff tr.chg td.l{background:var(--del-bg)}
+.diff tr.add td.r, .diff tr.chg td.r{background:var(--add-bg)}
+.diff tr.del td.r, .diff tr.add td.l{background:var(--surface-2)}
+.diff tr.flag td.l.code{box-shadow:inset 3px 0 0 var(--n)}
+.diff tr.flag td.l.ln{color:var(--n);font-weight:700}
+.diff tr.u-del td{background:var(--del-bg)} .diff tr.u-add td{background:var(--add-bg)}
+.diff .sign{width:18px;color:var(--ln);user-select:none;padding:0 2px}
+mark.x{background:var(--del-mark);color:inherit;border-radius:2px}
+tr.add mark.x, td.r mark.x, tr.u-add mark.x{background:var(--add-mark)}
+.tk-kw{color:var(--tk-kw)} .tk-type{color:var(--tk-type)} .tk-str{color:var(--tk-str)}
+.tk-num{color:var(--tk-num)} .tk-com{color:var(--tk-com);font-style:italic} .tk-pp{color:var(--tk-pp)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){.reviewgrid{grid-template-columns:1fr}}
+.card{padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px}
+.ai-hidden{color:var(--muted);font-size:13px}
+.ai-label{margin:4px 0 6px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field select,.field textarea{border:1px solid var(--border);border-radius:7px;padding:6px 8px;background:var(--surface)}
+.field textarea{min-height:90px;resize:vertical}
+.labelhelp{font-size:12px;color:var(--muted);margin:0;padding-left:18px}
+.labelhelp li{margin:1px 0}
+.kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.foot .grow{flex:1}
+
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);max-width:640px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog .dbody{padding:16px 20px}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog .dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--border)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 14px;
+  border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  main{padding:12px 16px}
+  .who input{width:110px}
+  td.loc{max-width:140px}
+  .hide-sm{display:none}
+}
+</style>
+<style>
+/* RQ2 additions */
+.codeblock{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;background:var(--code-bg)}
+.codeblock td{border:0;padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;line-height:1.6}
+.codeblock td.ln{text-align:right;color:var(--ln);user-select:none;padding-right:6px;white-space:nowrap}
+.codeblock col.lnc{width:44px}
+.codeblock tr.flag td{background:var(--flag-bg)}
+.codeblock tr.flag td.code{box-shadow:inset 3px 0 0 var(--n)}
+.codeblock tr.flag td.ln{color:var(--n);font-weight:700}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media (max-width:900px){.answers{grid-template-columns:1fr}}
+.ans{padding:12px 14px;display:flex;flex-direction:column}
+.ans h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.vchip{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px}
+.vchip.yes{background:var(--b-bg);color:var(--b)} .vchip.no{background:var(--u-bg);color:var(--u)}
+.ans .rulegiven{font-size:12px;color:var(--muted);margin-bottom:6px}
+.ans .text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);border-radius:8px;padding:8px 10px;flex:1;min-height:60px}
+.ans .text code{background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:0 3px}
+.rates{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.rates .rl{font-size:13px;font-weight:600}
+.rates .rl small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.scale{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;width:max-content}
+.scale button{border:0;border-right:1px solid var(--border);background:var(--surface);width:36px;height:30px;cursor:pointer;font-variant-numeric:tabular-nums}
+.scale button:last-child{border-right:0}
+.scale button:hover{background:var(--surface-2)}
+.scale button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.scaleends{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;width:180px}
+.pref .scale button{width:auto;padding:0 14px}
+.chip.part{background:var(--n-bg);color:var(--n)}
+.anchors{font-size:12px;color:var(--muted);margin:2px 0 0}
+@media (max-width:640px){.pref .rates{grid-template-columns:1fr}.pref .scale button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 id="apptitle">Explanation rating</h1>
+  <label class="who">Rater <input id="rater" placeholder="your name" autocomplete="name"></label>
+  <span class="grow"></span>
+  <span id="savestatus" class="status" aria-live="polite"></span>
+  <button class="btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+  <button class="btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>Redo</button>
+  <button class="btn" id="btn-save" title="Save in this browser (Ctrl+S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Save</button>
+  <button class="btn" id="btn-import" title="Import a JSON export">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M4 17v4h16v-4"/></svg>Import</button>
+  <button class="btn primary" id="btn-export" title="Download all ratings as JSON">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12-4 4m4-4 4 4"/><path d="M4 17v4h16v-4"/></svg>Export JSON</button>
+  <button class="btn" id="btn-full" title="Full screen (F)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hide-sm">Full screen</span></button>
+  <button class="btn" id="btn-theme" title="Light / dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="btn" id="btn-help" title="How it works (?)">?</button>
+  <input type="file" id="file" accept=".json,application/json" class="visually-hidden">
+</header>
+<main id="app"></main>
+
+<dialog id="help">
+  <div class="dbody">
+    <h2>How to use this tool</h2>
+    <p>For my master's thesis, language models review short pieces of embedded C (13 lines from open-source projects such
+    as Zephyr, FreeRTOS, NuttX, lwIP) and explain problems that static analyzers report. Each item shows the
+    <b>analyzer finding</b> (treat it as the truth), the <b>code</b> (flagged line highlighted) and two explanations,
+    <b>A</b> and <b>B</b>, from two different systems in random order.</p>
+    <ol>
+      <li>Rate <b>each</b> explanation from 1 to 5:
+        <ul class="labelhelp">
+          <li><b>Correct</b>: is it technically right about the reported finding? 1 = wrong or misses it, 3 = partly, 5 = fully correct</li>
+          <li><b>Clear</b>: is it easy to understand? 1 = confusing, 5 = very clear</li>
+          <li><b>Useful</b>: would it help a developer understand and fix the problem? 1 = not at all, 5 = very helpful</li>
+        </ul></li>
+      <li>Choose which explanation you would rather get in a code review (A, B or no difference). A short comment is welcome.</li>
+      <li>If an explanation says "no violation" although the analyzer reports one, rate <b>Correct = 1</b>. If it describes a
+      <i>different</i> real problem, give at most 2 for Correct and add a comment.</li>
+      <li>Please do not use AI tools and do not discuss the items with other raters. You may look up MISRA rules
+      (the analyzer prints only the rule number).</li>
+      <li>Your work is saved in this browser automatically. When you are done, click <b>Export JSON</b> and send the file back.
+      <b>Import</b> loads such a file again (e.g. on another computer).</li>
+    </ol>
+    <p class="hint">About 90 minutes in total; you can stop and continue any time. Keys (detail view):
+    <span class="kbd">←</span> <span class="kbd">→</span> previous / next, <span class="kbd">L</span> list,
+    <span class="kbd">F</span> full screen, <span class="kbd">Ctrl+Z</span> undo.</p>
+  </div>
+  <div class="dfoot"><button class="btn primary" id="help-close">Start</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const DATA = /*__DATA__*/null;
+const ITEMS = DATA.items;
+const BYID = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+const DIMS = [["correct", "Correct", "technically right about the finding?", "wrong", "fully correct"],
+              ["clear", "Clear", "easy to understand?", "confusing", "very clear"],
+              ["useful", "Useful", "helps a developer fix it?", "not at all", "very helpful"]];
+const STORE = "rq2rating:" + DATA.dataset_id;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------------- state, persistence, undo ---------------- */
+let state = {rater: "", ratings: {}, last_export: null, last_change: null};
+let undoStack = [], redoStack = [];
+let listFilter = {status: "all", q: ""};
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.ratings) state = Object.assign(state, s); } catch (e) {}
+try { const p = JSON.parse(localStorage.getItem(STORE + ":ui") || "null"); if (p) listFilter = Object.assign(listFilter, p.listFilter || {}); } catch (e) {}
+let storageOk = true;
+function persist() { try { localStorage.setItem(STORE, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; } showSaveStatus(); }
+function persistUI() { try { localStorage.setItem(STORE + ":ui", JSON.stringify({listFilter})); } catch (e) {} }
+function fmtTime(iso) { if (!iso) return ""; return new Date(iso).toLocaleString([], {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"}); }
+function showSaveStatus() {
+  const el = $("#savestatus");
+  if (!storageOk) { el.textContent = "Browser storage blocked: export regularly!"; el.className = "status warn"; return; }
+  const unexported = state.last_change && (!state.last_export || state.last_change > state.last_export);
+  el.textContent = state.last_change ? ("Saved " + new Date(state.last_change).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) + (unexported ? " · not exported" : " · exported")) : "";
+  el.title = state.last_export ? "Last export: " + fmtTime(state.last_export) : "Not exported yet";
+  el.className = "status" + (unexported ? " warn" : "");
+  $("#btn-undo").disabled = !undoStack.length; $("#btn-redo").disabled = !redoStack.length;
+}
+const clone = o => o == null ? null : JSON.parse(JSON.stringify(o));
+function change(id, mutate, merge) {
+  const top = undoStack[undoStack.length - 1], now = Date.now();
+  if (!(merge && top && top.id === id && top.merge && now - top.t < 2500)) {
+    undoStack.push({id, prev: clone(state.ratings[id] || null), t: now, merge: !!merge});
+    if (undoStack.length > 300) undoStack.shift();
+  } else top.t = now;
+  redoStack = [];
+  const r = clone(state.ratings[id]) || {A: {}, B: {}, prefer: null, comment: ""};
+  mutate(r);
+  r.updated_at = new Date().toISOString();
+  state.ratings[id] = r; state.last_change = r.updated_at;
+  persist();
+}
+function applyStep(from, to) {
+  const step = from.pop(); if (!step) return;
+  if (step.all) { to.push({all: true, prev: clone(state.ratings)}); state.ratings = step.prev || {}; }
+  else { to.push({id: step.id, prev: clone(state.ratings[step.id] || null)}); if (step.prev) state.ratings[step.id] = step.prev; else delete state.ratings[step.id]; }
+  state.last_change = new Date().toISOString(); persist(); render(); toast(from === undoStack ? "Undone" : "Redone");
+}
+const undo = () => applyStep(undoStack, redoStack), redo = () => applyStep(redoStack, undoStack);
+
+/* ---------------- status ---------------- */
+function nFilled(id) {
+  const r = state.ratings[id]; if (!r) return 0;
+  let n = 0; for (const s of ["A", "B"]) for (const [d] of DIMS) if (r[s] && r[s][d]) n++;
+  return n + (r.prefer ? 1 : 0);
+}
+function statusOf(id) { const n = nFilled(id); return n === 7 ? "done" : n > 0 ? "part" : "todo"; }
+const STATUS_CHIP = {done: '<span class="chip done"><span class="dot"></span>Rated</span>',
+  part: '<span class="chip part"><span class="dot"></span>In progress</span>', todo: '<span class="chip todo">To do</span>'};
+</script>
+<script>
+"use strict";
+/* ---------------- C syntax highlighting ---------------- */
+const KW = new Set("auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while _Bool _Static_assert NULL true false".split(" "));
+const TY = new Set("void char short int long float double signed unsigned bool size_t ssize_t ptrdiff_t uintptr_t intptr_t FILE".split(" "));
+function tokenize(line, st) {                       // st.inCom carries /* */ across lines
+  const out = []; let i = 0; const n = line.length;
+  const push = (t, c) => { if (t) out.push({t, c}); };
+  const ppStart = /^\s*#/.test(line) && !st.inCom;
+  while (i < n) {
+    if (st.inCom) {
+      const e = line.indexOf("*/", i);
+      if (e < 0) { push(line.slice(i), "com"); i = n; } else { push(line.slice(i, e + 2), "com"); i = e + 2; st.inCom = false; }
+      continue;
+    }
+    const rest = line.slice(i);
+    let m;
+    if (rest.startsWith("//")) { push(rest, "com"); break; }
+    if (rest.startsWith("/*")) { st.inCom = true; push("/*", "com"); i += 2; continue; }
+    if (ppStart && (m = /^\s*#\s*[A-Za-z_]+/.exec(rest)) && i === 0) { push(m[0], "pp"); i += m[0].length; continue; }
+    if ((m = /^"(?:[^"\\]|\\.)*"?/.exec(rest)) && rest[0] === '"') { push(m[0], "str"); i += m[0].length; continue; }
+    if (rest[0] === "'" && (m = /^'(?:[^'\\]|\\.)*'?/.exec(rest))) { push(m[0], "str"); i += m[0].length; continue; }
+    if ((m = /^(?:0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?)[uUlLfF]*/.exec(rest)) && !/[A-Za-z_0-9]/.test(line[i - 1] || "")) { push(m[0], "num"); i += m[0].length; continue; }
+    if ((m = /^[A-Za-z_]\w*/.exec(rest))) {
+      const w = m[0];
+      push(w, KW.has(w) ? "kw" : (TY.has(w) || /_t$/.test(w)) ? "type" : null);
+      i += w.length; continue;
+    }
+    if ((m = /^\s+/.exec(rest))) { push(m[0], null); i += m[0].length; continue; }
+    push(line[i], null); i++;
+  }
+  return out;
+}
+/* render tokens to HTML, wrapping chars in [ms, me) with <mark> */
+function renderTokens(tokens, ms, me) {
+  let pos = 0, html = "";
+  for (const tk of tokens) {
+    const a = pos, b = pos + tk.t.length;
+    const cuts = [a, b];
+    if (ms != null) { if (ms > a && ms < b) cuts.push(ms); if (me > a && me < b) cuts.push(me); }
+    cuts.sort((x, y) => x - y);
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const s = cuts[k], e = cuts[k + 1]; if (s === e) continue;
+      let piece = esc(tk.t.slice(s - a, e - a));
+      if (tk.c) piece = `<span class="tk-${tk.c}">${piece}</span>`;
+      if (ms != null && s >= ms && e <= me) piece = `<mark class="x">${piece}</mark>`;
+      html += piece;
+    }
+    pos = b;
+  }
+  return html || " ";
+}
+function highlightAll(lines) { const st = {inCom: false}; return lines.map(l => tokenize(l, st)); }
+
+
+/* ---------------- explanation text: `code` spans ---------------- */
+function fmtText(t) { return esc(t || "(empty)").replace(/`([^`\n]+)`/g, "<code>$1</code>"); }
+
+/* ---------------- list view ---------------- */
+function counts() {
+  const c = {done: 0, part: 0, A: 0, B: 0, eq: 0, comments: 0};
+  for (const it of ITEMS) {
+    const st = statusOf(it.id); if (st === "done") c.done++; else if (st === "part") c.part++;
+    const r = state.ratings[it.id]; if (!r) continue;
+    if (r.prefer === "A") c.A++; else if (r.prefer === "B") c.B++; else if (r.prefer === "=") c.eq++;
+    if (r.comment && r.comment.trim()) c.comments++;
+  }
+  return c;
+}
+function renderList() {
+  const c = counts(), N = ITEMS.length, pct = Math.round(100 * c.done / N);
+  const tile = (k, v, s, extra = "") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${extra}</div>`;
+  const q = listFilter.q.trim().toLowerCase();
+  const rows = ITEMS.filter(it => {
+    if (listFilter.status !== "all" && statusOf(it.id) !== listFilter.status) return false;
+    const r = state.ratings[it.id] || {};
+    return !q || `${it.id} ${it.repo} ${it.file} ${it.finding} ${r.comment || ""}`.toLowerCase().includes(q);
+  });
+  const pressed = v => `aria-pressed="${listFilter.status === v}"`;
+  const todo = N - c.done - c.part;
+  $("#app").innerHTML = `
+  <section class="tiles" aria-label="Progress">
+    ${tile("Rated", `${c.done}<span class="hint" style="font-size:15px"> / ${N}</span>`, `${pct}% done · ${N - c.done} to go`, `<div class="prog"><i style="width:${pct}%"></i></div>`)}
+    ${tile("In progress", c.part, "started, not complete")}
+    ${tile("Prefer A", c.A, "of your preferences")}
+    ${tile("Prefer B", c.B, "of your preferences")}
+    ${tile("No difference", c.eq, "A = B")}
+    ${tile("Comments", c.comments, "items with a comment")}
+  </section>
+  <section class="panel">
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Status">
+        <button data-st="all" ${pressed("all")}>All ${N}</button><button data-st="todo" ${pressed("todo")}>To do ${todo}</button><button data-st="part" ${pressed("part")}>In progress ${c.part}</button><button data-st="done" ${pressed("done")}>Rated ${c.done}</button>
+      </div>
+      <input id="f-q" type="search" placeholder="Search project, file, rule, comment…" value="${esc(listFilter.q)}" aria-label="Search">
+      <span class="grow"></span>
+      <button class="btn" id="btn-next-todo" ${c.done === N ? "disabled" : ""}>Next to rate →</button>
+    </div>
+    <div class="tablewrap">
+    ${rows.length ? `<table><thead><tr><th>#</th><th>Project</th><th>Location</th><th>Analyzer finding</th><th>Status</th><th>Preferred</th><th class="hide-sm">Comment</th></tr></thead><tbody>
+      ${rows.map(it => { const r = state.ratings[it.id] || {}; const cm = (r.comment || "").trim(); return `<tr data-id="${it.id}" tabindex="0">
+        <td class="mono">${it.id}</td><td>${esc(it.repo)}</td><td class="loc mono" title="${esc(it.file)}:${it.line}">${esc(it.file)}:${it.line}</td>
+        <td><code>${esc(it.finding.length > 70 ? it.finding.slice(0, 70) + "…" : it.finding)}</code></td>
+        <td>${STATUS_CHIP[statusOf(it.id)]}</td>
+        <td>${r.prefer ? `<b>${r.prefer === "=" ? "no difference" : r.prefer}</b>` : '<span class="hint">–</span>'}</td>
+        <td class="hide-sm hint">${esc(cm.slice(0, 50))}${cm.length > 50 ? "…" : ""}</td></tr>`; }).join("")}
+      </tbody></table>` : `<div class="empty">No items match the filter.</div>`}
+    </div>
+  </section>`;
+  $("#app").querySelectorAll("[data-st]").forEach(b => b.onclick = () => { listFilter.status = b.dataset.st; persistUI(); render(); });
+  const fq = $("#f-q");
+  fq.oninput = e => { listFilter.q = e.target.value; persistUI(); const p = fq.selectionStart; render(); const g = $("#f-q"); g.focus(); g.setSelectionRange(p, p); };
+  $("#app").querySelectorAll("tbody tr").forEach(tr => { tr.onclick = () => go(tr.dataset.id); tr.onkeydown = e => { if (e.key === "Enter") go(tr.dataset.id); }; });
+  const nt = $("#btn-next-todo"); if (nt) nt.onclick = () => { const t = ITEMS.find(it => statusOf(it.id) !== "done"); if (t) go(t.id); };
+}
+
+/* ---------------- detail view ---------------- */
+function scale(side, dim, val, lo, hi) {
+  return `<div><div class="scale" role="radiogroup" aria-label="${side} ${dim}">${[1,2,3,4,5].map(v =>
+    `<button role="radio" aria-checked="${val === v}" data-side="${side}" data-dim="${dim}" data-v="${v}">${v}</button>`).join("")}</div>
+    <div class="scaleends"><span>${lo}</span><span>${hi}</span></div></div>`;
+}
+function answerCard(it, side, r) {
+  const a = it[side], rs = (r && r[side]) || {};
+  return `<section class="panel ans" aria-label="Explanation ${side}">
+    <h3>Explanation ${side} <span class="vchip ${a.violation ? "yes" : "no"}">${a.violation ? "says: violation" : "says: no violation"}</span></h3>
+    ${a.violation && a.rule ? `<div class="rulegiven">rule given: <code>${esc(a.rule)}</code></div>` : ""}
+    <div class="text">${fmtText(a.text)}</div>
+    <div class="rates">${DIMS.map(([d, lab, q, lo, hi]) => `<div class="rl">${lab}<small>${q}</small></div>${scale(side, d, rs[d], lo, hi)}`).join("")}</div>
+  </section>`;
+}
+function renderDetail(id) {
+  const it = BYID[id]; if (!it) { go(null); return; }
+  const idx = ITEMS.indexOf(it), r = state.ratings[id] || null;
+  const prev = ITEMS[idx - 1], next = ITEMS[idx + 1];
+  const lines = it.code.split("\n"), toks = highlightAll(lines);
+  const pref = r && r.prefer;
+  $("#app").innerHTML = `
+  <div class="dhead">
+    <button class="btn" id="d-back" title="Back to list (L)">← List</button>
+    <button class="btn" id="d-prev" ${prev ? "" : "disabled"} title="Previous (←)">‹ Prev</button>
+    <button class="btn" id="d-next" ${next ? "" : "disabled"} title="Next (→)">Next ›</button>
+    <h2 class="mono">${it.id}</h2><span class="pos">${idx + 1} of ${ITEMS.length}</span>${STATUS_CHIP[statusOf(id)]}
+  </div>
+  <section class="panel finding">
+    <div class="row"><span class="hint">Analyzer finding (the truth for this item)</span></div>
+    <div class="row"><span class="rule">${esc(it.finding)}</span>
+      <span class="meta">project <b>${esc(it.repo)}</b></span><span class="meta mono">${esc(it.file)}:${it.line}</span></div>
+    ${it.flag != null ? `<div class="msg hint">Flagged line: line ${it.flag + 1} of the snippet (highlighted).</div>` : ""}
+  </section>
+  <section class="panel codepanel">
+    <div class="codehead"><span class="t">Code</span><span class="grow"></span><span class="legend"><span><i style="background:var(--n)"></i>flagged line</span></span></div>
+    <table class="codeblock"><colgroup><col class="lnc"><col></colgroup><tbody>
+      ${toks.map((t, i) => `<tr class="${i === it.flag ? "flag" : ""}"><td class="ln">${i + 1}</td><td class="code">${renderTokens(t)}</td></tr>`).join("")}
+    </tbody></table>
+  </section>
+  <div class="answers">${answerCard(it, "A", r)}${answerCard(it, "B", r)}</div>
+  <section class="panel card pref">
+    <div class="rates" style="margin-top:0"><div class="rl">Preference<small>which would you rather get in a code review?</small></div>
+      <div class="scale" role="radiogroup" aria-label="Preference">
+        <button role="radio" aria-checked="${pref === "A"}" data-pref="A">A is better</button>
+        <button role="radio" aria-checked="${pref === "="}" data-pref="=">No difference</button>
+        <button role="radio" aria-checked="${pref === "B"}" data-pref="B">B is better</button></div></div>
+    <div class="field" style="margin-top:12px"><label for="d-comment">Comment <span style="font-weight:400">(optional)</span></label>
+      <textarea id="d-comment" placeholder="e.g. A names the wrong rule; B quotes the flagged line">${esc((r && r.comment) || "")}</textarea></div>
+  </section>
+  <div class="foot">
+    <span class="hint">${nFilled(id)} of 7 answers given · keys: <span class="kbd">←</span><span class="kbd">→</span> navigate · <span class="kbd">F</span> full screen</span>
+    <span class="grow"></span>
+    ${next ? `<button class="btn primary" id="d-save-next">Save &amp; next ›</button>` : `<button class="btn primary" id="d-done">Save &amp; back to list</button>`}
+  </div>`;
+  $("#d-back").onclick = () => go(null);
+  if (prev) $("#d-prev").onclick = () => go(prev.id);
+  if (next) { $("#d-next").onclick = () => go(next.id); $("#d-save-next").onclick = () => { persist(); go(next.id); }; }
+  else $("#d-done").onclick = () => { persist(); go(null); toast("Saved"); };
+  $("#app").querySelectorAll("[data-side]").forEach(b => b.onclick = () => {
+    const s = b.dataset.side, d = b.dataset.dim, v = +b.dataset.v;
+    change(id, r => { r[s] = r[s] || {}; r[s][d] = r[s][d] === v ? null : v; }); rerenderKeepScroll();
+  });
+  $("#app").querySelectorAll("[data-pref]").forEach(b => b.onclick = () => {
+    const p = b.dataset.pref; change(id, r => { r.prefer = r.prefer === p ? null : p; }); rerenderKeepScroll();
+  });
+  $("#d-comment").oninput = e => { const v = e.target.value; change(id, r => { r.comment = v; }, true); };
+}
+function rerenderKeepScroll() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+
+/* ---------------- routing ---------------- */
+function current() { const m = location.hash.match(/^#\/(\w+)/); return m && BYID[m[1]] ? m[1] : null; }
+function go(id) { location.hash = id ? "#/" + id : "#/"; }
+function render() { const id = current(); if (id) renderDetail(id); else renderList(); showSaveStatus(); }
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+/* ---------------- export / import ---------------- */
+function exportJSON() {
+  const now = new Date().toISOString();
+  const out = {format: "rq2-rating-export", version: 1, dataset_id: DATA.dataset_id, rater: state.rater || "", exported_at: now,
+    n_items: ITEMS.length, n_complete: counts().done,
+    ratings: ITEMS.map(it => { const r = state.ratings[it.id] || {};
+      const pick = s => Object.fromEntries(DIMS.map(([d]) => [d, (r[s] && r[s][d]) || null]));
+      return {id: it.id, A: pick("A"), B: pick("B"), prefer: r.prefer || null, comment: r.comment || "", updated_at: r.updated_at || null}; })};
+  const name = (state.rater || "rater").trim().replace(/[^\w-]+/g, "_");
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `rq2_ratings_${name}_${now.slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  state.last_export = now; persist(); toast("Exported " + a.download);
+}
+function importJSON(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    let d; try { d = JSON.parse(fr.result); } catch (e) { alert("This file is not valid JSON."); return; }
+    if (d.format !== "rq2-rating-export" || !Array.isArray(d.ratings)) { alert("This is not an export of this rating tool."); return; }
+    if (d.dataset_id !== DATA.dataset_id && !confirm("This file belongs to a different item set (" + d.dataset_id + "). Import the matching items anyway?")) return;
+    const got = d.ratings.filter(r => BYID[r.id] && (r.prefer || (r.comment || "").trim() || ["A","B"].some(s => r[s] && DIMS.some(([k]) => r[s][k]))));
+    if (!confirm(`Import ${got.length} rated items from ${d.rater || "unknown"} (exported ${fmtTime(d.exported_at)})?\nThey replace the current ratings of the same items. You can undo this.`)) return;
+    undoStack.push({all: true, prev: clone(state.ratings)}); redoStack = [];
+    for (const r of got) state.ratings[r.id] = {A: r.A || {}, B: r.B || {}, prefer: r.prefer || null, comment: r.comment || "", updated_at: r.updated_at || new Date().toISOString()};
+    if (!state.rater && d.rater) state.rater = d.rater;
+    state.last_change = new Date().toISOString(); persist(); $("#rater").value = state.rater; render(); toast(`Imported ${got.length} items`);
+  };
+  fr.readAsText(file);
+}
+
+/* ---------------- misc UI ---------------- */
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
+function toggleFull() {
+  if (!document.fullscreenElement) (document.documentElement.requestFullscreen || (() => Promise.reject())).call(document.documentElement).catch(() => toast("Full screen not available here"));
+  else document.exitFullscreen();
+}
+function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; try { localStorage.setItem(STORE + ":theme", t || ""); } catch (e) {} }
+try { const t = localStorage.getItem(STORE + ":theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+$("#apptitle").textContent = DATA.title + " · " + ITEMS.length + " items";
+$("#rater").value = state.rater || "";
+$("#rater").oninput = e => { state.rater = e.target.value; persist(); };
+$("#btn-undo").onclick = undo; $("#btn-redo").onclick = redo;
+$("#btn-save").onclick = () => { if (!state.last_change) state.last_change = new Date().toISOString(); persist(); toast(storageOk ? "Saved in this browser" : "Could not save: please Export JSON"); };
+$("#btn-export").onclick = exportJSON;
+$("#btn-import").onclick = () => $("#file").click();
+$("#file").onchange = e => { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ""; };
+$("#btn-full").onclick = toggleFull;
+$("#btn-theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(dark ? "light" : "dark");
+};
+$("#btn-help").onclick = () => $("#help").showModal();
+$("#help-close").onclick = () => $("#help").close();
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName), mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); $("#btn-save").click(); return; }
+  if (typing) return;
+  if (mod && e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); undo(); return; }
+  if (mod && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) { e.preventDefault(); redo(); return; }
+  if (mod || e.altKey) return;
+  const id = current();
+  if (e.key === "f" || e.key === "F") { toggleFull(); return; }
+  if (e.key === "?") { $("#help").showModal(); return; }
+  if (!id) return;
+  const idx = ITEMS.findIndex(it => it.id === id);
+  if (e.key === "ArrowRight" && ITEMS[idx + 1]) go(ITEMS[idx + 1].id);
+  else if (e.key === "ArrowLeft" && ITEMS[idx - 1]) go(ITEMS[idx - 1].id);
+  else if (e.key === "l" || e.key === "L") go(null);
+});
+render();
+if (!state.last_change && !state.rater) $("#help").showModal();
+</script>
+</body>
+</html>

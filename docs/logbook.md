@@ -1765,3 +1765,9 @@ dscoder33b (deepseek-ai/deepseek-coder-33b-instruct) same recipe (a100_80): base
   the label chosen before seeing it is stored as label_before_ai and used for kappa (anchoring). Import:
   `build_review_tool.py --import <export.json>` -> labels.csv -> `build_spot_check.py --analyze --out spot_check_supervisor`.
   Tested end to end in headless Chromium (label, keys, undo, export, import in a fresh profile, mobile, dark): no JS errors.
+- (30 Nov) RQ2 human study as a browser tool too (same design as the RQ3 tool): `build_human_study.py --tool` +
+  `scripts/rq2/rating_tool_template.html` -> `results/v3/rq2/human_study/rating_tool.html` (same 60 items / A-B order from key.jsonl,
+  model names not embedded). Dashboard + list (to do / in progress / rated), detail view: finding, highlighted code (flagged line),
+  explanations A and B side by side with 1-5 buttons for correct / clear / useful, preference A / = / B, comment; autosave, Save,
+  Undo/Redo, Export/Import JSON, full screen, dark mode. `--import <json>` -> ratings_<name>.csv for `--analyze`.
+  Fixed in --analyze: an empty preference was counted as "no difference". Tested end to end in headless Chromium (no JS errors).

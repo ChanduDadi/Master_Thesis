@@ -10,6 +10,8 @@ For MISRA rules only the rule number is shown (the addon prints no text; our par
 fine-tuned explanations are built from it, which would bias raters).
 
     python scripts/rq2/build_human_study.py                 # writes results/v3/rq2/human_study/
+    python scripts/rq2/build_human_study.py --tool          # browser rating tool from the same items (key.jsonl)
+    python scripts/rq2/build_human_study.py --import <export.json>   # tool export -> ratings_<rater>.csv
     python scripts/rq2/build_human_study.py --analyze       # after ratings_<rater>.csv files are back
 Files: sheet.html + ratings_template.csv + INSTRUCTIONS.md (send), key.jsonl (keep, model behind A/B).
 """
@@ -155,7 +157,7 @@ def analyze() -> None:
                 continue
             sc = {k[s]: {d: float(r[f"{s}_{d}"]) for d in DIMS if r[f"{s}_{d}"].strip()} for s in "AB"}
             pr = r.get("prefer", "").strip().upper()
-            per[rater][r["item"]] = {"scores": sc, "prefer": k[pr] if pr in ("A", "B") else "="}
+            per[rater][r["item"]] = {"scores": sc, "prefer": k[pr] if pr in ("A", "B") else "=" if pr == "=" else None}
     print(f"raters: {', '.join(f'{r} ({len(v)} items)' for r, v in per.items())}")
     for stratum in ("both", "ft_only", "base_only", "all"):
         items = [i for i in key if stratum == "all" or key[i]["stratum"] == stratum]
@@ -189,6 +191,51 @@ def analyze() -> None:
             print(f"  {r1} vs {r2}: kappa_w {_wkappa(np.array(x), np.array(y)):.2f} (n={len(x)})")
 
 
+def build_tool() -> None:
+    """One offline HTML rating tool (scripts/rq2/rating_tool_template.html) from the items in key.jsonl."""
+    import hashlib
+    dev = {r["sample_id"]: r for r in map(json.loads, open(ROOT / "data/dev_set_v3.jsonl"))}
+    ref = {r["sample_id"]: r for r in map(json.loads, open(ROOT / "data/rq2/dev_reference.jsonl"))}
+    gen = {t: load(t) for t in MODELS}
+    items = []
+    for k in map(json.loads, open(OUT / "key.jsonl")):
+        sid, rec, rf = k["sample_id"], dev[k["sample_id"]], ref[k["sample_id"]]
+        code = rec["code"].rstrip("\n")
+        meta = rec.get("metadata") or {}
+        f = meta.get("file", "")
+        f = f.split(f"/repos/{meta.get('repo', '')}/", 1)[-1]
+        ans = lambda m: {"violation": bool(gen[m][sid]["has_violation"]), "rule": gen[m][sid]["rule_id"] or "",
+                         "text": gen[m][sid]["explanation"] or ""}
+        items.append({"id": k["item"], "repo": meta.get("repo", ""), "file": f, "line": meta.get("line"),
+                      "finding": finding(rec, rf), "rule_id": rec["ground_truth_rule_id"], "code": code,
+                      "flag": flagged_index(code, rf.get("flagged_line")), "A": ans(k["A"]), "B": ans(k["B"])})
+    blob = json.dumps(items, sort_keys=True)
+    data = {"dataset_id": "rq2-study-" + hashlib.sha1(blob.encode()).hexdigest()[:10], "title": "Explanation rating",
+            "items": items}
+    tpl = (ROOT / "scripts/rq2/rating_tool_template.html").read_text()
+    out = OUT / "rating_tool.html"
+    out.write_text(tpl.replace("/*__DATA__*/null", json.dumps(data).replace("</", "<\\/")))
+    print(f"wrote {out} ({len(items)} items, {out.stat().st_size / 1e3:.0f} kB, dataset {data['dataset_id']})")
+
+
+def import_json(path: Path) -> None:
+    ex = json.load(open(path))
+    if ex.get("format") != "rq2-rating-export":
+        raise SystemExit("not an export of the RQ2 rating tool")
+    name = "".join(ch for ch in (ex.get("rater") or "rater") if ch.isalnum() or ch in "-_") or "rater"
+    (OUT / f"export_{name}.json").write_text(json.dumps(ex, indent=1))
+    cols = ["item"] + [f"{s}_{d}" for s in "AB" for d in DIMS] + ["prefer", "note"]
+    done = 0
+    with open(OUT / f"ratings_{name}.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for r in ex["ratings"]:
+            vals = [r.get(s, {}).get(d) for s in "AB" for d in DIMS]
+            done += all(v is not None for v in vals) and bool(r.get("prefer"))
+            w.writerow([r["id"]] + ["" if v is None else v for v in vals] + [r.get("prefer") or "", (r.get("comment") or "").replace("\n", " ")])
+    print(f"imported {ex.get('rater')!r}: {done}/{len(ex['ratings'])} items complete -> {OUT}/ratings_{name}.csv")
+
+
 def _wkappa(x, y, k=5):
     import numpy as np
     o = np.zeros((k, k))
@@ -202,7 +249,16 @@ def _wkappa(x, y, k=5):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--analyze", action="store_true")
+    ap.add_argument("--tool", action="store_true")
+    ap.add_argument("--import", dest="imp", type=Path)
     ap.add_argument("--seed", type=int, default=20)
     ap.add_argument("--n", nargs=3, type=int, default=[40, 10, 10], help="items per stratum: both / ft_only / base_only")
     a = ap.parse_args()
-    analyze() if a.analyze else build(a.seed, *a.n)
+    if a.imp:
+        import_json(a.imp)
+    elif a.tool:
+        build_tool()
+    elif a.analyze:
+        analyze()
+    else:
+        build(a.seed, *a.n)
