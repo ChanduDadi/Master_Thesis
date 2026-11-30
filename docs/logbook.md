@@ -1756,3 +1756,12 @@ dscoder33b (deepseek-ai/deepseek-coder-33b-instruct) same recipe (a100_80): base
   test split 1.3 s instead of ~7 s; G6 runs in 13 s.
 - (30 Nov) Git: .gitignore added (private/, models/, rebuildable data variants, RQ3 candidate shards, LaTeX build files, zips);
   cluster repo committed on new branch `alex` (407 files, ~73 MB), remote origin = GitHub Master_Thesis; push needs the user's login.
+- (30 Nov) RQ3 second annotator, round 2 (supervisor feedback: the md/csv sheet is not user friendly): browser review tool
+  `scripts/rq3/build_review_tool.py` + `review_tool_template.html` -> `results/v3/rq3/spot_check_supervisor/review_tool.html`
+  (one offline HTML file, same 40 items, data embedded, model names not embedded). Dashboard + filterable list; detail view
+  with finding, automatic-check results, side-by-side / unified diff with C highlighting (indentation-insensitive, flagged
+  line marked), label dropdown + comment, AI (LLM) review; autosave in browser, Save, Undo/Redo, Export/Import JSON,
+  full screen, light/dark, keyboard keys. AI review hidden until the reviewer picks a label ("show anyway" possible);
+  the label chosen before seeing it is stored as label_before_ai and used for kappa (anchoring). Import:
+  `build_review_tool.py --import <export.json>` -> labels.csv -> `build_spot_check.py --analyze --out spot_check_supervisor`.
+  Tested end to end in headless Chromium (label, keys, undo, export, import in a fresh profile, mobile, dark): no JS errors.

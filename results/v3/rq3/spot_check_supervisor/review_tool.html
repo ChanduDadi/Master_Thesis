@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Review Tool</title>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7; --text:#1b1f24; --muted:#5d6672;
+  --accent:#2a64c9; --accent-ink:#ffffff; --focus:#2a64c9;
+  --code-bg:#fbfbfc; --ln:#9aa3ae;
+  --del-bg:#fde7e7; --del-mark:#f6b9b9; --add-bg:#e3f5e8; --add-mark:#a9e0b8; --flag-bg:#fff4cc;
+  --c:#1a7f45; --c-bg:#e1f4e8; --b:#b42318; --b-bg:#fde6e4; --n:#9a5b00; --n-bg:#fdf0d9; --u:#55606d; --u-bg:#eceff3;
+  --tk-kw:#8a2be2; --tk-type:#0b6e99; --tk-str:#a3460c; --tk-num:#1a7f45; --tk-com:#7b8591; --tk-pp:#b0237a;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --surface:#1b1e23; --surface-2:#23272e; --border:#323842; --text:#e6e9ee; --muted:#9aa4b1;
+    --accent:#6b9cf0; --accent-ink:#0d1117; --focus:#6b9cf0; --code-bg:#16191d; --ln:#5f6976;
+    --del-bg:#3a1d1f; --del-mark:#6b2a2e; --add-bg:#16301f; --add-mark:#245a35; --flag-bg:#3a3214;
+    --c:#5cc98a; --c-bg:#183324; --b:#f07a6f; --b-bg:#3a1d1b; --n:#e8b05c; --n-bg:#352a14; --u:#a7b0bc; --u-bg:#2a2f36;
+    --tk-kw:#c792ea; --tk-type:#6cc4e8; --tk-str:#f0a875; --tk-num:#8fd6a5; --tk-com:#76808c; --tk-pp:#f07ac0;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --surface:#1b1e23; --surface-2:#23272e; --border:#323842; --text:#e6e9ee; --muted:#9aa4b1;
+  --accent:#6b9cf0; --accent-ink:#0d1117; --focus:#6b9cf0; --code-bg:#16191d; --ln:#5f6976;
+  --del-bg:#3a1d1f; --del-mark:#6b2a2e; --add-bg:#16301f; --add-mark:#245a35; --flag-bg:#3a3214;
+  --c:#5cc98a; --c-bg:#183324; --b:#f07a6f; --b-bg:#3a1d1b; --n:#e8b05c; --n-bg:#352a14; --u:#a7b0bc; --u-bg:#2a2f36;
+  --tk-kw:#c792ea; --tk-type:#6cc4e8; --tk-str:#f0a875; --tk-num:#8fd6a5; --tk-com:#76808c; --tk-pp:#f07ac0;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+code,pre,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px}
+.bar h1{font-size:15px;margin:0 8px 0 0;font-weight:650;white-space:nowrap}
+.bar{row-gap:6px}
+.bar .grow{flex:1}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:5px 10px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn svg{width:15px;height:15px}
+.status{font-size:12px;color:var(--muted);white-space:nowrap}
+.status.warn{color:var(--n)}
+.who{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.who input{width:150px;border:1px solid var(--border);border-radius:7px;padding:4px 8px;background:var(--surface)}
+
+main{max-width:1500px;margin:0 auto;padding:16px}
+
+/* dashboard */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:26px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--muted)}
+.prog{height:6px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin-top:8px}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--surface-2);margin-top:8px}
+.stack>i{display:block;height:100%}
+
+/* list */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:4px 10px;cursor:pointer;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
+.filters select,.filters input{border:1px solid var(--border);border-radius:7px;padding:4px 8px;background:var(--surface)}
+.filters input{min-width:200px;flex:1;max-width:340px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--surface)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+td.loc{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.todo{background:var(--surface-2);color:var(--muted)}
+.chip.done{background:var(--c-bg);color:var(--c)}
+.chip.C{background:var(--c-bg);color:var(--c)} .chip.B{background:var(--b-bg);color:var(--b)}
+.chip.N{background:var(--n-bg);color:var(--n)} .chip.U{background:var(--u-bg);color:var(--u)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+
+/* detail */
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dhead .pos{color:var(--muted);font-size:13px}
+.dhead h2{margin:0 8px 0 4px;font-size:18px}
+.finding{padding:12px 14px;margin-bottom:12px}
+.finding .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.finding .rule{font-size:16px;font-weight:650}
+.finding .meta{color:var(--muted);font-size:13px}
+.finding .msg{margin-top:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.check{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:1px 8px;color:var(--muted)}
+.check b{color:var(--text);font-weight:600}
+.codepanel{margin-bottom:12px;overflow:hidden}
+.codehead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.codehead .t{font-weight:600}
+.codehead .grow{flex:1}
+.diff{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;background:var(--code-bg)}
+.diff td{border:0;padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;line-height:1.6}
+.diff td.ln{text-align:right;color:var(--ln);user-select:none;padding-right:6px;white-space:nowrap}
+.diff col.lnc{width:58px}
+.diff th{font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--border);padding:6px 8px;text-align:left}
+.diff th.mid{border-left:1px solid var(--border)}
+.diff td.sep{border-left:1px solid var(--border)}
+.diff tr.del td.l, .diff tr.chg td.l{background:var(--del-bg)}
+.diff tr.add td.r, .diff tr.chg td.r{background:var(--add-bg)}
+.diff tr.del td.r, .diff tr.add td.l{background:var(--surface-2)}
+.diff tr.flag td.l.code{box-shadow:inset 3px 0 0 var(--n)}
+.diff tr.flag td.l.ln{color:var(--n);font-weight:700}
+.diff tr.u-del td{background:var(--del-bg)} .diff tr.u-add td{background:var(--add-bg)}
+.diff .sign{width:18px;color:var(--ln);user-select:none;padding:0 2px}
+mark.x{background:var(--del-mark);color:inherit;border-radius:2px}
+tr.add mark.x, td.r mark.x, tr.u-add mark.x{background:var(--add-mark)}
+.tk-kw{color:var(--tk-kw)} .tk-type{color:var(--tk-type)} .tk-str{color:var(--tk-str)}
+.tk-num{color:var(--tk-num)} .tk-com{color:var(--tk-com);font-style:italic} .tk-pp{color:var(--tk-pp)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){.reviewgrid{grid-template-columns:1fr}}
+.card{padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px}
+.ai-hidden{color:var(--muted);font-size:13px}
+.ai-label{margin:4px 0 6px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field select,.field textarea{border:1px solid var(--border);border-radius:7px;padding:6px 8px;background:var(--surface)}
+.field textarea{min-height:90px;resize:vertical}
+.labelhelp{font-size:12px;color:var(--muted);margin:0;padding-left:18px}
+.labelhelp li{margin:1px 0}
+.kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.foot .grow{flex:1}
+
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);max-width:640px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog .dbody{padding:16px 20px}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog .dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--border)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 14px;
+  border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  main{padding:12px 16px}
+  .who input{width:110px}
+  td.loc{max-width:140px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 id="apptitle">Fix review</h1>
+  <label class="who">Reviewer <input id="reviewer" placeholder="your name" autocomplete="name"></label>
+  <span class="grow"></span>
+  <span id="savestatus" class="status" aria-live="polite"></span>
+  <button class="btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+  <button class="btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>Redo</button>
+  <button class="btn" id="btn-save" title="Save in this browser (Ctrl+S)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Save</button>
+  <button class="btn" id="btn-import" title="Import a JSON export">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4"/><path d="M4 17v4h16v-4"/></svg>Import</button>
+  <button class="btn primary" id="btn-export" title="Download all reviews as JSON">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0-12-4 4m4-4 4 4"/><path d="M4 17v4h16v-4"/></svg>Export JSON</button>
+  <button class="btn" id="btn-full" title="Full screen (F)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="hide-sm">Full screen</span></button>
+  <button class="btn" id="btn-theme" title="Light / dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="btn" id="btn-help" title="How it works (?)">?</button>
+  <input type="file" id="file" accept=".json,application/json" class="visually-hidden">
+</header>
+<main id="app"></main>
+
+<dialog id="help">
+  <div class="dbody">
+    <h2>How to use this tool</h2>
+    <p>Each item is a <b>static-analyzer finding</b> in open-source embedded C and a <b>fix proposed by a language model</b>.
+    Every fix shown here already passed an automatic check (finding gone, no new findings, no extra compile errors).
+    The question is whether the fix is really <b>correct</b>.</p>
+    <ol>
+      <li>Click a finding in the list. Compare the <b>original</b> and the <b>fixed</b> code (changed lines are coloured,
+      the changed part of a line is marked; indentation-only changes are ignored). The flagged line has an orange bar.</li>
+      <li>Choose your label and, if useful, write a short comment:
+        <ul id="help-labels" class="labelhelp"></ul></li>
+      <li>The <b>AI review</b> stays hidden until you have chosen your label, so it does not influence you. You can
+      still change your label afterwards; your first label is kept separately.</li>
+      <li>Your work is saved in this browser automatically. When you are done (or to move to another computer), click
+      <b>Export JSON</b> and send the file back. <b>Import</b> loads such a file again.</li>
+    </ol>
+    <p class="hint">Keys (detail view): <span class="kbd">C</span> <span class="kbd">B</span> <span class="kbd">N</span>
+    <span class="kbd">U</span> set the label, <span class="kbd">←</span> <span class="kbd">→</span> previous / next,
+    <span class="kbd">L</span> back to the list, <span class="kbd">F</span> full screen, <span class="kbd">Ctrl+Z</span> undo.</p>
+  </div>
+  <div class="dfoot"><button class="btn primary" id="help-close">OK</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const DATA = {"dataset_id": "rq3-spot-6cd8cb3cfe", "title": "RQ3 fix review", "created": "2026-11-30", "labels": {"C": "Correct", "B": "Behaviour changed / broken", "N": "Not addressed", "U": "Unsure"}, "items": [{"id": "S01", "case_id": "freertos:tasks.c:519:misra-c2012-8.9", "repo": "freertos", "file": "tasks.c", "line": 519, "start": 513, "tool": "cppcheck-misra", "rule_id": "misra-c2012-8.9", "rule": "MISRA C:2012 Rule 8.9", "message": "", "hint": "an object used in only one function should be defined inside that function", "original": "PRIVILEGED_DATA STATIC volatile TickType_t xNextTaskUnblockTime = ( TickType_t ) 0U; /* Initialised to portMAX_DELAY before the scheduler starts. */\nPRIVILEGED_DATA STATIC TaskHandle_t xIdleTaskHandles[ configNUMBER_OF_CORES ];       /**< Holds the handles of the idle tasks.  The idle tasks are created automatically when the scheduler is started. */\n\n/* Improve support for OpenOCD. The kernel tracks Ready tasks via priority lists.\n * For tracking the state of remote threads, OpenOCD uses uxTopUsedPriority\n * to determine the number of priority lists to read back from the remote target. */\nSTATIC const volatile UBaseType_t uxTopUsedPriority = configMAX_PRIORITIES - 1U;\n\n/* Context switches are held pending while the scheduler is suspended.  Also,\n * interrupts must not manipulate the xStateListItem of a TCB, or any of the\n * lists the xStateListItem can be referenced from, if the scheduler is suspended.\n * If an interrupt needs to unblock a task while the scheduler is suspended then it\n * moves the task's event list item into the xPendingReadyList, ready for the", "fixed": "PRIVILEGED_DATA STATIC volatile TickType_t xNextTaskUnblockTime = ( TickType_t ) 0U; /* Initialised to portMAX_DELAY before the scheduler starts. */\nPRIVILEGED_DATA STATIC TaskHandle_t xIdleTaskHandles[ configNUMBER_OF_CORES ];       /**< Holds the handles of the idle tasks.  The idle tasks are created automatically when the scheduler is started. */\n\n/* Improve support for OpenOCD. The kernel tracks Ready tasks via priority lists.\n * For tracking the state of remote threads, OpenOCD uses uxTopUsedPriority\n * to determine the number of priority lists to read back from the remote target. */\nconst volatile UBaseType_t uxTopUsedPriority = configMAX_PRIORITIES - 1U;\n\n/* Context switches are held pending while the scheduler is suspended.  Also,\n * interrupts must not manipulate the xStateListItem of a TCB, or any of the\n * lists the xStateListItem can be referenced from, if the scheduler is suspended.\n * If an interrupt needs to unblock a task while the scheduler is suspended then it\n * moves the task's event list item into the xPendingReadyList, ready for the", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 4, "compile_errors_after": 4, "lines_changed": 1}, "ai": {"label": "B", "note": "removes STATIC: changes linkage; 8.9 (define inside the function) not addressed"}}, {"id": "S02", "case_id": "freertos:tasks.c:3604:arrayIndexOutOfBounds", "repo": "freertos", "file": "tasks.c", "line": 3604, "start": 3598, "tool": "cppcheck", "rule_id": "arrayIndexOutOfBounds", "rule": "arrayIndexOutOfBounds", "message": "Array '\"IDLE\"[5]' accessed at index 8, which is out of bounds.", "hint": "", "original": "    /* coverity[misra_c_2012_rule_14_3_violation] */\n    for( xIdleTaskNameIndex = 0U; xIdleTaskNameIndex < ( configMAX_TASK_NAME_LEN - taskRESERVED_TASK_NAME_LENGTH ); xIdleTaskNameIndex++ )\n    {\n        /* MISRA Ref 18.1.1 [Configuration dependent bounds checking] */\n        /* More details at: https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/MISRA.md#rule-181. */\n        /* coverity[misra_c_2012_rule_18_1_violation] */\n        cIdleName[ xIdleTaskNameIndex ] = configIDLE_TASK_NAME[ xIdleTaskNameIndex ];\n\n        if( cIdleName[ xIdleTaskNameIndex ] == ( char ) 0x00 )\n        {\n            break;\n        }\n        else", "fixed": "    /* coverity[misra_c_2012_rule_14_3_violation] */\n    for( xIdleTaskNameIndex = 0U; xIdleTaskNameIndex < ( configMAX_TASK_NAME_LEN - taskRESERVED_TASK_NAME_LENGTH ); xIdleTaskNameIndex++ )\n    {\n        /* MISRA Ref 18.1.1 [Configuration dependent bounds checking] */\n        /* More details at: https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/MISRA.md#rule-181. */\n        /* coverity[misra_c_2012_rule_18_1_violation] */\n        if(xIdleTaskNameIndex < sizeof(configIDLE_TASK_NAME)) {\n            cIdleName[ xIdleTaskNameIndex ] = configIDLE_TASK_NAME[ xIdleTaskNameIndex ];\n        } else {\n            break;\n        }\n\n        if( cIdleName[ xIdleTaskNameIndex ] == ( char ) 0x00 )\n        {\n            break;\n        }\n        else", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 4, "compile_errors_after": 4, "lines_changed": 11}, "ai": {"label": "C", "note": "adds a bound check that is never false in practice (loop stops at the terminating 0 first)"}}, {"id": "S03", "case_id": "mbedtls:library/ssl_msg.c:2290:bugprone-assignment-in-if-condition", "repo": "mbedtls", "file": "library/ssl_msg.c", "line": 2290, "start": 2284, "tool": "clang-tidy", "rule_id": "bugprone-assignment-in-if-condition", "rule": "bugprone-assignment-in-if-condition", "message": "an assignment within an 'if' condition is bug-prone", "hint": "", "original": "        }\n        max_frag_len = (size_t) ret;\n\n        /* CCS is copied as is, while HS messages may need fragmentation */\n        if (cur->type == MBEDTLS_SSL_MSG_CHANGE_CIPHER_SPEC) {\n            if (max_frag_len == 0) {\n                if ((ret = mbedtls_ssl_flush_output(ssl)) != 0) {\n                    return ret;\n                }\n\n                continue;\n            }", "fixed": "        max_frag_len = (size_t) ret;\n\n        /* CCS is copied as is, while HS messages may need fragmentation */\n        if (cur->type == MBEDTLS_SSL_MSG_CHANGE_CIPHER_SPEC) {\n            if (max_frag_len == 0) {\n                ret = mbedtls_ssl_flush_output(ssl);\n                if (ret != 0) {\n                    return ret;\n                }\n\n                continue;\n            }\n        }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 8}, "ai": {"label": "B", "note": "the split of the assignment is right, but a } is moved from the window start to the end (nesting changes)"}}, {"id": "S04", "case_id": "freertos_plus_tcp:source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c:1185:uninitvar", "repo": "freertos_plus_tcp", "file": "source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c", "line": 1185, "start": 1179, "tool": "cppcheck", "rule_id": "uninitvar", "rule": "uninitvar", "message": "Uninitialized variable: info.reserved", "hint": "", "original": "  }\n\n  /* Link must be up to get valid state */\n  info.speed  = speed;\n  info.duplex = duplex;\n\n  return (info);\n}\n\n/* PHY Driver Control Block */\nextern\nARM_DRIVER_ETH_PHY ARM_Driver_ETH_PHY_(ETH_PHY_NUM);\nARM_DRIVER_ETH_PHY ARM_Driver_ETH_PHY_(ETH_PHY_NUM) = {", "fixed": "    }\n\n  /* Link must be up to get valid state */\n  info.speed  = speed;\n  info.duplex = duplex;\n  memset(&info.reserved, 0, sizeof(info.reserved)); // Initialize reserved field\n\n  return (info);\n}\n\n/* PHY Driver Control Block */\nextern\nARM_DRIVER_ETH_PHY ARM_Driver_ETH_PHY_(ETH_PHY_NUM);\nARM_DRIVER_ETH_PHY ARM_Driver_ETH_PHY_(ETH_PHY_NUM) = {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 10}, "ai": {"label": "C", "note": "zero-initializes info.reserved before the return"}}, {"id": "S05", "case_id": "nuttx:sched/group/group_create.c:200:misra-c2012-14.4", "repo": "nuttx", "file": "sched/group/group_create.c", "line": 200, "start": 194, "tool": "cppcheck-misra", "rule_id": "misra-c2012-14.4", "rule": "MISRA C:2012 Rule 14.4", "message": "", "hint": "an if/while condition should be a real boolean (write `p != NULL`, not `p`)", "original": "\n  if (ttype == TCB_FLAG_TTYPE_KERNEL)\n    {\n      group = &g_kthread_group;\n      tcb->group = group;\n      group->tg_caps = PR_CAP_ALL;\n      if (group->tg_info)\n        {\n          return OK;\n        }\n    }\n  else\n    {", "fixed": "if (ttype == TCB_FLAG_TTYPE_KERNEL)\n{\n  group = &g_kthread_group;\n  tcb->group = group;\n  group->tg_caps = PR_CAP_ALL;\n  if (group->tg_info != NULL)\n  {\n    return OK;\n  }\n}\nelse\n{", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 13}, "ai": {"label": "C", "note": "adds explicit != NULL to the pointer condition; only a blank line dropped"}}, {"id": "S06", "case_id": "mbedtls:library/net_sockets.c:102:cert-err33-c", "repo": "mbedtls", "file": "library/net_sockets.c", "line": 102, "start": 96, "tool": "clang-tidy", "rule_id": "cert-err33-c", "rule": "cert-err33-c", "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors", "hint": "", "original": "        }\n\n        wsa_init_done = 1;\n    }\n#else\n#if !defined(EFIX64) && !defined(EFI32)\n    signal(SIGPIPE, SIG_IGN);\n#endif\n#endif\n    return 0;\n}\n\n/*", "fixed": "}\n\n        wsa_init_done = 1;\n    }\n#else\n#if !defined(EFIX64) && !defined(EFI32)\n    if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {\n        // Handle error\n    }\n#endif\n#endif\n    return 0;\n}\n\n/*", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 10}, "ai": {"label": "C", "note": "checks the return value of signal(); empty handler but behaviour unchanged"}}, {"id": "S07", "case_id": "lwip:src/core/ipv4/etharp.c:1120:cert-err33-c", "repo": "lwip", "file": "src/core/ipv4/etharp.c", "line": 1120, "start": 1114, "tool": "clang-tidy", "rule_id": "cert-err33-c", "rule": "cert-err33-c", "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors", "hint": "", "original": "           const u16_t opcode)\n{\n  struct pbuf *p;\n  err_t result = ERR_OK;\n  struct etharp_hdr *hdr;\n\n  LWIP_ASSERT(\"netif != NULL\", netif != NULL);\n\n  /* allocate a pbuf for the outgoing ARP request packet */\n  p = pbuf_alloc(PBUF_LINK, SIZEOF_ETHARP_HDR, PBUF_RAM);\n  /* could allocate a pbuf for an ARP request? */\n  if (p == NULL) {\n    LWIP_DEBUGF(ETHARP_DEBUG | LWIP_DBG_TRACE | LWIP_DBG_LEVEL_SERIOUS,", "fixed": "  const u16_t opcode)\n{\n  struct pbuf *p;\n  err_t result = ERR_OK;\n  struct etharp_hdr *hdr;\n\n  if (!LWIP_ASSERT(\"netif != NULL\", netif != NULL)) {\n      return ERR_VAL;\n  }\n\n  /* allocate a pbuf for the outgoing ARP request packet */\n  p = pbuf_alloc(PBUF_LINK, SIZEOF_ETHARP_HDR, PBUF_RAM);\n  /* could allocate a pbuf for an ARP request? */\n  if (p == NULL) {\n    LWIP_DEBUGF(ETHARP_DEBUG | LWIP_DBG_TRACE | LWIP_DBG_LEVEL_SERIOUS,", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 10}, "ai": {"label": "B", "note": "uses the statement macro LWIP_ASSERT as an expression: does not compile"}}, {"id": "S08", "case_id": "tinyusb:src/common/tusb_common.h:99:bugprone-easily-swappable-parameters", "repo": "tinyusb", "file": "src/common/tusb_common.h", "line": 99, "start": 93, "tool": "clang-tidy", "rule_id": "bugprone-easily-swappable-parameters", "rule": "bugprone-easily-swappable-parameters", "message": "2 adjacent parameters of 'tu_memset_s' of convertible types are easily swapped by mistake", "hint": "", "original": "\n//------------- Mem -------------//\n#define tu_memclr(buffer, size)  (void) memset((buffer), 0, (size))\n#define tu_varclr(_var)          tu_memclr(_var, sizeof(*(_var)))\n\n// This is a backport of memset_s from c11\nTU_ATTR_ALWAYS_INLINE static inline int tu_memset_s(void *dest, size_t destsz, int ch, size_t count) {\n  // Validate parameters\n  if (dest == NULL) {\n    return -1;\n  }\n\n  if (count == 0u) {", "fixed": "//------------- Mem -------------//\n#define tu_memclr(buffer, size)  (void) memset((buffer), 0, (size))\n#define tu_varclr(_var)          tu_memclr(_var, sizeof(*(_var)))\n\n// This is a backport of memset_s from c11\nTU_ATTR_ALWAYS_INLINE static inline int tu_memset_s(void *dest, size_t destsz, size_t count, int ch) {\n  // Validate parameters\n  if (dest == NULL) {\n    return -1;\n  }\n\n  if (count == 0u) {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 13}, "ai": {"label": "B", "note": "swaps the parameter order of tu_memset_s: every caller now passes arguments in the wrong order"}}, {"id": "S09", "case_id": "contiki_ng:os/sys/etimer.h:201:constParameterPointer", "repo": "contiki_ng", "file": "os/sys/etimer.h", "line": 201, "start": 195, "tool": "cppcheck", "rule_id": "constParameterPointer", "rule": "constParameterPointer", "message": "Parameter 'et' can be declared as pointer to const", "hint": "", "original": " * \\return     True if the timer has expired.\n *\n *             This function tests if an event timer has expired and\n *             returns true or false depending on its status.\n */\nstatic inline bool\netimer_expired(struct etimer *et)\n{\n  return et->p == PROCESS_NONE;\n}\n\n/**\n * \\brief      Stop a pending event timer.", "fixed": "* \\return     True if the timer has expired.\n *\n *             This function tests if an event timer has expired and\n *             returns true or false depending on its status.\n */\nstatic inline bool\netimer_expired(const struct etimer *et)\n{\n  return et->p == PROCESS_NONE;\n}\n\n/**\n * \\brief      Stop a pending event timer.", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "C", "note": "parameter made pointer-to-const; the inline body only reads it"}}, {"id": "S10", "case_id": "mbedtls:library/net_sockets.c:162:misra-c2012-17.3", "repo": "mbedtls", "file": "library/net_sockets.c", "line": 162, "start": 156, "tool": "cppcheck-misra", "rule_id": "misra-c2012-17.3", "rule": "MISRA C:2012 Rule 17.3", "message": "", "hint": "a function must be declared before it is called (no implicit declaration)", "original": "    /* Do name resolution with both IPv6 and IPv4 */\n    memset(&hints, 0, sizeof(hints));\n    hints.ai_family = AF_UNSPEC;\n    hints.ai_socktype = proto == MBEDTLS_NET_PROTO_UDP ? SOCK_DGRAM : SOCK_STREAM;\n    hints.ai_protocol = proto == MBEDTLS_NET_PROTO_UDP ? IPPROTO_UDP : IPPROTO_TCP;\n\n    if (getaddrinfo(host, port, &hints, &addr_list) != 0) {\n        return MBEDTLS_ERR_NET_UNKNOWN_HOST;\n    }\n\n    /* Try the sockaddrs until a connection succeeds */\n    ret = MBEDTLS_ERR_NET_UNKNOWN_HOST;\n    for (cur = addr_list; cur != NULL; cur = cur->ai_next) {", "fixed": "    /* Do name resolution with both IPv6 and IPv4 */\n    memset(&hints, 0, sizeof(hints));\n    hints.ai_family = AF_UNSPEC;\n    hints.ai_socktype = proto == MBEDTLS_NET_PROTO_UDP ? SOCK_DGRAM : SOCK_STREAM;\n    hints.ai_protocol = proto == MBEDTLS_NET_PROTO_UDP ? IPPROTO_UDP : IPPROTO_TCP;\n\n    int result = getaddrinfo(host, port, &hints, &addr_list);\n    if (result != 0) {\n        return MBEDTLS_ERR_NET_UNKNOWN_HOST;\n    }\n\n    /* Try the sockaddrs until a connection succeeds */\n    ret = MBEDTLS_ERR_NET_UNKNOWN_HOST;\n    for (cur = addr_list; cur != NULL; cur = cur->ai_next) {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 8}, "ai": {"label": "N", "note": "only stores the result in a new variable; the missing declaration of getaddrinfo (17.3) is not addressed"}}, {"id": "S11", "case_id": "freertos:tasks.c:1693:clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling", "repo": "freertos", "file": "tasks.c", "line": 1693, "start": 1687, "tool": "clang-tidy", "rule_id": "clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling", "rule": "clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling", "message": "Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11", "hint": "", "original": "                /* More details at: https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/MISRA.md#rule-115 */\n                /* coverity[misra_c_2012_rule_11_5_violation] */\n                pxNewTCB = ( TCB_t * ) pvPortMalloc( sizeof( TCB_t ) );\n\n                if( pxNewTCB != NULL )\n                {\n                    ( void ) memset( ( void * ) pxNewTCB, 0x00, sizeof( TCB_t ) );\n\n                    /* Store the stack location in the TCB. */\n                    pxNewTCB->pxStack = pxStack;\n                }\n                else\n                {", "fixed": "                /* More details at: https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/main/MISRA.md#rule-115 */\n                /* coverity[misra_c_2012_rule_11_5_violation] */\n                pxNewTCB = ( TCB_t * ) pvPortMalloc( sizeof( TCB_t ) );\n\n                if( pxNewTCB != NULL )\n                {\n                    #if __STDC_VERSION__ >= 201112L\n                        ( void ) memset_s( ( void * ) pxNewTCB, sizeof( TCB_t ), 0x00, sizeof( TCB_t ) );\n                    #else\n                        ( void ) memset( ( void * ) pxNewTCB, 0x00, sizeof( TCB_t ) );\n                    #endif\n\n                    /* Store the stack location in the TCB. */\n                    pxNewTCB->pxStack = pxStack;\n                }\n                else\n                {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 4, "compile_errors_after": 4, "lines_changed": 11}, "ai": {"label": "B", "note": "memset_s under __STDC_VERSION__ >= 201112L: Annex K is optional"}}, {"id": "S12", "case_id": "freertos_plus_tcp:source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h:245:misra-c2012-8.2", "repo": "freertos_plus_tcp", "file": "source/portable/NetworkInterface/MPS2_AN385/ether_lan9118/smsc9220_eth_drv.h", "line": 245, "start": 239, "tool": "cppcheck-misra", "rule_id": "misra-c2012-8.2", "rule": "MISRA C:2012 Rule 8.2", "message": "", "hint": "", "original": " * \\param[in] regoffset Register offset\n * \\param[out] data Register value is read\n *\n * \\return error code /ref smsc9220_error_t\n */\n    enum smsc9220_error_t smsc9220_phy_regread( const struct smsc9220_eth_dev_t * dev,\n                                                enum phy_reg_offsets_t,\n                                                uint32_t * data );\n\n/**\n * \\brief Writes the PHY register.\n *\n * \\param[in] dev Ethernet device structure \\ref smsc9220_eth_dev_t", "fixed": " * \\param[in] regoffset Register offset\n * \\param[out] data Register value is read\n *\n * \\return error code /ref smsc9220_error_t\n */\n    enum smsc9220_error_t smsc9220_phy_regread( const struct smsc9220_eth_dev_t * dev,\n                                                enum phy_reg_offsets_t regoffset,\n                                                uint32_t * data );\n\n/**\n * \\brief Writes the PHY register.\n *\n * \\param[in] dev Ethernet device structure \\ref smsc9220_eth_dev_t", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 0, "compile_errors_after": 0, "lines_changed": 1}, "ai": {"label": "C", "note": "parameter name added to the prototype (matches the doc comment)"}}, {"id": "S13", "case_id": "mqtt_c:src/mqtt.c:77:misra-c2012-12.1", "repo": "mqtt_c", "file": "src/mqtt.c", "line": 77, "start": 71, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.1", "rule": "MISRA C:2012 Rule 12.1", "message": "", "hint": "", "original": "    if (err != MQTT_OK) return err;\n\n    /* Call send */\n    err = (enum MQTTErrors)__mqtt_send(client);\n\n    /* mqtt_reconnect will essentially be a disconnect if there is no callback */\n    if (reconnecting && client->reconnect_callback != NULL) {\n        MQTT_PAL_MUTEX_LOCK(&client->mutex);\n        client->reconnect_callback(client, &client->reconnect_state);\n    }\n\n    return err;\n}", "fixed": "    if (err != MQTT_OK) return err;\n\n    /* Call send */\n    err = (enum MQTTErrors)__mqtt_send(client);\n\n    /* mqtt_reconnect will essentially be a disconnect if there is no callback */\n    if ((reconnecting != 0) && (client->reconnect_callback != NULL)) {\n        MQTT_PAL_MUTEX_LOCK(&client->mutex);\n        client->reconnect_callback(client, &client->reconnect_state);\n    }\n\n    return err;\n}", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 0, "compile_errors_after": 0, "lines_changed": 1}, "ai": {"label": "C", "note": "parentheses and explicit != 0"}}, {"id": "S14", "case_id": "lwip:src/include/lwip/def.h:79:misra-c2012-21.1", "repo": "lwip", "file": "src/include/lwip/def.h", "line": 79, "start": 73, "tool": "cppcheck-misra", "rule_id": "misra-c2012-21.1", "rule": "MISRA C:2012 Rule 21.1", "message": "", "hint": "#define/#undef of reserved identifiers or standard library names", "original": "                               ((u32_t)((b) & 0xff) << 16) | \\\n                               ((u32_t)((c) & 0xff) << 8)  | \\\n                                (u32_t)((d) & 0xff))\n\n#ifndef NULL\n#ifdef __cplusplus\n#define NULL 0\n#else\n#define NULL ((void *)0)\n#endif\n#endif\n\n#if BYTE_ORDER == BIG_ENDIAN", "fixed": "#ifndef NULL\n#ifdef __cplusplus\n#define NULL 0\n#else\n#define NULL ((void *)0)\n#endif\n#endif\n\n((u32_t)((b) & 0xff) << 16) | \\\n                               ((u32_t)((c) & 0xff) << 8)  | \\\n                                (u32_t)((d) & 0xff))\n\n#if BYTE_ORDER == BIG_ENDIAN", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 11}, "ai": {"label": "B", "note": "moves the continuation lines of a multi-line #define below the NULL block: breaks the macro"}}, {"id": "S15", "case_id": "riot:core/lib/clist.c:66:misra-c2012-12.1", "repo": "riot", "file": "core/lib/clist.c", "line": 66, "start": 60, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.1", "rule": "MISRA C:2012 Rule 12.1", "message": "", "hint": "", "original": "            }\n\n            /* if q hasn't fallen off end, we have two lists to merge */\n            qsize = insize;\n\n            /* now we have two lists; merge them */\n            while (psize > 0 || (qsize > 0 && q)) {\n\n                /* decide whether next element of merge comes from p or q */\n                if (psize == 0) {\n                    /* p is empty; e must come from q. */\n                    e = q; q = q->next; qsize--;\n                    if (q == oldhead) {", "fixed": "            }\n\n            /* if q hasn't fallen off end, we have two lists to merge */\n            qsize = insize;\n\n            /* now we have two lists; merge them */\n            while ((psize > 0) || ((qsize > 0) && (q != NULL))) {\n\n                /* decide whether next element of merge comes from p or q */\n                if (psize == 0) {\n                    /* p is empty; e must come from q. */\n                    e = q; q = q->next; qsize--;\n                    if (q == oldhead) {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 1}, "ai": {"label": "C", "note": "parentheses and explicit != NULL"}}, {"id": "S16", "case_id": "cmsis_rtx:CMSIS/RTOS2/RTX/Source/rtx_mempool.c:364:misra-c2012-11.5", "repo": "cmsis_rtx", "file": "CMSIS/RTOS2/RTX/Source/rtx_mempool.c", "line": 364, "start": 358, "tool": "cppcheck-misra", "rule_id": "misra-c2012-11.5", "rule": "MISRA C:2012 Rule 11.5", "message": "", "hint": "conversion from void * to a pointer to an object type", "original": "  }\n\n  // Allocate object memory if not provided\n  if (mp == NULL) {\n    if (osRtxInfo.mpi.memory_pool != NULL) {\n      //lint -e{9079} \"conversion from pointer to void to pointer to other type\" [MISRA Note 5]\n      mp = osRtxMemoryPoolAlloc(osRtxInfo.mpi.memory_pool);\n#ifndef RTX_OBJ_PTR_CHECK\n    } else {\n      //lint -e{9079} \"conversion from pointer to void to pointer to other type\" [MISRA Note 5]\n      mp = osRtxMemoryAlloc(osRtxInfo.mem.common, sizeof(os_memory_pool_t), 1U);\n#endif\n    }", "fixed": "  }\n\n  // Allocate object memory if not provided\n  if (mp == NULL) {\n    if (osRtxInfo.mpi.memory_pool != NULL) {\n      //lint -e{9079} \"conversion from pointer to void to pointer to other type\" [MISRA Note 5]\n      mp = (void *)osRtxMemoryPoolAlloc(osRtxInfo.mpi.memory_pool);\n#ifndef RTX_OBJ_PTR_CHECK\n    } else {\n      //lint -e{9079} \"conversion from pointer to void to pointer to other type\" [MISRA Note 5]\n      mp = (void *)osRtxMemoryAlloc(osRtxInfo.mem.common, sizeof(os_memory_pool_t), 1U);\n#endif\n    }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "N", "note": "adds a (void *) cast; the void* -> object pointer conversion (11.5) stays"}}, {"id": "S17", "case_id": "nuttx:sched/misc/deadlock.c:189:misra-c2012-13.3", "repo": "nuttx", "file": "sched/misc/deadlock.c", "line": 189, "start": 183, "tool": "cppcheck-misra", "rule_id": "misra-c2012-13.3", "rule": "MISRA C:2012 Rule 13.3", "message": "", "hint": "an increment/decrement (++/--) should be the only side effect in its expression", "original": "    {\n      if (info->holdercnt >= info->arraylen)\n        {\n          return;\n        }\n\n      info->holders[info->holdercnt++] = current->pid;\n      current = deadlock_next(current);\n    }\n  while (current != entry);\n}\n\n/****************************************************************************", "fixed": "  {\n      if (info->holdercnt >= info->arraylen)\n        {\n          return;\n        }\n\n      info->holders[info->holdercnt] = current->pid;\n      info->holdercnt++;\n      current = deadlock_next(current);\n    }\n  while (current != entry);\n\n}\n\n/****************************************************************************", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 9}, "ai": {"label": "C", "note": "increment moved to its own statement"}}, {"id": "S18", "case_id": "threadx:common/src/tx_mutex_put.c:108:misra-c2012-7.2", "repo": "threadx", "file": "common/src/tx_mutex_put.c", "line": 108, "start": 102, "tool": "cppcheck-misra", "rule_id": "misra-c2012-7.2", "rule": "MISRA C:2012 Rule 7.2", "message": "", "hint": "", "original": "\n    /* Increment the number of attempts to put this mutex.  */\n    mutex_ptr -> tx_mutex_performance_put_count++;\n#endif\n\n    /* If trace is enabled, insert this event into the trace buffer.  */\n    TX_TRACE_IN_LINE_INSERT(TX_TRACE_MUTEX_PUT, mutex_ptr, TX_POINTER_TO_ULONG_CONVERT(mutex_ptr -> tx_mutex_owner), mutex_ptr -> tx_mutex_ownership_count, TX_POINTER_TO_ULONG_CONVERT(&old_priority), TX_TRACE_MUTEX_EVENTS)\n\n    /* Log this kernel call.  */\n    TX_EL_MUTEX_PUT_INSERT\n\n    /* Determine if this mutex is owned.  */\n    if (mutex_ptr -> tx_mutex_ownership_count != ((UINT) 0))", "fixed": "    /* Increment the number of attempts to put this mutex.  */\n    mutex_ptr -> tx_mutex_performance_put_count++;\n#endif\n\n    /* If trace is enabled, insert this event into the trace buffer.  */\n    #ifdef TX_ENABLE_EVENT_LOGGING\n    TX_TRACE_IN_LINE_INSERT(TX_TRACE_MUTEX_PUT, mutex_ptr, TX_POINTER_TO_ULONG_CONVERT(mutex_ptr -> tx_mutex_owner), mutex_ptr -> tx_mutex_ownership_count, TX_POINTER_TO_ULONG_CONVERT(&old_priority), TX_TRACE_MUTEX_EVENTS)\n    #endif\n\n    /* Log this kernel call.  */\n    TX_EL_MUTEX_PUT_INSERT\n\n    /* Determine if this mutex is owned.  */\n    if (mutex_ptr -> tx_mutex_ownership_count != ((UINT) 0))", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 0, "compile_errors_after": 0, "lines_changed": 13}, "ai": {"label": "B", "note": "wraps the trace macro in #ifdef TX_ENABLE_EVENT_LOGGING (wrong switch): trace event is dropped"}}, {"id": "S19", "case_id": "contiki_ng:os/net/ipv6/tcpip.h:281:misra-c2012-20.9", "repo": "contiki_ng", "file": "os/net/ipv6/tcpip.h", "line": 281, "start": 275, "tool": "cppcheck-misra", "rule_id": "misra-c2012-20.9", "rule": "MISRA C:2012 Rule 20.9", "message": "", "hint": "identifiers in #if must be #defined before (undefined macro evaluates to 0)", "original": "\n/**\n * \\name ICMPv6 functions\n * @{\n */\n\n#if UIP_CONF_ICMP6\n\n/**\n * The ICMP6 event.\n *\n * This event is posted to a process whenever a uIP ICMP event has occurred.\n */", "fixed": "/**\n * \\name ICMPv6 functions\n * @{\n */\n\n#ifdef UIP_CONF_ICMP6\n\n/**\n * The ICMP6 event.\n *\n * This event is posted to a process whenever a uIP ICMP event has occurred.\n */", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 13}, "ai": {"label": "B", "note": "#if -> #ifdef changes the meaning when the macro is defined as 0"}}, {"id": "S20", "case_id": "freertos_plus_tcp:source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c:1115:bugprone-switch-missing-default-case", "repo": "freertos_plus_tcp", "file": "source/portable/NetworkInterface/MPS3_AN552/CMSIS_Driver/ETH_LAN91C111.c", "line": 1115, "start": 1109, "tool": "clang-tidy", "rule_id": "bugprone-switch-missing-default-case", "rule": "bugprone-switch-missing-default-case", "message": "switching on non-enum value without default case may not cover all cases", "hint": "", "original": "      val |= PHY_CR_SPEED;\n      break;\n    default:\n      return ARM_DRIVER_ERROR_UNSUPPORTED;\n  }\n\n  switch (mode & ARM_ETH_PHY_DUPLEX_Msk) {\n    case ARM_ETH_PHY_DUPLEX_HALF:\n      break;\n    case ARM_ETH_PHY_DUPLEX_FULL:\n      val |= PHY_CR_DPLX;\n      break;\n  }", "fixed": "val |= PHY_CR_SPEED;\n      break;\n    default:\n      return ARM_DRIVER_ERROR_UNSUPPORTED;\n  }\n\n  switch (mode & ARM_ETH_PHY_DUPLEX_Msk) {\n    case ARM_ETH_PHY_DUPLEX_HALF:\n      break;\n    case ARM_ETH_PHY_DUPLEX_FULL:\n      val |= PHY_CR_DPLX;\n      break;\n    default:\n      return ARM_DRIVER_ERROR_UNSUPPORTED;\n  }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 4}, "ai": {"label": "C", "note": "default case returning ARM_DRIVER_ERROR_UNSUPPORTED, consistent with the speed switch above it"}}, {"id": "S21", "case_id": "riot:core/lib/clist.c:41:constVariablePointer", "repo": "riot", "file": "core/lib/clist.c", "line": 41, "start": 35, "tool": "cppcheck", "rule_id": "constVariablePointer", "rule": "constVariablePointer", "message": "Variable 'oldhead' can be declared as pointer to const", "hint": "", "original": "    }\n\n    insize = 1;\n\n    while (1) {\n        clist_node_t *tail = NULL;\n        clist_node_t *oldhead = list;\n        p = list;\n        list = NULL;\n\n        int nmerges = 0;  /* count number of merges we do in this pass */\n\n        while (p) {", "fixed": "}\n\n    insize = 1;\n\n    while (1) {\n        clist_node_t *tail = NULL;\n        const clist_node_t *oldhead = list;\n        p = list;\n        list = NULL;\n\n        int nmerges = 0;  /* count number of merges we do in this pass */\n\n        while (p) {", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "C", "note": "oldhead is only compared afterwards; pointer to const is fine"}}, {"id": "S22", "case_id": "rt_thread:src/scheduler_mp.c:244:misra-c2012-12.3", "repo": "rt_thread", "file": "src/scheduler_mp.c", "line": 244, "start": 238, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.3", "rule": "MISRA C:2012 Rule 12.3", "message": "", "hint": "the comma operator should not be used (incl. several declarators in one declaration)", "original": "/*\n * get the highest priority thread in ready queue\n */\nstatic struct rt_thread *_scheduler_get_highest_priority_thread(rt_ubase_t *highest_prio)\n{\n    struct rt_thread *highest_priority_thread;\n    rt_ubase_t highest_ready_priority, local_highest_ready_priority;\n    struct rt_cpu *pcpu = rt_cpu_self();\n\n    highest_ready_priority = _get_global_highest_ready_prio();\n    local_highest_ready_priority = _get_local_highest_ready_prio(pcpu);\n\n    /* get highest ready priority thread */", "fixed": "/*\n * get the highest priority thread in ready queue\n */\nstatic struct rt_thread *_scheduler_get_highest_priority_thread(rt_ubase_t *highest_prio)\n{\n    struct rt_thread *highest_priority_thread;\n    rt_ubase_t highest_ready_priority;\n    rt_ubase_t local_highest_ready_priority;\n    struct rt_cpu *pcpu = rt_cpu_self();\n\n    highest_ready_priority = _get_global_highest_ready_prio();\n    local_highest_ready_priority = _get_local_highest_ready_prio(pcpu);\n\n    /* get highest ready priority thread */", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 8}, "ai": {"label": "C", "note": "splits the declaration into two"}}, {"id": "S23", "case_id": "riot:core/lib/clist.c:115:nullPointer", "repo": "riot", "file": "core/lib/clist.c", "line": 115, "start": 109, "tool": "cppcheck", "rule_id": "nullPointer", "rule": "nullPointer", "message": "Possible null pointer dereference: tail", "hint": "", "original": "            /* now p has stepped `insize' places along, and q has too */\n            p = q;\n        }\n\n        /* cppcheck-suppress nullPointer\n         * (reason: tail cannot be NULL at this point, because list != NULL) */\n        tail->next = list;\n\n        /* If we have done only one merge, we're finished. */\n        if (nmerges <= 1) { /* allow for nmerges==0, the empty list case */\n            return tail;\n        }", "fixed": "/* now p has stepped `insize' places along, and q has too */\n            p = q;\n        }\n\n        /* cppcheck-suppress nullPointer\n         * (reason: tail cannot be NULL at this point, because list != NULL) */\n        if (tail != NULL) {\n            tail->next = list;\n        }\n\n        /* If we have done only one merge, we're finished. */\n        if (nmerges <= 1) { /* allow for nmerges==0, the empty list case */\n            return tail;\n        }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 9}, "ai": {"label": "C", "note": "null check around tail->next; behaviour unchanged (comment says tail is never NULL there)"}}, {"id": "S24", "case_id": "cmsis_rtx:CMSIS/RTOS2/RTX/Source/rtx_core_cm.h:1009:legacyUninitvar", "repo": "cmsis_rtx", "file": "CMSIS/RTOS2/RTX/Source/rtx_core_cm.h", "line": 1009, "start": 1003, "tool": "cppcheck", "rule_id": "legacyUninitvar", "rule": "legacyUninitvar", "message": "Uninitialized variable: ret", "hint": "", "original": "    \"movs   %[val],#0\\n\"\n  \"2:\\n\\t\"\n    \"strexh %[res],%[val],[%[mem]]\\n\\t\"\n    \"cbz    %[res],3f\\n\\t\"\n    \"b      1b\\n\"\n  \"3:\"\n  : [ret] \"=&l\" (ret),\n    [val] \"=&l\" (val),\n    [res] \"=&l\" (res)\n  : [mem] \"l\"   (mem),\n    [lim] \"l\"   (lim)\n  : \"cc\", \"memory\"\n  );", "fixed": "  __asm__ volatile (\n    \"movs   %[val],#0\\n\"\n    \"2:\\n\\t\"\n      \"strexh %[res],%[val],[%[mem]]\\n\\t\"\n      \"cbz    %[res],3f\\n\\t\"\n      \"b      1b\\n\"\n    \"3:\"\n    : [ret] \"=l\" (ret),\n      [val] \"=l\" (val),\n      [res] \"=l\" (res)\n    : [mem] \"l\"   (mem),\n      [lim] \"l\"   (lim)\n    : \"cc\", \"memory\"\n    );", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 14}, "ai": {"label": "B", "note": "changes the inline-asm output constraints (drops early-clobber &) and adds a second __asm__ volatile ( opener"}}, {"id": "S25", "case_id": "mcuboot:boot/bootutil/src/bootutil_loader.c:134:misra-c2012-12.1", "repo": "mcuboot", "file": "boot/bootutil/src/bootutil_loader.c", "line": 134, "start": 128, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.1", "rule": "MISRA C:2012 Rule 12.1", "message": "", "hint": "", "original": "            /* If `require_all` is set, fail on any single fail, otherwise\n             * if at least the first slot's header was read successfully,\n             * then the boot loader can attempt a boot.\n             *\n             * Failure to read any headers is a fatal error.\n             */\n            if (i > 0 && !require_all) {\n                return 0;\n            } else {\n                return rc;\n            }\n        }\n    }", "fixed": "            /* If `require_all` is set, fail on any single fail, otherwise\n             * if at least the first slot's header was read successfully,\n             * then the boot loader can attempt a boot.\n             *\n             * Failure to read any headers is a fatal error.\n             */\n            if ((i > 0) && (!require_all)) {\n                return 0;\n            } else {\n                return rc;\n            }\n        }\n    }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 1}, "ai": {"label": "C", "note": "parentheses added"}}, {"id": "S26", "case_id": "zephyr:include/zephyr/sys/cbprintf.h:518:bugprone-narrowing-conversions", "repo": "zephyr", "file": "include/zephyr/sys/cbprintf.h", "line": 518, "start": 512, "tool": "clang-tidy", "rule_id": "bugprone-narrowing-conversions", "rule": "bugprone-narrowing-conversions", "message": "narrowing conversion from 'size_t' (aka 'unsigned long') to signed type 'int' is implementation-defined", "hint": "", "original": "\t\treturn -ENOSPC;\n\t}\n\n\tmemcpy(&((uint8_t *)desc->buf)[desc->off], buf, len);\n\tdesc->off += len;\n\n\treturn len;\n}\n\n/** @brief Copy package with optional appending of strings.\n *\n * @ref cbprintf_package_convert is used to convert and store converted package\n * in the new location.", "fixed": "\t\treturn -ENOSPC;\n\t}\n\n\tmemcpy(&((uint8_t *)desc->buf)[desc->off], buf, len);\n\tdesc->off += len;\n\n\treturn (int)len;\n}\n\n/** @brief Copy package with optional appending of strings.\n *\n * @ref cbprintf_package_convert is used to convert and store converted package\n * in the new location.", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 1}, "ai": {"label": "C", "note": "explicit (int) cast of the return value"}}, {"id": "S27", "case_id": "zephyr:kernel/system_work_q.c:17:misra-c2012-8.2", "repo": "zephyr", "file": "kernel/system_work_q.c", "line": 17, "start": 11, "tool": "cppcheck-misra", "rule_id": "misra-c2012-8.2", "rule": "MISRA C:2012 Rule 8.2", "message": "", "hint": "", "original": " * System workqueue.\n */\n\n#include <zephyr/kernel.h>\n#include <kernel_internal.h>\n\nstatic K_KERNEL_STACK_DEFINE(sys_work_q_stack,\n\t\t\t     CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE);\n\nstruct k_work_q k_sys_work_q;\n\nstatic void sys_work_q_init(void)\n{", "fixed": " * System workqueue.\n */\n\n#include <zephyr/kernel.h>\n#include <kernel_internal.h>\n\n#ifdef CONFIG_MISRA_2012\nstatic K_KERNEL_STACK_DEFINE(sys_work_q_stack,\n#else\nK_KERNEL_STACK_DEFINE(sys_work_q_stack,\n#endif\n\t\t\t     CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE);\n\nstruct k_work_q k_sys_work_q;\n\nstatic void sys_work_q_init(void)\n{", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 6, "compile_errors_after": 6, "lines_changed": 11}, "ai": {"label": "B", "note": "adds #ifdef CONFIG_MISRA_2012 variants that drop static; 8.2 not addressed"}}, {"id": "S28", "case_id": "lwip:src/include/lwip/arch.h:373:misra-c2012-20.7", "repo": "lwip", "file": "src/include/lwip/arch.h", "line": 373, "start": 367, "tool": "cppcheck-misra", "rule_id": "misra-c2012-20.7", "rule": "MISRA C:2012 Rule 20.7", "message": "", "hint": "macro parameters used in expressions should be in parentheses", "original": "#ifdef __DOXYGEN__\n#define PACK_STRUCT_USE_INCLUDES\n#endif\n\n/** Eliminates compiler warning about unused arguments (GCC -Wextra -Wunused). */\n#ifndef LWIP_UNUSED_ARG\n#define LWIP_UNUSED_ARG(x) (void)x\n#endif /* LWIP_UNUSED_ARG */\n\n/** LWIP_PROVIDE_ERRNO==1: Let lwIP provide ERRNO values and the 'errno' variable.\n * If this is disabled, cc.h must either define 'errno', include <errno.h>,\n * define LWIP_ERRNO_STDINCLUDE to get <errno.h> included or\n * define LWIP_ERRNO_INCLUDE to <errno.h> or equivalent.", "fixed": "#ifdef __DOXYGEN__\n#define PACK_STRUCT_USE_INCLUDES\n#endif\n\n/** Eliminates compiler warning about unused arguments (GCC -Wextra -Wunused). */\n#ifndef LWIP_UNUSED_ARG\n#define LWIP_UNUSED_ARG(x) ((void)(x))\n#endif /* LWIP_UNUSED_ARG */\n\n/** LWIP_PROVIDE_ERRNO==1: Let lwIP provide ERRNO values and the 'errno' variable.\n * If this is disabled, cc.h must either define 'errno', include <errno.h>,\n * define LWIP_ERRNO_STDINCLUDE to get <errno.h> included or\n * define LWIP_ERRNO_INCLUDE to <errno.h> or equivalent.", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 1}, "ai": {"label": "C", "note": "((void)(x)) parenthesizes the macro parameter"}}, {"id": "S29", "case_id": "mcuboot:boot/bootutil/include/bootutil/fault_injection_hardening.h:336:misra-c2012-20.7", "repo": "mcuboot", "file": "boot/bootutil/include/bootutil/fault_injection_hardening.h", "line": 336, "start": 330, "tool": "cppcheck-misra", "rule_id": "misra-c2012-20.7", "rule": "MISRA C:2012 Rule 20.7", "message": "", "hint": "macro parameters used in expressions should be in parentheses", "original": "#endif\n\n/* FIH return changes the state of the internal state machine. If you do a\n * FIH_CALL then you need to do a FIH_RET else the state machine will detect\n * tampering and panic.\n */\n#define FIH_RET(ret) \\\n    do { \\\n        FIH_CFI_PRERET; \\\n        return ret; \\\n    } while (0)", "fixed": "#endif\n\n/* FIH return changes the state of the internal state machine. If you do a\n * FIH_CALL then you need to do a FIH_RET else the state machine will detect\n * tampering and panic.\n */\n#define FIH_RET(ret) \\\n    do { \\\n        FIH_CFI_PRERET; \\\n        return (ret); \\\n    } while (0)", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 3}, "ai": {"label": "C", "note": "parenthesizes the macro argument"}}, {"id": "S30", "case_id": "stm32_hal:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_tim_template.c:57:misra-c2012-12.3", "repo": "stm32_hal", "file": "Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_timebase_tim_template.c", "line": 57, "start": 51, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.3", "rule": "MISRA C:2012 Rule 12.3", "message": "", "hint": "the comma operator should not be used (incl. several declarators in one declaration)", "original": "  * @param  TickPriority Tick interrupt priority.\n  * @retval HAL status\n  */\nHAL_StatusTypeDef HAL_InitTick (uint32_t TickPriority)\n{\n  RCC_ClkInitTypeDef    clkconfig;\n  uint32_t              uwTimclock, uwAPB1Prescaler = 0U;\n  uint32_t              uwPrescalerValue = 0U;\n  uint32_t              pFLatency;\n  HAL_StatusTypeDef     status;\n\n  /* Enable TIM6 clock */\n  __HAL_RCC_TIM6_CLK_ENABLE();", "fixed": "  * @param  TickPriority Tick interrupt priority.\n  * @retval HAL status\n  */\nHAL_StatusTypeDef HAL_InitTick (uint32_t TickPriority)\n{\n  RCC_ClkInitTypeDef    clkconfig;\n  uint32_t              uwTimclock;\n  uint32_t              uwAPB1Prescaler = 0U;\n  uint32_t              uwPrescalerValue = 0U;\n  uint32_t              pFLatency;\n  HAL_StatusTypeDef     status;\n\n  /* Enable TIM6 clock */\n  __HAL_RCC_TIM6_CLK_ENABLE();", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 8}, "ai": {"label": "C", "note": "splits the declaration into two"}}, {"id": "S31", "case_id": "zephyr:include/zephyr/sys/cbprintf.h:165:bugprone-macro-parentheses", "repo": "zephyr", "file": "include/zephyr/sys/cbprintf.h", "line": 165, "start": 159, "tool": "clang-tidy", "rule_id": "bugprone-macro-parentheses", "rule": "bugprone-macro-parentheses", "message": "macro argument should be enclosed in parentheses", "hint": "", "original": " *\n * Runtime algorithm (address analysis) is skipped for those strings.\n *\n * @param n Number of string arguments considered as read-only.\n */\n#define CBPRINTF_PACKAGE_FIRST_RO_STR_CNT(n) \\\n\t(n << Z_CBPRINTF_PACKAGE_FIRST_RO_STR_OFFSET)\n\n/** @brief Get number of first format string arguments which are known to be read-only\n * string.\n */\n#define Z_CBPRINTF_PACKAGE_FIRST_RO_STR_CNT_GET(flags) \\\n\t(((flags) >> Z_CBPRINTF_PACKAGE_FIRST_RO_STR_OFFSET) & Z_CBPRINTF_PACKAGE_FIRST_RO_STR_MASK)", "fixed": "*\n * Runtime algorithm (address analysis) is skipped for those strings.\n *\n * @param n Number of string arguments considered as read-only.\n */\n#define CBPRINTF_PACKAGE_FIRST_RO_STR_CNT(n) \\\n\t((n) << Z_CBPRINTF_PACKAGE_FIRST_RO_STR_OFFSET)\n\n/** @brief Get number of first format string arguments which are known to be read-only\n * string.\n */\n#define Z_CBPRINTF_PACKAGE_FIRST_RO_STR_CNT_GET(flags) \\\n\t(((flags) >> Z_CBPRINTF_PACKAGE_FIRST_RO_STR_OFFSET) & Z_CBPRINTF_PACKAGE_FIRST_RO_STR_MASK)", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "C", "note": "parenthesizes the macro argument n"}}, {"id": "S32", "case_id": "mbedtls:library/ssl_msg.c:164:misra-c2012-20.5", "repo": "mbedtls", "file": "library/ssl_msg.c", "line": 164, "start": 158, "tool": "cppcheck-misra", "rule_id": "misra-c2012-20.5", "rule": "MISRA C:2012 Rule 20.5", "message": "", "hint": "#undef should not be used", "original": "    /* Now compute HASH(okey + inner_hash) */\n    PSA_CHK(psa_hash_setup(&operation, hash_alg));\n    PSA_CHK(psa_hash_update(&operation, key_buf, block_size));\n    PSA_CHK(psa_hash_update(&operation, output, hash_size));\n    PSA_CHK(psa_hash_finish(&operation, output, hash_size, &hash_length));\n\n#undef PSA_CHK\n\ncleanup:\n    mbedtls_platform_zeroize(key_buf, MAX_HASH_BLOCK_LENGTH);\n    mbedtls_platform_zeroize(aux_out, PSA_HASH_MAX_SIZE);\n\n    psa_hash_abort(&operation);", "fixed": "    /* Now compute HASH(okey + inner_hash) */\n    PSA_CHK(psa_hash_setup(&operation, hash_alg));\n    PSA_CHK(psa_hash_update(&operation, key_buf, block_size));\n    PSA_CHK(psa_hash_update(&operation, output, hash_size));\n    PSA_CHK(psa_hash_finish(&operation, output, hash_size, &hash_length));\n\n#define PSA_CHK(expr) ((expr) == PSA_SUCCESS ? (void)0 : (fprintf(stderr, \"Error at %s:%d\\n\", __FILE__, __LINE__), abort()))\n\ncleanup:\n    mbedtls_platform_zeroize(key_buf, MAX_HASH_BLOCK_LENGTH);\n    mbedtls_platform_zeroize(aux_out, PSA_HASH_MAX_SIZE);\n\n    psa_hash_abort(&operation);", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 1}, "ai": {"label": "B", "note": "replaces #undef by a redefinition of the macro (fprintf/abort)"}}, {"id": "S33", "case_id": "tinyusb:src/common/tusb_fifo.h:119:misra-c2012-12.3", "repo": "tinyusb", "file": "src/common/tusb_fifo.h", "line": 119, "start": 113, "tool": "cppcheck-misra", "rule_id": "misra-c2012-12.3", "rule": "MISRA C:2012 Rule 12.3", "message": "", "hint": "the comma operator should not be used (incl. several declarators in one declaration)", "original": "} tu_fifo_t;\n\ntypedef struct {\n  struct {\n    uint16_t len; // length\n    uint8_t *ptr; // buffer pointer\n  } linear, wrapped;\n} tu_fifo_buffer_info_t;\n\n// Access mode for hardware fifo read/write\ntypedef struct {\n  uint8_t   data_stride;\n  uintptr_t param;", "fixed": "  } tu_fifo_t;\n\ntypedef struct {\n  struct {\n    uint16_t len; // length\n    uint8_t *ptr; // buffer pointer\n  } linear;\n  struct {\n    uint16_t len; // length\n    uint8_t *ptr; // buffer pointer\n  } wrapped;\n} tu_fifo_buffer_info_t;\n\n// Access mode for hardware fifo read/write\ntypedef struct {\n  uint8_t   data_stride;\n  uintptr_t param;", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 12}, "ai": {"label": "C", "note": "anonymous struct split in two; members are never assigned to each other (checked in the repo)"}}, {"id": "S34", "case_id": "cmsis_rtx:CMSIS/Core/Include/cmsis_gcc.h:391:misra-c2012-17.8", "repo": "cmsis_rtx", "file": "CMSIS/Core/Include/cmsis_gcc.h", "line": 391, "start": 385, "tool": "cppcheck-misra", "rule_id": "misra-c2012-17.8", "rule": "MISRA C:2012 Rule 17.8", "message": "", "hint": "", "original": "     (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1))    )\n   __ASM (\"rbit %0, %1\" : \"=r\" (result) : \"r\" (value) );\n#else\n  uint32_t s = (4U /*sizeof(v)*/ * 8U) - 1U; /* extra shift needed at end */\n\n  result = value;                      /* r will be reversed bits of v; first get LSB of v */\n  for (value >>= 1U; value != 0U; value >>= 1U)\n  {\n    result <<= 1U;\n    result |= value & 1U;\n    s--;\n  }\n  result <<= s;                        /* shift when v's highest bits are zero */", "fixed": "(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1))    )\n   __ASM (\"rbit %0, %1\" : \"=r\" (result) : \"r\" (value) );\n#else\n  uint32_t s = (4U /*sizeof(v)*/ * 8U) - 1U; /* extra shift needed at end */\n\n  result = value;                      /* r will be reversed bits of v; first get LSB of v */\n  for (uint32_t temp = value >> 1U; temp != 0U; temp >>= 1U)\n  {\n    result <<= 1U;\n    result |= temp & 1U;\n    s--;\n  }\n  result <<= s;                        /* shift when v's highest bits are zero */", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 52, "compile_errors_after": 52, "lines_changed": 3}, "ai": {"label": "C", "note": "loop uses a new temp variable instead of modifying the parameter; same result (value is not used after the loop)"}}, {"id": "S35", "case_id": "riot:core/lib/clist.c:69:bugprone-branch-clone", "repo": "riot", "file": "core/lib/clist.c", "line": 69, "start": 63, "tool": "clang-tidy", "rule_id": "bugprone-branch-clone", "rule": "bugprone-branch-clone", "message": "repeated branch body in conditional chain", "hint": "", "original": "            qsize = insize;\n\n            /* now we have two lists; merge them */\n            while (psize > 0 || (qsize > 0 && q)) {\n\n                /* decide whether next element of merge comes from p or q */\n                if (psize == 0) {\n                    /* p is empty; e must come from q. */\n                    e = q; q = q->next; qsize--;\n                    if (q == oldhead) {\n                        q = NULL;\n                    }\n                }", "fixed": "qsize = insize;\n\n            /* now we have two lists; merge them */\n            while (psize > 0 || (qsize > 0 && q)) {\n\n                /* decide whether next element of merge comes from p or q */\n                if (psize > 0) {\n                    e = p; p = p->next; psize--;\n                    if (p == oldhead) {\n                        p = NULL;\n                    }\n                } else {\n                    e = q; q = q->next; qsize--;\n                    if (q == oldhead) {\n                        q = NULL;\n                    }\n                }", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 12}, "ai": {"label": "B", "note": "rewrites the merge branch logic (drops the p/q comparison path)"}}, {"id": "S36", "case_id": "lwip:src/core/mem.c:857:bugprone-too-small-loop-variable", "repo": "lwip", "file": "src/core/mem.c", "line": 857, "start": 851, "tool": "clang-tidy", "rule_id": "bugprone-too-small-loop-variable", "rule": "bugprone-too-small-loop-variable", "message": "loop variable has narrower type 'mem_size_t' than iteration's upper bound 'unsigned int'", "hint": "", "original": "    local_mem_free_count = 0;\n#endif /* LWIP_ALLOW_MEM_FREE_FROM_OTHER_CONTEXT */\n\n    /* Scan through the heap searching for a free block that is big enough,\n     * beginning with the lowest free block.\n     */\n    for (ptr = mem_to_ptr(lfree); ptr < MEM_SIZE_ALIGNED - size;\n         ptr = ptr_to_mem(ptr)->next) {\n      mem = ptr_to_mem(ptr);\n#if LWIP_ALLOW_MEM_FREE_FROM_OTHER_CONTEXT\n      mem_free_count = 0;\n      LWIP_MEM_ALLOC_UNPROTECT();\n      /* allow mem_free or mem_trim to run */", "fixed": "local_mem_free_count = 0;\n#endif /* LWIP_ALLOW_MEM_FREE_FROM_OTHER_CONTEXT */\n\n    /* Scan through the heap searching for a free block that is big enough,\n     * beginning with the lowest free block.\n     */\n    for (ptr = mem_to_ptr(lfree); ptr < (mem_size_t)(MEM_SIZE_ALIGNED - size);\n         ptr = ptr_to_mem(ptr)->next) {\n      mem = ptr_to_mem(ptr);\n#if LWIP_ALLOW_MEM_FREE_FROM_OTHER_CONTEXT\n      mem_free_count = 0;\n      LWIP_MEM_ALLOC_UNPROTECT();\n      /* allow mem_free or mem_trim to run */", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "C", "note": "casts the loop bound to mem_size_t; same behaviour as long as MEM_SIZE fits mem_size_t (lwIP sizes it so); silences rather than restructures"}}, {"id": "S37", "case_id": "nuttx:sched/init/nx_start.c:567:bugprone-multi-level-implicit-pointer-conversion", "repo": "nuttx", "file": "sched/init/nx_start.c", "line": 567, "start": 561, "tool": "clang-tidy", "rule_id": "bugprone-multi-level-implicit-pointer-conversion", "rule": "bugprone-multi-level-implicit-pointer-conversion", "message": "multilevel pointer conversion from 'void *' to 'struct tcb_s **', please use explicit cast", "hint": "", "original": "  i = 1 << LOG2_CEIL(CONFIG_PID_INITIAL_COUNT);\n  while (i <= CONFIG_SMP_NCPUS)\n    {\n      i <<= 1;\n    }\n\n  g_pidhash = kmm_zalloc(sizeof(*g_pidhash) * i);\n  DEBUGASSERT(g_pidhash);\n\n  g_npidhash = i;\n\n  /* IDLE Group Initialization **********************************************/", "fixed": "i = 1 << LOG2_CEIL(CONFIG_PID_INITIAL_COUNT);\n  while (i <= CONFIG_SMP_NCPUS)\n    {\n      i <<= 1;\n    }\n\n  g_pidhash = (struct tcb_s **)kmm_zalloc(sizeof(*g_pidhash) * i);\n  DEBUGASSERT(g_pidhash);\n\n  g_npidhash = i;\n\n  /* IDLE Group Initialization **********************************************/", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 3}, "ai": {"label": "C", "note": "explicit cast of kmm_zalloc result"}}, {"id": "S38", "case_id": "mbedtls:library/mps_reader.c:400:constVariablePointer", "repo": "mbedtls", "file": "library/mps_reader.c", "line": 400, "start": 394, "tool": "cppcheck", "rule_id": "constVariablePointer", "rule": "constVariablePointer", "message": "Variable 'frag' can be declared as pointer to const", "hint": "", "original": "    MBEDTLS_MPS_TRACE_RETURN(0);\n}\n\nint mbedtls_mps_reader_reclaim(mbedtls_mps_reader *rd,\n                               int *paused)\n{\n    unsigned char *frag, *acc;\n    mbedtls_mps_size_t pending, commit;\n    mbedtls_mps_size_t acc_len, frag_offset, frag_len;\n    MBEDTLS_MPS_TRACE_INIT(\"mbedtls_mps_reader_reclaim\");\n\n    if (paused != NULL) {\n        *paused = 0;", "fixed": "MBEDTLS_MPS_TRACE_RETURN(0);\n}\n\nint mbedtls_mps_reader_reclaim(mbedtls_mps_reader *rd,\n                               int *paused)\n{\n    const unsigned char *frag, *acc;\n    mbedtls_mps_size_t pending, commit;\n    mbedtls_mps_size_t acc_len, frag_offset, frag_len;\n    MBEDTLS_MPS_TRACE_INIT(\"mbedtls_mps_reader_reclaim\");\n\n    if (paused != NULL) {\n        *paused = 0;", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "B", "note": "makes both frag and acc const; only frag was reported, acc is written later (reclaim copies into the accumulator)"}}, {"id": "S39", "case_id": "contiki_ng:os/net/ipv6/tcpip.h:341:misra-c2012-8.2", "repo": "contiki_ng", "file": "os/net/ipv6/tcpip.h", "line": 341, "start": 335, "tool": "cppcheck-misra", "rule_id": "misra-c2012-8.2", "rule": "MISRA C:2012 Rule 8.2", "message": "", "hint": "", "original": "void tcpip_input(void);\n\n/**\n * \\brief Output packet to layer 2\n * The eventual parameter is the MAC address of the destination.\n */\nuint8_t tcpip_output(const uip_lladdr_t *);\n\n/**\n * \\brief This function does address resolution and then calls tcpip_output\n */\nvoid tcpip_ipv6_output(void);", "fixed": "void tcpip_input(void);\n\n/**\n * \\brief Output packet to layer 2\n * The eventual parameter is the MAC address of the destination.\n */\nuint8_t tcpip_output(const uip_lladdr_t *lladdr);\n\n/**\n * \\brief This function does address resolution and then calls tcpip_output\n */\nvoid tcpip_ipv6_output(void);", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 2}, "ai": {"label": "C", "note": "parameter name added to the prototype"}}, {"id": "S40", "case_id": "mcuboot:boot/bootutil/include/bootutil/fault_injection_hardening.h:246:bugprone-macro-parentheses", "repo": "mcuboot", "file": "boot/bootutil/include/bootutil/fault_injection_hardening.h", "line": 246, "start": 240, "tool": "clang-tidy", "rule_id": "bugprone-macro-parentheses", "rule": "bugprone-macro-parentheses", "message": "macro argument should be enclosed in parentheses", "hint": "", "original": "fih_int fih_int_encode(int x)\n{\n    return x;\n}\n\n#define FIH_EQ(x, y) (x == y)\n#define FIH_NOT_EQ(x, y) (x != y)\n#define FIH_SET(x, y) x = y\n\n#endif /* FIH_ENABLE_DOUBLE_VARS */\n\n#define FIH_DECLARE(var, val) \\\n    fih_ret FIH_SET(var, val)", "fixed": "fih_int fih_int_encode(int x)\n{\n    return x;\n}\n\n#define FIH_EQ(x, y) ((x) == (y))\n#define FIH_NOT_EQ(x, y) ((x) != (y))\n#define FIH_SET(x, y) ((x) = (y))\n\n#endif /* FIH_ENABLE_DOUBLE_VARS */\n\n#define FIH_DECLARE(var, val) \\\n    fih_ret FIH_SET((var), (val))", "checks": {"target_removed": true, "new_findings": [], "compile_errors_before": 1, "compile_errors_after": 1, "lines_changed": 4}, "ai": {"label": "B", "note": "FIH_SET((var),(val)) inside FIH_DECLARE expands to fih_ret ((var) = (val)): no longer a valid declaration"}}]};
+const ITEMS = DATA.items;
+const BYID = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+const LABELS = DATA.labels;                       // {C:"Correct", ...}
+const LABEL_HELP = {
+  C: "the reported problem is addressed and the program still does the same thing",
+  B: "logic deleted or altered, or it would not compile",
+  N: "the change does not deal with the reported finding (cosmetic, unrelated, nothing)",
+  U: "cannot be decided from the snippet (better than guessing)"
+};
+const STORE = "rq3review:" + DATA.dataset_id;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------------- state, persistence, undo ---------------- */
+let state = {reviewer: "", reviews: {}, last_export: null, last_change: null};
+let undoStack = [], redoStack = [];
+let listFilter = {status: "all", label: "all", q: ""};
+let diffMode = "split";
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.reviews) state = Object.assign(state, s); } catch (e) {}
+try { const p = JSON.parse(localStorage.getItem(STORE + ":ui") || "null"); if (p) { listFilter = Object.assign(listFilter, p.listFilter || {}); diffMode = p.diffMode || diffMode; } } catch (e) {}
+
+let storageOk = true;
+function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); storageOk = true; }
+  catch (e) { storageOk = false; }
+  showSaveStatus();
+}
+function persistUI() { try { localStorage.setItem(STORE + ":ui", JSON.stringify({listFilter, diffMode})); } catch (e) {} }
+function fmtTime(iso) { if (!iso) return ""; const d = new Date(iso); return d.toLocaleString([], {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"}); }
+function showSaveStatus() {
+  const el = $("#savestatus");
+  if (!storageOk) { el.textContent = "Browser storage blocked: export regularly!"; el.className = "status warn"; return; }
+  const unexported = state.last_change && (!state.last_export || state.last_change > state.last_export);
+  el.textContent = state.last_change ? ("Saved " + new Date(state.last_change).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) + (unexported ? " · not exported" : " · exported")) : "";
+  el.title = state.last_export ? "Last export: " + fmtTime(state.last_export) : "Not exported yet";
+  el.className = "status" + (unexported ? " warn" : "");
+  $("#btn-undo").disabled = !undoStack.length;
+  $("#btn-redo").disabled = !redoStack.length;
+}
+const clone = o => o == null ? null : JSON.parse(JSON.stringify(o));
+
+/* change one item's review; merge=true folds rapid typing into one undo step */
+function change(id, patch, merge) {
+  const top = undoStack[undoStack.length - 1];
+  const now = Date.now();
+  if (!(merge && top && top.id === id && top.merge && now - top.t < 2500)) {
+    undoStack.push({id, prev: clone(state.reviews[id] || null), t: now, merge: !!merge});
+    if (undoStack.length > 300) undoStack.shift();
+  } else top.t = now;
+  redoStack = [];
+  const r = Object.assign({}, state.reviews[id] || {}, patch, {updated_at: new Date().toISOString()});
+  state.reviews[id] = r;
+  state.last_change = r.updated_at;
+  persist();
+}
+function applyStep(from, to) {
+  const step = from.pop(); if (!step) return;
+  if (step.all) { to.push({all: true, prev: clone(state.reviews)}); state.reviews = step.prev || {}; }
+  else {
+    to.push({id: step.id, prev: clone(state.reviews[step.id] || null)});
+    if (step.prev) state.reviews[step.id] = step.prev; else delete state.reviews[step.id];
+  }
+  state.last_change = new Date().toISOString();
+  persist(); render();
+  toast(from === undoStack ? "Undone" : "Redone");
+}
+const undo = () => applyStep(undoStack, redoStack);
+const redo = () => applyStep(redoStack, undoStack);
+
+function setLabel(id, lab) {
+  const r = state.reviews[id] || {};
+  if ((r.label || "") === lab) return;
+  const patch = {label: lab || null};
+  if (!r.ai_seen) patch.label_before_ai = lab || null;          // blind label: chosen before the AI review was shown
+  if (lab && !r.ai_seen) patch.ai_seen = true;                   // AI review is revealed once a label is chosen
+  change(id, patch);
+  render();
+}
+
+/* ---------------- C syntax highlighting ---------------- */
+const KW = new Set("auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while _Bool _Static_assert NULL true false".split(" "));
+const TY = new Set("void char short int long float double signed unsigned bool size_t ssize_t ptrdiff_t uintptr_t intptr_t FILE".split(" "));
+function tokenize(line, st) {                       // st.inCom carries /* */ across lines
+  const out = []; let i = 0; const n = line.length;
+  const push = (t, c) => { if (t) out.push({t, c}); };
+  const ppStart = /^\s*#/.test(line) && !st.inCom;
+  while (i < n) {
+    if (st.inCom) {
+      const e = line.indexOf("*/", i);
+      if (e < 0) { push(line.slice(i), "com"); i = n; } else { push(line.slice(i, e + 2), "com"); i = e + 2; st.inCom = false; }
+      continue;
+    }
+    const rest = line.slice(i);
+    let m;
+    if (rest.startsWith("//")) { push(rest, "com"); break; }
+    if (rest.startsWith("/*")) { st.inCom = true; push("/*", "com"); i += 2; continue; }
+    if (ppStart && (m = /^\s*#\s*[A-Za-z_]+/.exec(rest)) && i === 0) { push(m[0], "pp"); i += m[0].length; continue; }
+    if ((m = /^"(?:[^"\\]|\\.)*"?/.exec(rest)) && rest[0] === '"') { push(m[0], "str"); i += m[0].length; continue; }
+    if (rest[0] === "'" && (m = /^'(?:[^'\\]|\\.)*'?/.exec(rest))) { push(m[0], "str"); i += m[0].length; continue; }
+    if ((m = /^(?:0[xX][0-9a-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?)[uUlLfF]*/.exec(rest)) && !/[A-Za-z_0-9]/.test(line[i - 1] || "")) { push(m[0], "num"); i += m[0].length; continue; }
+    if ((m = /^[A-Za-z_]\w*/.exec(rest))) {
+      const w = m[0];
+      push(w, KW.has(w) ? "kw" : (TY.has(w) || /_t$/.test(w)) ? "type" : null);
+      i += w.length; continue;
+    }
+    if ((m = /^\s+/.exec(rest))) { push(m[0], null); i += m[0].length; continue; }
+    push(line[i], null); i++;
+  }
+  return out;
+}
+/* render tokens to HTML, wrapping chars in [ms, me) with <mark> */
+function renderTokens(tokens, ms, me) {
+  let pos = 0, html = "";
+  for (const tk of tokens) {
+    const a = pos, b = pos + tk.t.length;
+    const cuts = [a, b];
+    if (ms != null) { if (ms > a && ms < b) cuts.push(ms); if (me > a && me < b) cuts.push(me); }
+    cuts.sort((x, y) => x - y);
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const s = cuts[k], e = cuts[k + 1]; if (s === e) continue;
+      let piece = esc(tk.t.slice(s - a, e - a));
+      if (tk.c) piece = `<span class="tk-${tk.c}">${piece}</span>`;
+      if (ms != null && s >= ms && e <= me) piece = `<mark class="x">${piece}</mark>`;
+      html += piece;
+    }
+    pos = b;
+  }
+  return html || " ";
+}
+function highlightAll(lines) { const st = {inCom: false}; return lines.map(l => tokenize(l, st)); }
+
+/* ---------------- line diff (indentation-insensitive) ---------------- */
+const norm = s => s.trim().replace(/\s+/g, " ");
+function lineDiff(a, b) {
+  const A = a.map(norm), B = b.map(norm), n = A.length, m = B.length;
+  const L = Array.from({length: n + 1}, () => new Int16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { ops.push(["eq", i++, j++]); }
+    else if (L[i + 1][j] >= L[i][j + 1]) ops.push(["del", i++, null]);
+    else ops.push(["add", null, j++]);
+  }
+  while (i < n) ops.push(["del", i++, null]);
+  while (j < m) ops.push(["add", null, j++]);
+  // pair runs of del + add into "chg" rows
+  const rows = [];
+  for (let k = 0; k < ops.length;) {
+    if (ops[k][0] === "eq") { rows.push({t: "eq", l: ops[k][1], r: ops[k][2]}); k++; continue; }
+    const dels = [], adds = [];
+    while (k < ops.length && ops[k][0] !== "eq") { (ops[k][0] === "del" ? dels : adds).push(ops[k][0] === "del" ? ops[k][1] : ops[k][2]); k++; }
+    const len = Math.max(dels.length, adds.length);
+    for (let q = 0; q < len; q++) {
+      const l = q < dels.length ? dels[q] : null, r = q < adds.length ? adds[q] : null;
+      rows.push({t: l != null && r != null ? "chg" : l != null ? "del" : "add", l, r});
+    }
+  }
+  return rows;
+}
+/* changed span inside a pair of lines (ignoring leading indentation) */
+function changedSpan(a, b) {
+  const la = a.length - a.trimStart().length, lb = b.length - b.trimStart().length;
+  const x = a.slice(la).trimEnd(), y = b.slice(lb).trimEnd();
+  let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
+  let s = 0; while (s < x.length - p && s < y.length - p && x[x.length - 1 - s] === y[y.length - 1 - s]) s++;
+  return [[la + p, la + x.length - s], [lb + p, lb + y.length - s]];
+}
+
+/* ---------------- views ---------------- */
+const statusOf = id => (state.reviews[id] && state.reviews[id].label) ? "done" : "todo";
+function counts() {
+  const c = {done: 0, C: 0, B: 0, N: 0, U: 0, comments: 0, agree: 0, agreeN: 0};
+  for (const it of ITEMS) {
+    const r = state.reviews[it.id]; if (!r) continue;
+    if (r.comment && r.comment.trim()) c.comments++;
+    if (!r.label) continue;
+    c.done++; c[r.label]++;
+    const blind = r.label_before_ai || r.label;
+    if (blind !== "U") { c.agreeN++; if ((blind === "C") === (it.ai.label === "C")) c.agree++; }
+  }
+  return c;
+}
+const SHORT = {C: "Correct", B: "Broken", N: "Not addressed", U: "Unsure"};
+function chipShort(lab) { return lab ? `<span class="chip ${lab}" title="${esc(LABELS[lab])}"><span class="dot"></span>${lab} · ${SHORT[lab]}</span>` : `<span class="hint">–</span>`; }
+function chip(lab) { return lab ? `<span class="chip ${lab}"><span class="dot"></span>${lab} · ${esc(LABELS[lab])}</span>` : `<span class="hint">–</span>`; }
+
+function renderList() {
+  const c = counts(), N = ITEMS.length, pct = Math.round(100 * c.done / N);
+  const seg = k => `<i style="width:${100 * c[k] / Math.max(1, c.done)}%;background:var(--${k.toLowerCase()})" title="${k}: ${c[k]}"></i>`;
+  const tile = (k, v, s, extra = "") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${extra}</div>`;
+  const q = listFilter.q.trim().toLowerCase();
+  const rows = ITEMS.filter(it => {
+    const r = state.reviews[it.id] || {};
+    if (listFilter.status !== "all" && statusOf(it.id) !== listFilter.status) return false;
+    if (listFilter.label !== "all" && (r.label || "") !== listFilter.label) return false;
+    if (q && !(`${it.id} ${it.repo} ${it.file} ${it.rule} ${it.rule_id} ${r.comment || ""}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const pressed = v => `aria-pressed="${listFilter.status === v}"`;
+  $("#app").innerHTML = `
+  <section class="tiles" aria-label="Progress">
+    ${tile("Reviewed", `${c.done}<span class="hint" style="font-size:15px"> / ${N}</span>`, `${pct}% done · ${N - c.done} to go`, `<div class="prog"><i style="width:${pct}%"></i></div>`)}
+    ${tile("Correct (C)", c.C, "fix is right")}
+    ${tile("Broken (B)", c.B, "behaviour changed")}
+    ${tile("Not addressed (N)", c.N, "finding not fixed")}
+    ${tile("Unsure (U)", c.U, "cannot decide")}
+    ${tile("Your labels", c.done ? "" : "–", c.done ? `C ${c.C} · B ${c.B} · N ${c.N} · U ${c.U}` : "no labels yet",
+      c.done ? `<div class="stack">${["C","B","N","U"].map(seg).join("")}</div>` : "")}
+    ${tile("Agreement with AI", c.agreeN ? Math.round(100 * c.agree / c.agreeN) + "%" : "–", c.agreeN ? `${c.agree} of ${c.agreeN} (correct vs not; your first label)` : "after your first labels")}
+  </section>
+  <section class="panel">
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Status">
+        <button data-st="all" ${pressed("all")}>All ${N}</button><button data-st="todo" ${pressed("todo")}>To do ${N - c.done}</button><button data-st="done" ${pressed("done")}>Reviewed ${c.done}</button>
+      </div>
+      <select id="f-label" aria-label="Filter by your label">
+        <option value="all">Any label</option>${["C","B","N","U"].map(k => `<option value="${k}" ${listFilter.label === k ? "selected" : ""}>${k} · ${LABELS[k]}</option>`).join("")}
+      </select>
+      <input id="f-q" type="search" placeholder="Search project, file, rule, comment…" value="${esc(listFilter.q)}" aria-label="Search">
+      <span class="grow"></span>
+      <button class="btn" id="btn-next-todo" ${c.done === N ? "disabled" : ""}>Next to review →</button>
+    </div>
+    <div class="tablewrap">
+    ${rows.length ? `<table><thead><tr><th>#</th><th>Project</th><th>Location</th><th>Rule</th><th>Status</th><th>Your label</th><th class="hide-sm">Comment</th></tr></thead><tbody>
+      ${rows.map(it => { const r = state.reviews[it.id] || {}; return `<tr data-id="${it.id}" tabindex="0">
+        <td class="mono">${it.id}</td><td>${esc(it.repo)}</td><td class="loc mono" title="${esc(it.file)}:${it.line}">${esc(it.file)}:${it.line}</td>
+        <td><code>${esc(it.rule)}</code></td>
+        <td>${statusOf(it.id) === "done" ? '<span class="chip done"><span class="dot"></span>Reviewed</span>' : '<span class="chip todo">To do</span>'}</td>
+        <td>${chipShort(r.label)}</td><td class="hide-sm hint">${r.comment && r.comment.trim() ? esc(r.comment.trim().slice(0, 60)) + (r.comment.trim().length > 60 ? "…" : "") : ""}</td></tr>`; }).join("")}
+      </tbody></table>` : `<div class="empty">No findings match the filter.</div>`}
+    </div>
+  </section>`;
+  $("#app").querySelectorAll("[data-st]").forEach(b => b.onclick = () => { listFilter.status = b.dataset.st; persistUI(); render(); });
+  $("#f-label").onchange = e => { listFilter.label = e.target.value; persistUI(); render(); };
+  const fq = $("#f-q");
+  fq.oninput = e => { listFilter.q = e.target.value; persistUI(); const p = fq.selectionStart; render(); const g = $("#f-q"); g.focus(); g.setSelectionRange(p, p); };
+  $("#app").querySelectorAll("tbody tr").forEach(tr => {
+    tr.onclick = () => go(tr.dataset.id);
+    tr.onkeydown = e => { if (e.key === "Enter") go(tr.dataset.id); };
+  });
+  const nt = $("#btn-next-todo"); if (nt) nt.onclick = () => { const t = ITEMS.find(it => statusOf(it.id) === "todo"); if (t) go(t.id); };
+}
+
+function renderDiff(it) {
+  const a = it.original.split("\n"), b = it.fixed.split("\n");
+  const ha = highlightAll(a), hb = highlightAll(b);
+  const rows = lineDiff(a, b);
+  const flagIdx = it.line - it.start;                         // 0-based index of the flagged line
+  const lnA = i => it.start + i, lnB = j => it.start + j;     // fixed snippet replaces the same file lines
+  if (diffMode === "split") {
+    return `<table class="diff"><colgroup><col class="lnc"><col><col class="lnc"><col></colgroup>
+      <thead><tr><th colspan="2">Original code </th><th colspan="2" class="mid">Fixed code <span class="hint">(proposed)</span></th></tr></thead><tbody>
+      ${rows.map(rw => {
+        let sa = null, sb = null;
+        if (rw.t === "chg") [sa, sb] = changedSpan(a[rw.l], b[rw.r]);
+        const L = rw.l != null ? renderTokens(ha[rw.l], sa && sa[0], sa && sa[1]) : "";
+        const R = rw.r != null ? renderTokens(hb[rw.r], sb && sb[0], sb && sb[1]) : "";
+        const flag = rw.l === flagIdx ? " flag" : "";
+        return `<tr class="${rw.t}${flag}"><td class="ln l">${rw.l != null ? lnA(rw.l) : ""}</td><td class="code l">${L}</td>
+          <td class="ln r sep">${rw.r != null ? lnB(rw.r) : ""}</td><td class="code r">${R}</td></tr>`;
+      }).join("")}</tbody></table>`;
+  }
+  // unified
+  const out = [];
+  for (const rw of rows) {
+    let sa = null, sb = null;
+    if (rw.t === "chg") [sa, sb] = changedSpan(a[rw.l], b[rw.r]);
+    const flag = rw.l === flagIdx ? " flag" : "";
+    if (rw.t === "eq") out.push(`<tr class="eq${flag}"><td class="ln l">${lnA(rw.l)}</td><td class="ln">${lnB(rw.r)}</td><td class="sign">&nbsp;</td><td class="code l">${renderTokens(ha[rw.l])}</td></tr>`);
+    if (rw.l != null && rw.t !== "eq") out.push(`<tr class="u-del${flag}"><td class="ln l">${lnA(rw.l)}</td><td class="ln"></td><td class="sign">−</td><td class="code l">${renderTokens(ha[rw.l], sa && sa[0], sa && sa[1])}</td></tr>`);
+    if (rw.r != null && rw.t !== "eq") out.push(`<tr class="u-add"><td class="ln"></td><td class="ln r">${lnB(rw.r)}</td><td class="sign">+</td><td class="code r">${renderTokens(hb[rw.r], sb && sb[0], sb && sb[1])}</td></tr>`);
+  }
+  return `<table class="diff"><colgroup><col class="lnc"><col class="lnc"><col style="width:18px"><col></colgroup><tbody>${out.join("")}</tbody></table>`;
+}
+
+function renderDetail(id) {
+  const it = BYID[id]; if (!it) { go(null); return; }
+  const idx = ITEMS.indexOf(it), r = state.reviews[id] || {};
+  const prev = ITEMS[idx - 1], next = ITEMS[idx + 1];
+  const ck = it.checks;
+  const nf = ck.new_findings && ck.new_findings.length ? ck.new_findings.join(", ") : "none";
+  const aiShown = !!r.ai_seen;
+  $("#app").innerHTML = `
+  <div class="dhead">
+    <button class="btn" id="d-back" title="Back to list (L)">← List</button>
+    <button class="btn" id="d-prev" ${prev ? "" : "disabled"} title="Previous (←)">‹ Prev</button>
+    <button class="btn" id="d-next" ${next ? "" : "disabled"} title="Next (→)">Next ›</button>
+    <h2 class="mono">${it.id}</h2><span class="pos">${idx + 1} of ${ITEMS.length}</span>
+    ${statusOf(id) === "done" ? chip(r.label) : '<span class="chip todo">To do</span>'}
+  </div>
+  <section class="panel finding">
+    <div class="row"><span class="rule">${esc(it.rule)}</span><span class="meta">${esc(it.tool)}</span>
+      <span class="meta">project <b>${esc(it.repo)}</b></span><span class="meta mono">${esc(it.file)}:${it.line}</span></div>
+    ${it.message ? `<div class="msg">${esc(it.message)}</div>` : ""}
+    ${it.hint ? `<div class="msg"><span class="hint">Rule in short (our paraphrase, not the official text):</span> ${esc(it.hint)}</div>` : ""}
+    <div class="checks" aria-label="Automatic checks">
+      <span class="check">automatic verifier: <b>passed</b></span>
+      <span class="check">finding removed: <b>${ck.target_removed ? "yes" : "no"}</b></span>
+      <span class="check">new findings: <b>${esc(nf)}</b></span>
+      <span class="check">compile errors before → after: <b>${ck.compile_errors_before ?? "?"} → ${ck.compile_errors_after ?? "?"}</b></span>
+      <span class="check">lines changed: <b>${ck.lines_changed}</b></span>
+    </div>
+  </section>
+  <section class="panel codepanel">
+    <div class="codehead"><span class="t">Code</span>
+      <div class="seg" role="group" aria-label="Diff layout">
+        <button data-dm="split" aria-pressed="${diffMode === "split"}">Side by side</button><button data-dm="unified" aria-pressed="${diffMode === "unified"}">Unified</button>
+      </div>
+      <span class="grow"></span>
+      <span class="legend"><span><i style="background:var(--del-bg)"></i>removed / changed</span><span><i style="background:var(--add-bg)"></i>added / changed</span>
+      <span><i style="background:var(--n)"></i>flagged line</span><span class="hide-sm">indentation-only changes ignored</span></span>
+    </div>
+    ${renderDiff(it)}
+  </section>
+  <div class="reviewgrid">
+    <section class="panel card" aria-labelledby="yr">
+      <h3 id="yr">Your review</h3>
+      <div class="field"><label for="d-label">Label</label>
+        <select id="d-label"><option value="">— not reviewed —</option>
+        ${["C","B","N","U"].map(k => `<option value="${k}" ${r.label === k ? "selected" : ""}>${k} · ${LABELS[k]}</option>`).join("")}</select>
+        <ul class="labelhelp">${["C","B","N","U"].map(k => `<li><b>${k}</b> ${esc(LABEL_HELP[k])}</li>`).join("")}</ul>
+      </div>
+      <div class="field"><label for="d-comment">Comment <span style="font-weight:400">(optional; helpful for B / N / U)</span></label>
+        <textarea id="d-comment" placeholder="e.g. removes the only call to init()">${esc(r.comment || "")}</textarea></div>
+      ${r.label_before_ai && r.label && r.label_before_ai !== r.label ? `<div class="hint">Your first label (before the AI review) was <b>${r.label_before_ai}</b>; it is kept for the analysis.</div>` : ""}
+    </section>
+    <section class="panel card" aria-labelledby="air">
+      <h3 id="air">AI review</h3>
+      ${aiShown ? `<div class="ai-label">${chip(it.ai.label)}</div><div>${esc(it.ai.note || "")}</div>
+        <p class="hint">Written by an LLM (not by the model that made the fix). Your own judgement counts; disagreeing is useful.</p>`
+      : `<p class="ai-hidden">Hidden until you choose your label, so that it does not influence your judgement.</p>
+         <button class="btn" id="d-reveal">Show anyway</button>`}
+    </section>
+  </div>
+  <div class="foot">
+    <span class="hint">Keys: <span class="kbd">C</span><span class="kbd">B</span><span class="kbd">N</span><span class="kbd">U</span> label · <span class="kbd">←</span><span class="kbd">→</span> navigate · <span class="kbd">F</span> full screen</span>
+    <span class="grow"></span>
+    ${next ? `<button class="btn primary" id="d-save-next">Save &amp; next ›</button>` : `<button class="btn primary" id="d-done">Save &amp; back to list</button>`}
+  </div>`;
+  $("#d-back").onclick = () => go(null);
+  if (prev) $("#d-prev").onclick = () => go(prev.id);
+  if (next) { $("#d-next").onclick = () => go(next.id); $("#d-save-next").onclick = () => { persist(); go(next.id); }; }
+  else $("#d-done").onclick = () => { persist(); go(null); toast("Saved"); };
+  $("#d-label").onchange = e => setLabel(id, e.target.value);
+  $("#d-comment").oninput = e => { change(id, {comment: e.target.value}, true); };
+  $("#app").querySelectorAll("[data-dm]").forEach(b => b.onclick = () => { diffMode = b.dataset.dm; persistUI(); render(); });
+  const rv = $("#d-reveal"); if (rv) rv.onclick = () => { change(id, {ai_seen: true, ai_seen_before_label: !r.label}); render(); };
+}
+
+/* ---------------- routing ---------------- */
+function current() { const m = location.hash.match(/^#\/(\w+)/); return m && BYID[m[1]] ? m[1] : null; }
+function go(id) { location.hash = id ? "#/" + id : "#/"; }
+function render() {
+  const id = current();
+  const y = window.scrollY;
+  if (id) renderDetail(id); else renderList();
+  showSaveStatus();
+  return y;
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+/* ---------------- export / import ---------------- */
+function exportJSON() {
+  const now = new Date().toISOString();
+  const out = {
+    format: "rq3-review-export", version: 1, dataset_id: DATA.dataset_id, reviewer: state.reviewer || "",
+    exported_at: now, n_items: ITEMS.length, n_reviewed: counts().done,
+    reviews: ITEMS.map(it => { const r = state.reviews[it.id] || {};
+      return {id: it.id, case_id: it.case_id, label: r.label || null, label_before_ai: r.label_before_ai || null,
+              comment: r.comment || "", ai_seen: !!r.ai_seen, ai_seen_before_label: !!r.ai_seen_before_label, updated_at: r.updated_at || null}; })
+  };
+  const name = (state.reviewer || "reviewer").trim().replace(/[^\w-]+/g, "_");
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `rq3_review_${name}_${now.slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  state.last_export = now; persist(); toast("Exported " + a.download);
+}
+function importJSON(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    let d; try { d = JSON.parse(fr.result); } catch (e) { alert("This file is not valid JSON."); return; }
+    if (d.format !== "rq3-review-export" || !Array.isArray(d.reviews)) { alert("This is not an export of this review tool."); return; }
+    if (d.dataset_id !== DATA.dataset_id && !confirm("This file belongs to a different item set (" + d.dataset_id + "). Import the matching items anyway?")) return;
+    const got = d.reviews.filter(r => BYID[r.id] && (r.label || (r.comment || "").trim()));
+    if (!confirm(`Import ${got.length} reviews from ${d.reviewer || "unknown"} (exported ${fmtTime(d.exported_at)})?\nThey replace the current reviews of the same items. You can undo this.`)) return;
+    undoStack.push({all: true, prev: clone(state.reviews)}); redoStack = [];
+    for (const r of got) state.reviews[r.id] = {label: r.label, label_before_ai: r.label_before_ai, comment: r.comment || "",
+      ai_seen: !!r.ai_seen, ai_seen_before_label: !!r.ai_seen_before_label, updated_at: r.updated_at || new Date().toISOString()};
+    if (!state.reviewer && d.reviewer) state.reviewer = d.reviewer;
+    state.last_change = new Date().toISOString();
+    persist(); $("#reviewer").value = state.reviewer; render(); toast(`Imported ${got.length} reviews`);
+  };
+  fr.readAsText(file);
+}
+
+/* ---------------- misc UI ---------------- */
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
+function toggleFull() {
+  if (!document.fullscreenElement) (document.documentElement.requestFullscreen || (() => Promise.reject())).call(document.documentElement).catch(() => toast("Full screen not available here"));
+  else document.exitFullscreen();
+}
+function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; try { localStorage.setItem(STORE + ":theme", t || ""); } catch (e) {} }
+try { const t = localStorage.getItem(STORE + ":theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+$("#apptitle").textContent = DATA.title + " · " + ITEMS.length + " fixes";
+$("#reviewer").value = state.reviewer || "";
+$("#reviewer").oninput = e => { state.reviewer = e.target.value; persist(); };
+$("#btn-undo").onclick = undo; $("#btn-redo").onclick = redo;
+$("#btn-save").onclick = () => { if (!state.last_change) state.last_change = new Date().toISOString(); persist(); toast(storageOk ? "Saved in this browser" : "Could not save: please Export JSON"); };
+$("#btn-export").onclick = exportJSON;
+$("#btn-import").onclick = () => $("#file").click();
+$("#file").onchange = e => { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ""; };
+$("#btn-full").onclick = toggleFull;
+$("#btn-theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(dark ? "light" : "dark");
+};
+$("#help-labels").innerHTML = ["C","B","N","U"].map(k => `<li><b>${k} · ${LABELS[k]}</b>: ${esc(LABEL_HELP[k])}</li>`).join("");
+$("#btn-help").onclick = () => $("#help").showModal();
+$("#help-close").onclick = () => $("#help").close();
+
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); $("#btn-save").click(); return; }
+  if (typing) return;
+  if (mod && e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); undo(); return; }
+  if (mod && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) { e.preventDefault(); redo(); return; }
+  if (mod || e.altKey) return;
+  const id = current();
+  if (e.key === "f" || e.key === "F") { toggleFull(); return; }
+  if (e.key === "?") { $("#help").showModal(); return; }
+  if (!id) return;
+  const idx = ITEMS.findIndex(it => it.id === id);
+  if (e.key === "ArrowRight" && ITEMS[idx + 1]) go(ITEMS[idx + 1].id);
+  else if (e.key === "ArrowLeft" && ITEMS[idx - 1]) go(ITEMS[idx - 1].id);
+  else if (e.key === "l" || e.key === "L") go(null);
+  else if ("cbnuCBNU".includes(e.key) && e.key.length === 1) setLabel(id, e.key.toUpperCase());
+});
+window.addEventListener("beforeunload", e => {
+  if (state.last_change && (!state.last_export || state.last_change > state.last_export) && !storageOk) { e.preventDefault(); e.returnValue = ""; }
+});
+
+render();
+if (!state.last_change && !state.reviewer) $("#help").showModal();
+</script>
+</body>
+</html>
