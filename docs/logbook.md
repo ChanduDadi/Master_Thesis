@@ -1741,3 +1741,18 @@ dscoder33b (deepseek-ai/deepseek-coder-33b-instruct) same recipe (a100_80): base
   opposite signs, one seed); the only large, consistent effect is Phi forgetting the untrained CWEs (holdout to chance).
   On the large test set the Qwen/Phi ranking flips with the method (LoRA: Qwen better; full FT: Phi better) -> model differences
   of +-0.03 are within the method/seed noise; report "about equal".
+- (30 Nov) RQ2 human study BUILT: `scripts/rq2/build_human_study.py` -> `results/v3/rq2/human_study/` (sheet.html, ratings_template.csv,
+  INSTRUCTIONS.md; key.jsonl stays here). 60 dev-real violation windows (open source only), blind A/B base Qwen vs ft_qwen_expl_v1
+  (penalty-free generations), A/B balanced 30/30; strata: both flagged 40 (of 52), ft-only 10 (of 107), base-only 10 (of 41), seed 20.
+  Ratings 1-5 correct / clear / useful + preference; analysis `--analyze` (Wilcoxon, sign test, weighted kappa between raters; tested
+  on fake ratings). Raters see the analyzer finding as truth; MISRA: rule number only (our paraphrase not shown, ft explanations are
+  built from it). Limitation: the template style of ft explanations is recognisable, so blinding is partial. Zip to send:
+  results/v3/rq2/rq2_human_study.zip.
+- (30 Nov) RQ3 second annotator (supervisor): `build_spot_check.py --out spot_check_supervisor --n 24 16 --seed 11` -> 40 blind items
+  from the 54 reviewed v2 passes (24 LLM-C, 16 not C; 16 overlap with the first spot check); INSTRUCTIONS.md added.
+  Zip: results/v3/rq3/rq3_second_annotator.zip. Analyse with `--analyze --out spot_check_supervisor`.
+- (30 Nov) Speed: `_auc` in score_eval.auroc_ci and compare_cli now uses mid-ranks (Mann-Whitney) instead of the pairwise matrix:
+  identical values (checked: 0.8071 both ways; paired Phi full-LoRA test +0.038 [+0.025,+0.051] unchanged), 1000 bootstraps on the
+  test split 1.3 s instead of ~7 s; G6 runs in 13 s.
+- (30 Nov) Git: .gitignore added (private/, models/, rebuildable data variants, RQ3 candidate shards, LaTeX build files, zips);
+  cluster repo committed on new branch `alex` (407 files, ~73 MB), remote origin = GitHub Master_Thesis; push needs the user's login.
