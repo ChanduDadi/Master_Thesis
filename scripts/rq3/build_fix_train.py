@@ -7,7 +7,7 @@ For every sampled candidate fix of a TRAIN-file case (results/v3/rq3/fixes_<tag>
      line further than --radius lines from the flagged line are dropped (no edits away from the finding).
   2. cheap filters on the rebuilt window: something changed; structure (braces, #if/#endif, comments)
      unchanged; no new C++ tokens; no identifier of the window lost; ( ) and [ ] balance unchanged.
-  3. full verifier (src.eval.fix_verifier.verify_fix, v2_success) on the rebuilt window.
+  3. full verifier (src.eval.fix_check.fix_verifier.verify_fix, v2_success) on the rebuilt window.
   4. per case keep the passing candidate with the fewest changed lines.
   5. write SFT records {prompt_messages, completion} split 90/10 by file (train / val).
 
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts/rq3"))
 from generate_fixes import issue_text  # noqa: E402
-from src.eval.fix_verifier import (  # noqa: E402
+from src.eval.fix_check.fix_verifier import (  # noqa: E402
     C_KEYWORDS,
     FixCase, build_fix_prompt, cached_analyze, code_only, identifiers, lost_identifiers, read_lines, lost_window_identifiers, new_cxx_tokens,
     structure_changes, verify_fix,

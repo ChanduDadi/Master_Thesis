@@ -1,6 +1,6 @@
 """RQ5 part A: static analyzers vs LLMs on Juliet snippets (ground truth independent of the tools).
 
-In:  results/v3/rq5/juliet_findings.jsonl (scripts/rq5/analyze_juliet.py), results/v3/scores_<tag>_{holdout,dev}.json
+In:  results/v3/rq5/juliet_findings.jsonl (scripts/rq5/analyze_juliet.py), scores_<tag>_{holdout,dev}.json (results/v3)
 A tool "detects" a sample when it reports a finding that matches the sample's CWE (TARGETED below; the
 id lists were fixed after looking at which ids the tools emit on these snippets, see logbook). Generic
 findings (unusedFunction, const pointer, unsafe-API notes) fire on good and bad code alike and are not counted.
@@ -10,7 +10,6 @@ The LLM "detects" when score >= 0 (the model's own verdict: logit(true) - logit(
 """
 from __future__ import annotations
 
-import collections
 import json
 import sys
 from math import comb
@@ -18,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import wilson  # noqa: E402
+from src.eval.fix_check.fix_verifier import wilson  # noqa: E402
+from src.eval.scoring.score_eval import find_score_file  # noqa: E402
 
 D = ROOT / "results/v3"
 NULLP = {"nullPointer", "nullPointerRedundantCheck", "nullPointerDefaultArg", "ctunullpointer",
@@ -57,7 +57,7 @@ def main() -> None:
     for name, tag in MODELS.items():
         s = {}
         for part in ("holdout", "dev"):
-            s.update({x["sample_id"]: x["score"] for x in json.load(open(D / f"scores_{tag}_{part}.json"))})
+            s.update({x["sample_id"]: x["score"] for x in json.load(open(find_score_file(tag, part)))})
         scores[name] = s
     out = {}
     for part, title in (("holdout", "CWE holdout (CWE369 / CWE476, never trained on)"),

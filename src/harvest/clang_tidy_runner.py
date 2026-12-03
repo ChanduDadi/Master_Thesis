@@ -3,7 +3,7 @@ finding-record shape used by `cppcheck_runner.py`: {file, line, severity, id, me
 
 Usage (CLI):
     python -m src.harvest.clang_tidy_runner --path /content/FreeRTOS-Kernel \
-        --checks "-*,bugprone-*,cert-*,misra-*" --out data/raw/freertos_clangtidy.json
+        --checks "-*,bugprone-*,cert-*,clang-analyzer-*" --out data/raw/freertos_clangtidy.json
 
 Usage (import, e.g. from a Colab cell):
     from src.harvest.clang_tidy_runner import run_clang_tidy

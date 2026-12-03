@@ -16,4 +16,4 @@ source $V/envs/thesis/bin/activate
 export HF_HOME=$V/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1
 cd $V/thesis
 if [ "$ADAPTER" = "none" ]; then AD=(); elif [ "$ADAPTER" = "bf16" ]; then AD=(--no-4bit); else AD=(--adapter "$ADAPTER"); fi
-python -m src.eval.score_cli --model-id "$MODEL" "${AD[@]}" --tag "$TAG" --test data/splits_v3/test.jsonl --out-dir results/v3
+python -m src.eval.scoring.score_cli --model-id "$MODEL" "${AD[@]}" --tag "$TAG" --test data/splits_v3/test.jsonl --out-dir results/v3

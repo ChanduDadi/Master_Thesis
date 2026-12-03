@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts/rq3"))
 from check_windows import norm, strip_comments  # noqa: E402
+from src.eval.scoring.score_eval import find_score_file  # noqa: E402
 
 D = ROOT / "results/v3"
 MODELS = {"Qwen ft s42": "ft_qwen_v3_full1ep", "Qwen ft s43": "ft_qwen_v3_full1ep_s43", "Qwen ft s44": "ft_qwen_v3_full1ep_s44",
@@ -93,7 +94,7 @@ def main() -> None:
         r["_viol"] = str(r["ground_truth_violation"]) == "True"
         r["_tool"] = tool_of(r["source"])
         r["_family"] = family(str(r["ground_truth_rule_id"])) if r["_viol"] else "clean"
-    S = {n: {x["sample_id"]: x["score"] for x in json.load(open(D / f"scores_{t}_dev.json"))} for n, t in MODELS.items()}
+    S = {n: {x["sample_id"]: x["score"] for x in json.load(open(find_score_file(t, "dev")))} for n, t in MODELS.items()}
     qw = [n for n in MODELS if n.startswith("Qwen ft")]
 
     def sc(name, rows):

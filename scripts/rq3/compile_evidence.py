@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import FixCase, apply_patch, read_lines  # noqa: E402
+from src.eval.fix_check.fix_verifier import FixCase, apply_patch, read_lines  # noqa: E402
 
 D = ROOT / "results/v3/rq3"
 REPOS = Path(os.path.expandvars("$HPCVAULT/repos"))

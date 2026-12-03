@@ -17,6 +17,6 @@ cd $V/thesis
 # ADAPTER: none = base model in 4-bit (as always); bf16 = load MODEL (hub id or a fully fine-tuned model dir) in bf16;
 # anything else = LoRA adapter dir on the 4-bit base
 if [ "$ADAPTER" = "none" ]; then AD=(); elif [ "$ADAPTER" = "bf16" ]; then AD=(--no-4bit); else AD=(--adapter "$ADAPTER"); fi
-python -m src.eval.score_cli --model-id "$MODEL" "${AD[@]}" --tag "$TAG" \
+python -m src.eval.scoring.score_cli --model-id "$MODEL" "${AD[@]}" --tag "$TAG" \
   --dev "$DEV" --holdout data/cwe_holdout_v3.jsonl \
   --private private/industrial_eval_v1.jsonl --out-dir results/v3

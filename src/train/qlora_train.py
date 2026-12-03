@@ -1,39 +1,36 @@
-"""First QLoRA fine-tuning run on Phi-4-mini-instruct using the frozen Phase 2
-dataset v1.0 splits, per PLAN.md Phase 3 ("First QLoRA run on Phi-4-mini (smaller,
-faster feedback). Get the pipeline working, not perfect.").
+"""Fine-tuning script for all models of the thesis (PEFT + TRL SFTTrainer).
 
-Deliberately minimal/un-ablated for this first run -- Phase 4 is where the real
-rank/LR/epoch grid lives (PLAN.md Phase 4). This module exists to prove the whole
-pipeline (data -> chat-formatted SFT examples -> QLoRA -> saved adapter) works
-end-to-end before investing in a real sweep.
+Two ways to train:
+  QLoRA (default)   4-bit NF4 base model + LoRA adapter (rank 16, alpha 32, all linear layers, LR 2e-4).
+                    Output: <out-dir>/final_adapter. --no-4bit trains the same LoRA on unquantized weights.
+  --full-ft         ablation: all weights, FSDP over several GPUs (start with torchrun).
+                    Output: <out-dir>/final_model (bf16).
 
-LOSS MASKING: examples are stored as prompt (system + user, with the generation
-prompt) / completion (assistant JSON verdict). TRL computes loss on the completion
-only. The v1/v2-first runs trained on the whole sequence, so >95% of the loss was
-modelling the C code and the 5-token verdict barely moved the weights (v2 adapter
-was near chance on dev).
+What the model learns to answer (--target-mode):
+  verdict   has_violation + rule_id (RQ1; used for all detection models)
+  explain   verdict + explanation (RQ2, data from scripts/rq2/build_explanations.py)
+  fix       a corrected code window (RQ3, data from scripts/rq3/build_fix_train.py)
+  full      verdict + explanation + fixed_code (old default, early runs only)
 
-Usage (import, in Colab, after the Phase 2 splits exist on Drive):
-    from src.train.qlora_train import run_qlora_training
-    run_qlora_training(
-        model_id="microsoft/Phi-4-mini-instruct",
-        train_path=".../data/splits/train.jsonl",
-        val_path=".../data/splits/val.jsonl",
-        out_dir=".../models/adapters/phi4mini_qlora_v1",
-    )
+Recipe of the model study: data/splits_v3/cp_os60x4/train_cp_os60x4.jsonl, --epochs 2 --target-mode verdict
+--seed 42 --max-val-samples 200. The script defaults differ (target mode "full", no seed), so pass them.
 
-Usage (CLI):
-    python -m src.train.qlora_train \\
-        --train-path .../data/splits/train.jsonl \\
-        --val-path .../data/splits/val.jsonl \\
-        --out-dir .../models/adapters/phi4mini_qlora_v1
+LOSS MASKING: examples are stored as prompt (system + user, with the generation prompt) / completion
+(the answer), and the loss is computed on the completion only. The first runs trained on the whole
+sequence: >95% of the loss was modelling the C code and the short verdict barely moved the weights.
+
+Usage on the cluster (from ~/jobs; a rerun with the same run name resumes from the last checkpoint):
+    sbatch --time=05:00:00 $HPCVAULT/thesis/scripts/slurm/train.sbatch <model_id> <run_name> \\
+        --train-path data/splits_v3/cp_os60x4/train_cp_os60x4.jsonl --epochs 2 --target-mode verdict \\
+        --seed 42 --max-val-samples 200
+Full fine-tuning: scripts/slurm/train_full.sbatch.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from src.eval.prompts import SYSTEM_PROMPT
+from src.eval.prompt_and_answer.prompts import SYSTEM_PROMPT
 
 DEFAULT_LORA_RANK = 16
 DEFAULT_LORA_ALPHA = 32
@@ -61,7 +58,7 @@ def _format_chat_example(sample: dict, tokenizer, target_mode: str = "full") -> 
     if target_mode not in ("full", "verdict", "fix", "explain"):
         raise ValueError(f"unknown target_mode {target_mode!r}")
     if target_mode == "fix":
-        # RQ3 fix training: the record carries its own chat prompt (src.eval.fix_verifier.build_fix_prompt)
+        # RQ3 fix training: the record carries its own chat prompt (src.eval.fix_check.fix_verifier.build_fix_prompt)
         # and the verified fixed window as the completion (scripts/rq3/build_fix_train.py).
         return _split_prompt_completion(sample["prompt_messages"], sample["completion"], tokenizer)
     target = {
@@ -262,7 +259,7 @@ def run_qlora_training(
     full_ft: bool = False,
     eval_steps: int | None = None,
 ) -> str:
-    """Run one QLoRA SFT pass over `train_path`, eval on `val_path` each epoch, and
+    """Run one QLoRA SFT pass over `train_path`, eval on `val_path` regularly, and
     save the resulting LoRA adapter (not a merged model -- merging is a later,
     explicit step, see PLAN.md Phase 4) to `out_dir`/final_adapter. Returns that
     adapter path.

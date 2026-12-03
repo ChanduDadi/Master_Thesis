@@ -10,7 +10,7 @@ models/
 
 # ---- data: keep the core v3 sets (train/val/test/dev/holdout + small files),
 #      ignore derived training-set variants that the scripts can rebuild ----
-data/splits_v3/train_*.jsonl
+data/splits_v3/**/train_*.jsonl
 data/ctx15/*.jsonl
 data/rq2/train_expl.jsonl
 data/rq2/val_expl.jsonl

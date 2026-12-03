@@ -1,6 +1,6 @@
 """RQ3 step 4: let a (base or fine-tuned) model propose fixes for the fix cases (GPU).
 
-Prompt: src.eval.fix_verifier.build_fix_prompt (one canonical prompt for all models) on the RAW
+Prompt: src.eval.fix_check.fix_verifier.build_fix_prompt (one canonical prompt for all models) on the RAW
 window (comments kept, so the patch does not silently drop comments/suppressions). For MISRA the
 cppcheck message is only "misra violation (use --rule-texts...)", so it is replaced by the rule
 name ("MISRA C:2012 Rule 10.4"); rule texts are not shipped (licence). The message also names
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import build_fix_prompt, extract_code_block  # noqa: E402
+from src.eval.fix_check.fix_verifier import build_fix_prompt, extract_code_block  # noqa: E402
 
 
 def issue_text(case: dict) -> tuple[str, str]:
@@ -57,7 +57,7 @@ def main() -> None:
     args = ap.parse_args()
 
     import torch
-    from src.eval.run_baseline_eval import _load_model
+    from src.eval.scoring.run_baseline_eval import _load_model
 
     cases = [json.loads(l) for l in open(args.cases)][: args.limit]
     cases = cases[args.shard::args.num_shards]

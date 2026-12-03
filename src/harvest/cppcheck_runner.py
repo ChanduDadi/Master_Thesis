@@ -36,7 +36,7 @@ def run_cppcheck(
     `include_dirs`/`defines` are needed for real embedded codebases (e.g. FreeRTOS) that
     require -I paths (kernel headers, app config, port-specific portmacro.h) and a pinned
     compiler define (e.g. "__GNUC__") to get past their own #error sanity checks -- see
-    notebooks/colab_phase0_setup.ipynb Section 6 for the worked example.
+    src/harvest/repo_configs.py for the values used per repo.
     """
     cmd = ["cppcheck", "--enable=" + enable, "--inconclusive", "--xml", "--xml-version=2"]
     if misra:

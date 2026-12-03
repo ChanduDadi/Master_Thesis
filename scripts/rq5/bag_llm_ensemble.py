@@ -7,8 +7,8 @@ No weights or thresholds are fitted on the evaluated set:
     (both models flag the same number of windows, so their errors are directly comparable).
 Paired bootstrap (2000 resamples) for ensemble - LLM AUROC.
 
-    python scripts/rq5/bag_llm_ensemble.py --bag results/v3/colab/scores_bag_dev.json \
-        --llm results/v3/scores_ft_qwen_v3_full1ep_dev.json [--family real|juliet|all]
+    python scripts/rq5/bag_llm_ensemble.py --bag results/v3/dev/baseline/scores_bag_dev.json \
+        --llm results/v3/dev/original_v3/scores_ft_qwen_v3_full1ep_dev.json [--family real|juliet|all]
 """
 from __future__ import annotations
 

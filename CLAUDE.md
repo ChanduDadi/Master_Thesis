@@ -12,8 +12,21 @@ logistic-regression baseline and static analyzers (cppcheck + MISRA addon, clang
 RQ1 detection, RQ2 explanation quality, RQ3 fix actionability (automatic fix verification — the
 novelty), RQ4 GGUF quantization trade-off, RQ5 LLM vs analyzer complementarity.
 Main metric: AUROC of the verdict-token probability, 95% bootstrap CIs, paired bootstrap for
-comparisons (`src/eval/compare_cli.py`). Judge models on dev real code, the CWE holdout and the
+comparisons (`src/eval/scoring/compare_cli.py`). Judge models on dev real code, the CWE holdout and the
 private set; Juliet scores are optimistic (near-duplicates).
+
+## Status 1 Dec 2026 (read this first; the dated sections further down are history)
+- All training is finished. Study recipe (agreed with the user, Day 41): same QLoRA settings as below, but data
+  `data/splits_v3/cp_os60x4/train_cp_os60x4.jsonl` (clean-label cleaning + contrastive fix pairs + rare-rule oversampling) and
+  `--epochs 2`; run names `<model>_v3_cp_os60x4_2ep`. The 1-epoch `train.jsonl` recipe is the earlier main recipe.
+- RQ1: 19 models / 6 families (1.3B-72B): base ~0.50-0.57 on dev real at every size; fine-tuned 0.77-0.82; size/family
+  hardly matter above 3B. Test split (real n=2,166, `score_test.sbatch`): Qwen 7B LoRA 0.807, Phi-4 14B LoRA 0.783.
+  Full fine-tuning ablation (`--full-ft`, `train_full.sbatch`, `models/full/`): no consistent gain over LoRA; Phi forgets
+  the holdout CWEs. RQ4: GGUF Q8_0-Q4_K_M lossless, Q2_K breaks (Qwen 7B and Phi-4 14B).
+- Waiting for people: RQ2 human study (`results/v3/rq2/human_study/`), RQ3 second annotator (`spot_check_supervisor`).
+- Graphs for the thesis: `notebooks/04_graphs.ipynb` (real code only, no holdout).
+- 1 Dec: the user is learning the whole project part by part (data -> training -> eval -> RQs); explain simply,
+  with code locations. Old Colab GGUF code `src/quantize/` removed (replaced by `scripts/rq4/`).
 
 ## Rules
 - The user is a master's student; explain cluster things simply and go step by step.
@@ -33,10 +46,13 @@ private set; Juliet scores are optimistic (near-duplicates).
   `$HOME=/home/hpc/b195ab/b195ab22` (105 GB, job logs in `~/jobs/`); avoid `$WORK` (shared group quota).
 - Project: `$HPCVAULT/thesis/{src,scripts,data,private,models,results,docs}`.
   Data: `data/splits_v3/{train,val,test}.jsonl`, `data/dev_set_v3.jsonl`, `data/cwe_holdout_v3.jsonl`,
-  `private/industrial_eval_v1.jsonl`. Adapters: `models/adapters/<run>/final_adapter`.
-  Scores: `results/v3/scores_<tag>_{dev,holdout}.json`, private ones in `private/results/`;
-  Colab-era scores (v2 adapters, bag) in `results/v3/colab/` and `private/results/colab/`
-  (bag = `scores_bag_*`; `scores_token_bag_*` is an outdated pre-clean file).
+  `private/industrial_eval_v1.jsonl`. Adapters: `models/adapters/<group>/<run>/final_adapter`
+  (grouped by training data; final study models in `cp_os60x4_2ep/`; new runs land directly in `models/adapters/`).
+  Scores: `results/v3/{dev,holdout,test}/<group>/scores_<tag>_<split>.json`, private ones in `private/results/<group>/`
+  (same groups as the adapters; find one with `score_eval.find_score_file(tag, split)`; new scores land directly in
+  `results/v3/` and `private/results/`);
+  Token-bag baseline: `results/v3/{dev,holdout}/baseline/scores_bag_*` (cannot be rebuilt here, keep). Private scores of
+  the old Colab models: `private/results/colab/`.
 - Env: `source $HPCVAULT/envs/thesis/bin/activate` (uv venv, python 3.12, torch 2.11+cu128,
   transformers 5.22, peft 0.21, trl 1.17, bitsandbytes 0.50). HF cache `$HPCVAULT/hf_cache`
   (both models downloaded); compute nodes are offline (`HF_HUB_OFFLINE=1`).
@@ -78,7 +94,7 @@ lowers the Juliet-only holdout, as in R8).
 - No jobs in flight. Possible next jobs: a third Qwen seed (for the private-set average), RQ3 below.
 
 ## Next: RQ3 (fix verification)
-- `src/eval/fix_verifier.py` is complete (splice fix into the original file, rerun the same analyzer,
+- `src/eval/fix_check/fix_verifier.py` is complete (splice fix into the original file, rerun the same analyzer,
   check finding removed / no new findings / still compiles / not degenerate; controls: identity and
   delete-flagged-line). It needs the real tools and the full original source files.
 - The v3 training data has NO `fixed_code` targets (all empty), so no adapter can produce fixes yet.
@@ -133,7 +149,7 @@ best MISRA 21 std library 0.955, worst MISRA 7 / 8 / 12 (0.58-0.65; need context
 tool agreement; 13/281 clean windows contain a rerun finding and are flagged twice as often (n small). Logbook Day 35.
 Extras DONE: `ranked_combination.py` (holdout: analyzer first then Qwen ft ranking finds 57/59 bugs in 76 inspections vs 47
 analyzer-only; top 10 of the unflagged rest holds 5-8 bugs at base rate 0.30; base models rank the rest at chance);
-`private_view.py` (aggregates in `private/results/rq5_private_view.txt`: ranking ok, verdict flags only 3-18% of
+`private_view.py` (aggregates in `private/results/rq5/rq5_private_view.txt`: ranking ok, verdict flags only 3-18% of
 violations). Cross-cutting: the verdict threshold (score >= 0) does not transfer between code bases / CWEs -> use the
 score as a ranking or calibrate per code base. RQ5 is complete for the chapter.
 
@@ -164,7 +180,7 @@ Next for RQ2: human-study sheet (before 20 Dec), optionally Phi in explain mode 
 Qwen's `generation_config.json` sets repetition_penalty 1.1 (+ top_k 20); `generate()` applies it even with do_sample=False.
 It biases generated verdicts to "true" and discourages copying code. AUROC scores (logits) are NOT affected. Always pass
 `--repetition-penalty 1.0` (default in `generate_explanations.py`; `generate_fixes.py` default still inherits for
-reproducibility of old tags). Files `*.rp11.*` in rq2 are the penalised first run: do not report.
+reproducibility of old tags). (The penalised first RQ2 run, `*.rp11.*`, was deleted on 3 Dec.)
 RQ3 with penalty off (tags `base_qwen_rp1`, `ft_qwen_fix_v1_rp1`, review `manual_review_rp1/`): correct fixes base 18/300 = 0.060,
 r1 adapter 25/300 = 0.083, McNemar 9 vs 2, p = 0.065 (with penalty: 14 vs 29 after one label correction, p = 0.0007).
 The "doubling" holds only under default decoding -> report both; primary setting and a retrain on penalty-free candidates

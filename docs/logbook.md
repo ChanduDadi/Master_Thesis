@@ -1776,3 +1776,10 @@ dscoder33b (deepseek-ai/deepseek-coder-33b-instruct) same recipe (a100_80): base
   ("Show 10 more", "Show all", "Hide"), in side-by-side and unified view; fixed-side line numbers shift by the lines the fix
   adds; highlighting uses the full context (comments across the window edge). Tool now 215 kB; dataset id changed to
   rq3-spot-0925e23343 (browser progress is per dataset id; import of an older export still works after a confirmation).
+
+### Day 51 (1 Dec 2026) - graphs moved to notebook 04
+- New `notebooks/04_graphs.ipynb` (graphs only, real code only, NO holdout anywhere): 1 training-data change (composition,
+  per-rule oversampling, AUROC effect for Qwen 7B), 2 epochs 1-4 (Phi-4 14B: val loss from job logs + AUROC), 3 +-15 vs 13-line
+  windows (538 common dev windows, per MISRA family), 4 main 19-model study (per family + vs size), 5 all LoRA models vs base
+  (dumbbell), 6 full FT vs LoRA (dev / private / test), 7 GGUF quantization (AUROC, size, speed). All cells tested headless.
+- G1-G6 cells removed from notebook 03 (backup of the old 03 in the session scratchpad only).

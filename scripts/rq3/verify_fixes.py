@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import FixCase, FixResult, cached_analyze, summarize, verify_fix  # noqa: E402
+from src.eval.fix_check.fix_verifier import FixCase, FixResult, cached_analyze, summarize, verify_fix  # noqa: E402
 
 CASE_FIELDS = {f.name for f in fields(FixCase)}
 RESULT_FIELDS = {f.name for f in fields(FixResult)}

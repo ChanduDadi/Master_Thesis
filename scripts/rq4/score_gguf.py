@@ -1,7 +1,7 @@
 """RQ4: score a GGUF model with llama.cpp (llama-cpp-python), same prompt and same verdict-token score.
 
 The prompt tokens are built with the HF tokenizer of the merged model (apply_chat_template + '{"has_violation":'),
-exactly as in src/eval/score_eval.py, and fed to llama.cpp as token ids, so only the weights differ between the
+exactly as in src/eval/scoring/score_eval.py, and fed to llama.cpp as token ids, so only the weights differ between the
 HF and GGUF runs. Score = logit(" true") - logit(" false") at the next position.
 Also records wall time per sample (prompt evaluation only, batch 1) on GPU or CPU.
 
@@ -24,9 +24,9 @@ import numpy as np  # noqa: E402
 from llama_cpp import Llama  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
 
-from src.eval.prompts import build_review_prompt  # noqa: E402
-from src.eval.run_baseline_eval import _load_dev_set  # noqa: E402
-from src.eval.score_eval import _decision_token_ids, auroc  # noqa: E402
+from src.eval.prompt_and_answer.prompts import build_review_prompt  # noqa: E402
+from src.eval.scoring.run_baseline_eval import _load_dev_set  # noqa: E402
+from src.eval.scoring.score_eval import _decision_token_ids, auroc  # noqa: E402
 
 SPLITS = (("dev", "data/dev_set_v3.jsonl", "results/v3/rq4"),
           ("holdout", "data/cwe_holdout_v3.jsonl", "results/v3/rq4"),

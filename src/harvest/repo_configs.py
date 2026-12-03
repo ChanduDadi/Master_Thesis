@@ -1,12 +1,11 @@
-"""Per-repo configuration for Phase 2 static-analysis harvesting.
+"""Per-repo configuration for the static-analysis harvest (15 repos).
 
 Each entry describes how to clone a repo and which subdirectories to scan, plus the
 `-I` include paths / `-D` defines needed to get cppcheck/clang-tidy past the repo's
-own header sanity checks (see notebooks/colab_phase0_setup.ipynb Section 6 for why
-this was necessary for FreeRTOS). `scan_paths` are relative to the repo root and are
-deliberately narrow (core RTOS/crypto logic, not board-specific drivers or vendor
-HALs) to keep first-pass runtime and irrelevant-noise findings manageable -- widen
-these once a first real run confirms the paths/defines actually work.
+own header sanity checks (FreeRTOS, for example, stops with #error without them).
+`scan_paths` are relative to the repo root and are deliberately narrow (mostly core
+RTOS/crypto logic) to keep the runtime and the number of irrelevant findings manageable.
+Also used by scripts/rq3 (cloning the repos, fix cases).
 """
 from __future__ import annotations
 
@@ -16,8 +15,8 @@ REPO_CONFIGS: dict[str, dict] = {
         "scan_paths": ["."],
         "include_dirs": ["include", "portable/GCC/ARM_CM3"],
         "defines": ["__GNUC__"],
-        # Needs the official demo FreeRTOSConfig.h downloaded separately (see notebook
-        # Section 6) and added to include_dirs at harvest time -- not a repo-relative
+        # Needs the official demo FreeRTOSConfig.h downloaded separately (repo_harvest.py)
+        # and added to include_dirs at harvest time -- not a repo-relative
         # path, so it's appended by the harvest script, not listed here.
         "extra_config_url": (
             "https://raw.githubusercontent.com/FreeRTOS/FreeRTOS/main/FreeRTOS/Demo/"

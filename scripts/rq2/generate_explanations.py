@@ -1,6 +1,6 @@
 """RQ2 step 2: generate the full review answer (verdict + rule + explanation) for a set of samples (GPU).
 
-Same canonical review prompt as every other evaluation (src.eval.prompts.build_review_prompt), greedy
+Same canonical review prompt as every other evaluation (src.eval.prompt_and_answer.prompts.build_review_prompt), greedy
 decoding, 4-bit NF4, batched with left padding. The raw response is stored; parsing happens later.
 
     python scripts/rq2/generate_explanations.py --model-id Qwen/Qwen2.5-Coder-7B-Instruct --tag base_qwen
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.prompts import build_review_prompt  # noqa: E402
+from src.eval.prompt_and_answer.prompts import build_review_prompt  # noqa: E402
 
 
 def main() -> None:
@@ -36,7 +36,7 @@ def main() -> None:
     args = ap.parse_args()
 
     import torch
-    from src.eval.run_baseline_eval import _load_model
+    from src.eval.scoring.run_baseline_eval import _load_model
 
     rows = [json.loads(l) for l in open(args.data)]
     if args.real_only:

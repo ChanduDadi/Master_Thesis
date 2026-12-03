@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/rq5"))
 sys.path.insert(0, str(ROOT))
 from complementarity import MODELS, TARGETED, TOOLS  # noqa: E402
+from src.eval.scoring.score_eval import find_score_file  # noqa: E402
 
 D = ROOT / "results/v3"
 
@@ -64,7 +65,7 @@ def main() -> None:
         for name, tag in MODELS.items():
             s = {}
             for p in ("holdout", "dev"):
-                s.update({x["sample_id"]: x["score"] for x in json.load(open(D / f"scores_{tag}_{p}.json"))})
+                s.update({x["sample_id"]: x["score"] for x in json.load(open(find_score_file(tag, p)))})
             key = lambda r: -s[r["sample_id"]]  # noqa: E731
             llm = [r["violation"] for r in sorted(R, key=key)]
             comb = [r["violation"] for r in sorted(fl, key=key)] + [r["violation"] for r in sorted(rest, key=key)]

@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "rq3"))
-from src.eval.fix_verifier import (FixCase, build_fix_prompt, delete_flagged_line_patch,  # noqa: E402
+from src.eval.fix_check.fix_verifier import (FixCase, build_fix_prompt, delete_flagged_line_patch,  # noqa: E402
                                    identity_patch, verify_fix)
 from generate_fixes import issue_text  # noqa: E402
 

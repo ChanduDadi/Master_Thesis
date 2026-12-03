@@ -5,7 +5,7 @@ export a QLoRA model). The merged bf16 model is the starting point for all GGUF 
 its own reference (`score_hf.py`), so the effect of "NF4 base -> bf16 base" is measured separately from GGUF.
 
     python scripts/rq4/merge_adapter.py --model-id Qwen/Qwen2.5-Coder-7B-Instruct \
-        --adapter models/adapters/qwen7b_v3_os60x4/final_adapter --out models/merged/qwen7b_v3_os60x4
+        --adapter models/adapters/os60x4/qwen7b_v3_os60x4/final_adapter --out models/merged/qwen7b_v3_os60x4
 """
 from __future__ import annotations
 

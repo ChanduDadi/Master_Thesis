@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import torch  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from src.eval.score_eval import _decision_token_ids, pooled_report, save_rows, score_file  # noqa: E402
+from src.eval.scoring.score_eval import _decision_token_ids, pooled_report, save_rows, score_file  # noqa: E402
 
 SPLITS = (("dev", "data/dev_set_v3.jsonl", "results/v3/rq4"),
           ("holdout", "data/cwe_holdout_v3.jsonl", "results/v3/rq4"),

@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import default_analyze  # noqa: E402
+from src.eval.fix_check.fix_verifier import default_analyze  # noqa: E402
 
 STUB = ROOT / "scripts/rq5/juliet_stub"
 TOOLS = ("cppcheck", "clang-tidy", "flawfinder")

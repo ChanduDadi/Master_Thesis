@@ -1,7 +1,7 @@
 """RQ5 extra: the real-code views A (by labelling tool) and B (by rule family) on the private industrial set.
 
 Aggregate numbers only; output stays in private/results/ (never committed, never published per project).
-    python scripts/rq5/private_view.py   -> private/results/rq5_private_view.txt
+    python scripts/rq5/private_view.py   -> private/results/rq5/rq5_private_view.txt
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts/rq5"))
 sys.path.insert(0, str(ROOT / "scripts/rq3"))
 sys.path.insert(0, str(ROOT))
 from real_code_view import auc, boot_auc, family, tool_of  # noqa: E402
+from src.eval.scoring.score_eval import find_score_file  # noqa: E402
 
 P = ROOT / "private"
 QW = ("ft_qwen_v3_full1ep", "ft_qwen_v3_full1ep_s43", "ft_qwen_v3_full1ep_s44")
@@ -25,7 +26,7 @@ OTHER = {"Phi ft": "ft_phi_v3_full1ep", "Qwen base": "base_qwen_v3"}
 
 def main() -> None:
     recs = [json.loads(l) for l in open(P / "industrial_eval_v1.jsonl")]
-    S = {t: {x["sample_id"]: x["score"] for x in json.load(open(P / f"results/scores_{t}_private.json"))}
+    S = {t: {x["sample_id"]: x["score"] for x in json.load(open(find_score_file(t, "private")))}
          for t in (*QW, *OTHER.values())}
     sc = lambda t, rows: np.array([S[t][r["sample_id"]] for r in rows], float)  # noqa: E731
     qmean = lambda rows: np.mean([sc(t, rows) for t in QW], axis=0)             # noqa: E731
@@ -54,7 +55,7 @@ def main() -> None:
         g[family(str(r["ground_truth_rule_id"]))].append(r)
     table("B. by rule family (n >= 8)", g, 8)
     text = "\n".join(lines) + "\n"
-    (P / "results/rq5_private_view.txt").write_text(text)
+    (P / "results/rq5/rq5_private_view.txt").write_text(text)
     print(text)
 
 

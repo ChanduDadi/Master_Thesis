@@ -142,6 +142,6 @@ No, every job gets its own GPU. Only indirectly: using a lot of GPU time lowers 
 for later jobs.
 
 **A job shows TIMEOUT / FAILED - is the training lost?**
-Not necessarily. Check whether `models/adapters/<run>/final_adapter` exists and the log says "Saved adapter".
+Not necessarily. Check whether `models/adapters/<run>/final_adapter` exists (finished runs are sorted into subfolders) and the log says "Saved adapter".
 Sometimes the process hangs *after* saving. If it really stopped early, resubmit the same run name and it
 continues from the last checkpoint.

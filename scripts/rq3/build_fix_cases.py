@@ -2,7 +2,7 @@
 
 1. Collect every real-code file referenced by data/dev_set_v3.jsonl (155 files, none in the v3 splits).
 2. Run cppcheck, cppcheck + MISRA addon and clang-tidy on each file EXACTLY as
-   src.eval.fix_verifier.verify_fix does (temp copy, include dirs = file's own dir + repo config),
+   src.eval.fix_check.fix_verifier.verify_fix does (temp copy, include dirs = file's own dir + repo config),
    so every kept finding is reproducible by the verifier.
 3. Keep real defects only (same filters as the dataset: no non-defect / context-dependent rules),
    located in the file itself, one finding per (file, line).
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.eval.fix_verifier import FixCase, _defects, default_analyze, read_lines, window_bounds  # noqa: E402
+from src.eval.fix_check.fix_verifier import FixCase, _defects, default_analyze, read_lines, window_bounds  # noqa: E402
 from src.harvest.repo_configs import REPO_CONFIGS  # noqa: E402
 
 TOOLS = ("cppcheck", "cppcheck-misra", "clang-tidy")
